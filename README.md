@@ -425,10 +425,8 @@ Detalle en [`docs/responsible-ai.md`](docs/responsible-ai.md).
 
 ## Siguiente paso
 
-1. La demo con CESVI y sus comentarios.
-2. Volver a medir los fps con el build que ya trae el daño, y las fotos de promoción con ese build.
-3. Las relecturas grabadas y el prompt del corpus (gastan API).
-4. La segunda ronda con personas y sus tres problemas más frecuentes.
+1. Las relecturas grabadas y el prompt del corpus (gastan API).
+2. La segunda ronda con personas y sus tres problemas más frecuentes.
 
 ## Reconocimientos
 
@@ -436,6 +434,8 @@ Detalle en [`docs/responsible-ai.md`](docs/responsible-ai.md).
 
 - Desarrollo de prototipo digital.
 - Emprendimiento.
+
+**Alberto**, colaborador del proyecto: tomó parte con 195 commits en el repositorio original, cuyo historial no se trasladó a este.
 
 ## Licencia y atribución
 

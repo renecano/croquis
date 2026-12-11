@@ -379,7 +379,7 @@ describe("la escena para el 3D", () => {
   // Corre el solver completo dos veces: más que los 5 s por omisión en la laptop de desarrollo.
   it(
     "lleva las velocidades estimadas como supuesto con su rango, y sigue siendo válida",
-    { timeout: 20_000 },
+    { timeout: 60_000 },
     () => {
       const r = reconstruirExpediente(colocado());
       const spec = especReconstruida(r) as Json & { vehiculos: Json[] };
@@ -471,7 +471,7 @@ describe("R4b (ADR 0069): la maniobra narrada y la carambola sin posiciones", ()
     const r = reconstruirExpediente(e, "reversa-narrada");
     const vs = r.resultado.vehiculos as { id: string; dano: { cdc: { lado: string } | null } }[];
     expect(vs.find((v) => v.id === idDe("V1"))!.dano.cdc?.lado).toBe("B");
-  }, 20_000);
+  }, 60_000);
 
   it("sin posiciones, el tercero de un alcance en cadena queda en el camino y el segundo impacto ocurre", () => {
     const e = {

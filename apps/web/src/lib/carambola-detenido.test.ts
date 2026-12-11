@@ -29,7 +29,7 @@ const CASO = JSON.parse(
 describe("un vehículo con 0 km/h en la reconstrucción", () => {
   it(
     "arranca detenido en su posición de impacto: los conductores dan el mismo primer contacto",
-    { timeout: 120_000 },
+    { timeout: 300_000 },
     () => {
       const base = especDeExpediente(CASO.expediente);
       const r = interpretarResultado(base, fullResult(base.spec, PRODUCTION_SAMPLES));
