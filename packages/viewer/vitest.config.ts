@@ -5,7 +5,7 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}"],
     // Varias pruebas arman escenas completas y hornean con Rapier: solas tardan de 3 a 5 s en la
     // laptop de referencia (medido con --reporter=verbose) y con todos los paquetes en paralelo
-    // pasaban el límite de 5 s por omisión. El límite no cambia lo que se prueba.
-    testTimeout: 30_000,
+    // pasaban el límite de 5 s por omisión (y con 8 GB de RAM, el de 30 s). El límite no cambia lo que se prueba.
+    testTimeout: 60_000,
   },
 });

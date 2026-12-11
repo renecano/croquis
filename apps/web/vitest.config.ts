@@ -29,6 +29,9 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
+    // Con 8 GB de RAM y todo en paralelo, las pruebas de cálculo pasaban el límite de 5 s por omisión.
+    // El límite no cambia lo que se prueba.
+    testTimeout: 60_000,
     include: cuales === "pesadas" ? PESADAS : ["src/**/*.test.{ts,tsx}"],
     exclude:
       cuales === "ligeras" ? [...configDefaults.exclude, ...PESADAS] : configDefaults.exclude,

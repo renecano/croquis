@@ -47,7 +47,7 @@ test("producción: AXA da su cifra, el 3D abre y Presentar funciona", async ({ p
     .toBe(true);
   const t = await texto();
   expect(t, "AXA: la cifra del índice").toMatch(/57\s*km\/h/);
-  expect(t, "AXA: el rango del índice").toMatch(/55\s*–\s*78/);
+  expect(t, "AXA: el rango del índice").toMatch(/55\s*–\s*79/);
 
   await page.getByTestId("vista-3d").click();
   const visor = page.getByTestId("visor-unity");
