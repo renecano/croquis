@@ -89,7 +89,7 @@ jobs:
     # paso de apt de `--with-deps` llegó a tardar más de 8 min (2026-10-22) y cortaba el trabajo.
     # Su versión va con la de @playwright/test del catálogo (pnpm-workspace.yaml).
     container:
-      image: mcr.microsoft.com/playwright:v1.64.0-noble
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -98,6 +98,16 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Versión de Playwright
+        id: pw
+        run: echo "v=$(pnpm --filter @croquis/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.v }}
+      # La imagen trae los paquetes del sistema; si su navegador no es el que pide esta versión de
+      # Playwright, se baja el correcto (sin apt, y con caché por versión).
+      - run: pnpm --filter @croquis/web exec playwright install chromium
       # Una prueba por flujo principal, marcada con @flujo en su título.
       - run: pnpm --filter @croquis/web exec playwright test --project=chromium --grep @flujo --pass-with-no-tests
         env:

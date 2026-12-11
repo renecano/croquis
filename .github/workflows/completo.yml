@@ -44,6 +44,13 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Versión de Playwright
+        id: pw
+        run: echo "v=$(pnpm --filter @croquis/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.v }}
       - run: pnpm --filter @croquis/web exec playwright install --with-deps chromium
       - run: pnpm --filter @croquis/web exec playwright test --update-snapshots=missing
         env:
@@ -84,6 +91,13 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Versión de Playwright
+        id: pw
+        run: echo "v=$(pnpm --filter @croquis/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.v }}-todos
       - run: pnpm --filter @croquis/web exec playwright install --with-deps chromium firefox webkit
       # Idéntico entre motores y repeticiones, y con los mismos hashes que el resultado versionado
       # (medido en Windows): eval/results/e8_determinism.json debe estar al día con el solver.
