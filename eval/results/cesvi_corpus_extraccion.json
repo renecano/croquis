@@ -1,0 +1,105 @@
+{
+  "fecha": "2026-10-23T02:56:21.471Z",
+  "version_prompt": "corpus-cesvi-v4",
+  "modelo": "claude-sonnet-5-5",
+  "dictamenes": 671,
+  "leidos": 671,
+  "sin_leer": 0,
+  "validos": 668,
+  "proporcion_validos": 0.9955,
+  "invalidos": [
+    {
+      "id": "cesvi-7428ec8394",
+      "motivos": [
+        "X004 /expediente/impactos/0: Un impacto necesita dos vehículos, o un vehículo y un objeto fijo."
+      ]
+    },
+    {
+      "id": "cesvi-9014f1cb9c",
+      "motivos": [
+        "X004 /expediente/impactos/0: Un impacto necesita dos vehículos, o un vehículo y un objeto fijo."
+      ]
+    },
+    {
+      "id": "cesvi-24dea99d84",
+      "motivos": [
+        "esquema /danos/0/altura_cm/max: must be <= 400",
+        "esquema /danos/0/altura_cm/min: must be <= 400"
+      ]
+    }
+  ],
+  "filas": {
+    "total": 31500,
+    "valores_invalidos": 53
+  },
+  "citas": {
+    "total": 15880,
+    "fuera_del_texto": 412,
+    "proporcion_fuera": 0.0259
+  },
+  "numeros": {
+    "total": 3151,
+    "fuera_de_su_cita": 311,
+    "proporcion_fuera": 0.0987
+  },
+  "datos_personales_tras_redactar": 0,
+  "costo_usd": 21.1373,
+  "costo_lote_usd": 14.3636,
+  "particion": {
+    "prueba": 205,
+    "desarrollo": 466
+  },
+  "estructura": {
+    "modalidad_principal": {
+      "alcance": 186,
+      "carambola": 3,
+      "crucero": 10,
+      "frontal": 27,
+      "lateral": 126,
+      "objeto_fijo": 81,
+      "otra": 121,
+      "reversa": 32,
+      "salida_de_camino": 31,
+      "sin_modalidad": 17,
+      "volcadura": 34
+    },
+    "conclusion": {
+      "no_se_sostiene": 333,
+      "parcial": 103,
+      "se_sostiene": 157,
+      "sin_conclusion": 10,
+      "sin_juicio": 65
+    },
+    "tres_o_mas_vehiculos": {
+      "dictamenes": 100,
+      "proporcion": 0.1497
+    },
+    "mas_de_un_impacto": {
+      "dictamenes": 145,
+      "proporcion": 0.2171
+    },
+    "con_declaracion": {
+      "dictamenes": 584,
+      "proporcion": 0.8743
+    },
+    "metodo_de_calculo": {
+      "bolsas_aire": 14,
+      "cantidad_movimiento": 2,
+      "desplazamiento": 17,
+      "ebs": 8,
+      "frenado_huellas": 6,
+      "mchenry": 3,
+      "otro": 109,
+      "prueba_choque": 16
+    },
+    "criterio_analizado": {
+      "altura": 385,
+      "dano_previo": 116,
+      "direccion": 193,
+      "forma": 394,
+      "intercambio_material": 477,
+      "lugar": 110,
+      "magnitud": 290
+    }
+  }
+}

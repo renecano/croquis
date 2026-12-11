@@ -1,0 +1,2016 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://croquis.local/schema/resultado/1.9.0",
+  "title": "Resultado",
+  "description": "Reconstrucción producida por el solver a partir de una EscenaSpec: trayectorias, impulsos, daños, personas (proyección y ocupantes), visibilidad, objetos del entorno, eventos, banderas, parámetros con su fuente incertidumbre por Monte Carlo (percentiles con semilla), inversión desde la evidencia y banderas de consistencia. Unidades SI; tiempo con t = 0 en el impacto principal; rumbos en radianes antihorario desde +X (salvo los campos que terminan en _deg).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version_resultado",
+    "escena_id",
+    "semilla",
+    "dt",
+    "t_inicio",
+    "t_fin",
+    "vehiculos",
+    "personas",
+    "objetos",
+    "visibilidad",
+    "eventos",
+    "banderas",
+    "parametros"
+  ],
+  "properties": {
+    "version_resultado": {
+      "const": "1.14.0"
+    },
+    "escena_id": {
+      "$ref": "#/$defs/Id"
+    },
+    "semilla": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dt": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "t_inicio": {
+      "type": "number",
+      "maximum": 0
+    },
+    "t_fin": {
+      "type": "number",
+      "minimum": 0
+    },
+    "punto_impacto": {
+      "$ref": "#/$defs/Punto"
+    },
+    "vehiculos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/VehiculoResultado"
+      },
+      "maxItems": 8
+    },
+    "personas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PersonaResultado"
+      },
+      "maxItems": 24
+    },
+    "objetos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ObjetoEscena"
+      },
+      "maxItems": 64
+    },
+    "visibilidad": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Visibilidad"
+      },
+      "maxItems": 128
+    },
+    "eventos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/EventoResultado"
+      },
+      "maxItems": 64
+    },
+    "banderas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "maxItems": 64,
+      "description": "Avisos en lenguaje llano sobre supuestos fuertes o inconsistencias. Nunca asignan culpa."
+    },
+    "parametros": {
+      "$ref": "#/$defs/Parametros"
+    },
+    "incertidumbre": {
+      "$ref": "#/$defs/Incertidumbre"
+    },
+    "inversion": {
+      "$ref": "#/$defs/Inversion"
+    },
+    "inversion_reposo_supuesto": {
+      "$ref": "#/$defs/Inversion",
+      "description": "La hipótesis «cuadra con el reposo supuesto» (ADR 0091): solo si un reposo supuesto no cabe con la deformación medida (bandera reposo_supuesto_vs_dano). La inversión principal es «la más cercana al daño medido»; el perito elige."
+    },
+    "consistencia": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Inconsistencia"
+      },
+      "maxItems": 32,
+      "description": "Lo declarado que no cabe en ninguna solución física (PLAN §6.1.12), en lenguaje llano y sin culpa."
+    },
+    "agentes": {
+      "$ref": "#/$defs/Agentes"
+    }
+  },
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "Numeros": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 20000
+    },
+    "Punto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "Pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "rumbo_deg"],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "rumbo_deg": {
+          "type": "number"
+        }
+      }
+    },
+    "Dimensiones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["largo_m", "ancho_m", "alto_m", "distancia_entre_ejes_m", "masa_kg"],
+      "properties": {
+        "largo_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ancho_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alto_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "distancia_entre_ejes_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "masa_kg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "TrayectoriaVehiculo": {
+      "type": "object",
+      "description": "Muestras del centro de masa en una rejilla de paso dt alineada a t = 0. Todos los arreglos tienen la misma longitud.",
+      "additionalProperties": false,
+      "required": ["t", "x", "y", "rumbo", "vx", "vy", "vel_angular"],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "x": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "y": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "rumbo": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "vx": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "vy": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "vel_angular": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "z": {
+          "$ref": "#/$defs/Numeros",
+          "description": "Altura del piso bajo el vehículo sobre el origen de la escena, en metros: la del pivote, con las llantas en el piso (desde 1.14.0; sin ella, plano)."
+        },
+        "cabeceo": {
+          "$ref": "#/$defs/Numeros",
+          "description": "Cabeceo por contacto con el terreno, en radianes; positivo, la nariz hacia arriba (desde 1.14.0)."
+        },
+        "alabeo": {
+          "$ref": "#/$defs/Numeros",
+          "description": "Alabeo por contacto con el terreno, en radianes; positivo, el costado derecho hacia abajo (desde 1.14.0)."
+        }
+      }
+    },
+    "ZonaCDC": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lado"],
+      "properties": {
+        "lado": {
+          "type": "string",
+          "enum": ["F", "B", "L", "R", "T", "U"]
+        },
+        "zona_horizontal": {
+          "type": "string",
+          "enum": ["L", "C", "R", "Y", "Z", "D", "F", "P", "B"]
+        },
+        "zona_vertical": {
+          "type": "string",
+          "enum": ["A", "E", "G", "H", "L", "M", "W"]
+        },
+        "extension": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        }
+      }
+    },
+    "Dano": {
+      "type": "object",
+      "description": "Perfil de aplastamiento CRASH3 de 6 puntos sobre el ancho dañado (centrado en centro_m a lo largo de la cara), energía absorbida y origen de la rigidez usada.",
+      "additionalProperties": false,
+      "required": ["perfil_m", "ancho_m", "centro_m", "energia_j", "origen_rigidez"],
+      "properties": {
+        "perfil_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 6,
+          "maxItems": 6,
+          "description": "C1 a C6 equiespaciados sobre el ancho dañado: de izquierda a derecha del vehículo en el frente y en la parte trasera, de adelante hacia atrás en los costados (convención CRASH3)."
+        },
+        "ancho_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "centro_m": {
+          "type": "number",
+          "description": "Centro del ancho dañado a lo largo de la cara golpeada (m): positivo hacia la izquierda en el frente o la parte trasera, hacia adelante en los costados."
+        },
+        "energia_j": {
+          "type": "number",
+          "minimum": 0
+        },
+        "origen_rigidez": {
+          "type": "string",
+          "enum": ["nhtsa", "reporte", "supuesto", "sin impacto"],
+          "title": "OrigenRigidez"
+        },
+        "cdc": {
+          "$ref": "#/$defs/ZonaCDC"
+        },
+        "medido_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 6,
+          "maxItems": 6,
+          "description": "Opcional (2026-11-26, sin cambio de versión): C1 a C6 que midió el perito en esa cara, con la misma convención que `perfil_m`, para ponerlos junto a lo calculado. Sin medidas, no va."
+        },
+        "energia_medida_j": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Opcional: la energía que absorbe la deformación medida con la misma rigidez (CRASH3), para compararla con `energia_j`, la que reparte el choque reconstruido."
+        },
+        "rigidez": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["a_n_m", "b_n_m2", "fuente"],
+          "description": "Opcional: los coeficientes CRASH3 con que se calculó la deformación y de dónde salen.",
+          "properties": {
+            "a_n_m": {
+              "type": "number",
+              "minimum": 0
+            },
+            "b_n_m2": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fuente": {
+              "type": "string",
+              "enum": ["reporte", "nhtsa", "supuesto"],
+              "title": "FuenteRigidez"
+            },
+            "nota": {
+              "type": "string",
+              "maxLength": 300
+            }
+          },
+          "title": "RigidezDano"
+        }
+      }
+    },
+    "VehiculoResultado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rol",
+        "clase",
+        "involucrado",
+        "dimensiones",
+        "trayectoria",
+        "v_impacto_kmh",
+        "delta_v_kmh",
+        "dano",
+        "en_reposo",
+        "pose_final",
+        "distancia_post_m"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "rol": {
+          "type": "string",
+          "pattern": "^[A-H]$"
+        },
+        "clase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "involucrado": {
+          "type": "boolean"
+        },
+        "sentido_marcha": {
+          "type": "string",
+          "enum": ["adelante", "reversa"],
+          "description": "El sentido de marcha antes del impacto. Solo va cuando es «reversa»: el vehículo llegó con la parte posterior por delante."
+        },
+        "dimensiones": {
+          "$ref": "#/$defs/Dimensiones"
+        },
+        "trayectoria": {
+          "$ref": "#/$defs/TrayectoriaVehiculo"
+        },
+        "v_impacto_kmh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "delta_v_kmh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pdof_horas": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "dano": {
+          "$ref": "#/$defs/Dano"
+        },
+        "danos_posteriores": {
+          "type": "array",
+          "description": "Daños de impactos posteriores, en orden (desde 1.9.0). El primer impacto del vehículo va en `dano`.",
+          "items": {
+            "$ref": "#/$defs/DanoPosterior"
+          },
+          "maxItems": 8
+        },
+        "en_reposo": {
+          "type": "boolean"
+        },
+        "pose_final": {
+          "$ref": "#/$defs/Pose"
+        },
+        "distancia_post_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "volcadura": {
+          "$ref": "#/$defs/Volcadura"
+        }
+      }
+    },
+    "TrayectoriaPersona": {
+      "type": "object",
+      "description": "Centro de masa de la persona (z = altura). Vacía si va a bordo de un vehículo.",
+      "additionalProperties": false,
+      "required": ["t", "x", "y", "z", "rumbo"],
+      "properties": {
+        "t": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "x": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "y": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "z": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "rumbo": {
+          "$ref": "#/$defs/Numeros"
+        }
+      }
+    },
+    "Fase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fase", "t_inicio", "t_fin"],
+      "properties": {
+        "fase": {
+          "type": "string",
+          "enum": ["de_pie", "caminando", "montado", "vuelo", "deslizamiento", "reposo"]
+        },
+        "t_inicio": {
+          "type": "number"
+        },
+        "t_fin": {
+          "type": "number"
+        }
+      }
+    },
+    "Contacto": {
+      "type": "object",
+      "description": "Zonas probables de contacto con el frente del vehículo, como indicadores neutros (sin diagnóstico de lesiones). Vacías para jinetes proyectados desde su vehículo.",
+      "additionalProperties": false,
+      "required": ["defensa", "borde_cofre", "cabeza"],
+      "properties": {
+        "defensa": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "borde_cofre": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "cabeza": {
+          "type": "string",
+          "maxLength": 40
+        }
+      }
+    },
+    "Proyeccion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "velocidad_lanzamiento_kmh",
+        "distancia_m",
+        "rango_m",
+        "posicion_reposo",
+        "contacto",
+        "banda_searle_m",
+        "friccion_cuerpo",
+        "angulo_lanzamiento_deg",
+        "altura_cg_m",
+        "rumbo_deg"
+      ],
+      "properties": {
+        "velocidad_lanzamiento_kmh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "distancia_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rango_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "posicion_reposo": {
+          "$ref": "#/$defs/Punto"
+        },
+        "contacto": {
+          "$ref": "#/$defs/Contacto"
+        },
+        "banda_searle_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "friccion_cuerpo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["valor", "rango"],
+          "properties": {
+            "valor": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "rango": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "angulo_lanzamiento_deg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 90
+        },
+        "altura_cg_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 3
+        },
+        "rumbo_deg": {
+          "type": "number"
+        }
+      },
+      "description": "Proyección de una persona (peatón golpeado o jinete que sale de su vehículo) con el modelo de Searle. `banda_searle_m` es el rango de distancias compatible con la velocidad de lanzamiento, el rango de fricción cuerpo–suelo y el dominio de ángulos [0, 2·atan μ]: el criterio con el que se juzga el ragdoll del visor."
+    },
+    "PersonaResultado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "rol", "estatura_m", "trayectoria", "fases"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "rol": {
+          "type": "string",
+          "enum": ["conductor", "pasajero", "peaton", "ciclista", "motociclista"]
+        },
+        "estatura_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2.5
+        },
+        "vehiculo_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "trayectoria": {
+          "$ref": "#/$defs/TrayectoriaPersona"
+        },
+        "fases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Fase"
+          },
+          "maxItems": 16
+        },
+        "proyeccion": {
+          "$ref": "#/$defs/Proyeccion"
+        },
+        "ocupante": {
+          "$ref": "#/$defs/Ocupante"
+        }
+      }
+    },
+    "DetalleEvento": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "impulso_ns": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "adherencia": {
+          "type": "boolean"
+        },
+        "friccion_contacto_usada": {
+          "type": "number",
+          "minimum": 0
+        },
+        "energia_disipada_j": {
+          "type": "number",
+          "minimum": 0
+        },
+        "velocidad_cierre_kmh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "objeto": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "rigido": {
+          "type": "boolean"
+        },
+        "energia_objeto_j": {
+          "type": "number",
+          "minimum": 0
+        },
+        "aplastamiento_max_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "distancia_proyeccion_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rango_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "punto_m": {
+          "type": "array",
+          "description": "Punto de contacto de un impacto posterior (x, y en metros; desde 1.9.0).",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "velocidad_cruce_kmh": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "EventoResultado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "tipo", "t", "actores"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+        },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "inicio_frenado",
+            "impacto_vehiculo_vehiculo",
+            "impacto_vehiculo_objeto",
+            "impacto_vehiculo_persona",
+            "proyeccion",
+            "volcadura",
+            "cruce_tope",
+            "reposo"
+          ]
+        },
+        "t": {
+          "type": "number"
+        },
+        "actores": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "detalle": {
+          "$ref": "#/$defs/DetalleEvento"
+        }
+      }
+    },
+    "Parametro": {
+      "type": "object",
+      "description": "Valor usado por el solver con su rango, fuente y tipo (de literatura primaria o secundaria, supuesto, del relato o medido).",
+      "additionalProperties": false,
+      "required": ["valor", "tipo"],
+      "properties": {
+        "valor": {
+          "type": "number"
+        },
+        "rango": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "fuente": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "tipo": {
+          "type": "string",
+          "enum": ["primaria", "secundaria", "supuesto", "relato", "medido"]
+        }
+      }
+    },
+    "Parametros": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "friccion_llanta",
+        "restitucion_vehiculo_vehiculo",
+        "relacion_impulso_tangencial",
+        "arrastre_post_impacto",
+        "factor_abs",
+        "aproximacion_previa_s"
+      ],
+      "properties": {
+        "friccion_llanta": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "restitucion_vehiculo_vehiculo": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "relacion_impulso_tangencial": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "arrastre_post_impacto": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "factor_abs": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "aproximacion_previa_s": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "velocidad_peaton": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "friccion_cuerpo_suelo": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "factor_proyeccion_jinete": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "friccion_moto_caida": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "altura_cg_volcadura": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "altura_ojo": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "alcance_deteccion_nocturna": {
+          "$ref": "#/$defs/Parametro"
+        },
+        "perdida_energia_tope": {
+          "$ref": "#/$defs/Parametro",
+          "description": "Fracción de (carga del eje × altura del tope) que se disipa cuando un eje cruza un tope (C3, W5). Supuesto declarado con rango."
+        },
+        "perdida_contacto_tope": {
+          "$ref": "#/$defs/Parametro",
+          "description": "Cuánto de la pérdida de contacto de una rueda rígida sobre la cresta del tope se aplica (0, la suspensión la absorbe; 1, rueda rígida) (C3, W5). Supuesto declarado con rango."
+        }
+      }
+    },
+    "MovimientoOcupante": {
+      "type": "object",
+      "description": "Desplazamiento del ocupante respecto al habitáculo (marco del vehículo: x adelante, y izquierda) desde el impacto, con y sin cinturón.",
+      "additionalProperties": false,
+      "required": ["cinturon", "t", "dx", "dy", "desplazamiento_max_m"],
+      "properties": {
+        "cinturon": {
+          "type": "boolean"
+        },
+        "t": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "dx": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "dy": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "desplazamiento_max_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "contacto": {
+          "type": "object",
+          "description": "Parte del interior que alcanza y cuándo (cinemática, no lesión).",
+          "additionalProperties": false,
+          "required": ["zona", "t_s", "velocidad_relativa_kmh"],
+          "properties": {
+            "zona": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "t_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "velocidad_relativa_kmh": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "Ocupante": {
+      "type": "object",
+      "description": "Cinemática del ocupante dentro del habitáculo (PLAN §6.1.8). Sin estimación de lesiones. Si el cinturón no se declaró, se dan las dos variantes.",
+      "additionalProperties": false,
+      "required": ["asiento", "pulso", "variantes"],
+      "properties": {
+        "asiento": {
+          "type": "string",
+          "enum": [
+            "conductor",
+            "copiloto",
+            "trasero_izquierdo",
+            "trasero_centro",
+            "trasero_derecho",
+            "tercera_fila",
+            "otro"
+          ]
+        },
+        "cinturon_declarado": {
+          "type": "boolean"
+        },
+        "pulso": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["duracion_s", "delta_v_kmh", "aceleracion_max_g", "direccion_deg"],
+          "properties": {
+            "duracion_s": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "delta_v_kmh": {
+              "type": "number",
+              "minimum": 0
+            },
+            "aceleracion_max_g": {
+              "type": "number",
+              "minimum": 0
+            },
+            "direccion_deg": {
+              "type": "number",
+              "description": "Hacia dónde se mueve el ocupante respecto al habitáculo, en grados antihorario desde el frente del vehículo."
+            }
+          }
+        },
+        "variantes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MovimientoOcupante"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        }
+      }
+    },
+    "Volcadura": {
+      "type": "object",
+      "description": "Criterio de inicio de volcadura por tropiezo (velocidad crítica de deslizamiento). La secuencia 3D del visor es ilustrativa.",
+      "additionalProperties": false,
+      "required": [
+        "inicia",
+        "lado_tropiezo",
+        "velocidad_lateral_kmh",
+        "velocidad_critica_kmh",
+        "ssf",
+        "altura_cg_m",
+        "via_m",
+        "velocidad_alabeo_rad_s"
+      ],
+      "properties": {
+        "inicia": {
+          "type": "boolean"
+        },
+        "lado_tropiezo": {
+          "type": "string",
+          "enum": ["derecho", "izquierdo"]
+        },
+        "velocidad_lateral_kmh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "velocidad_critica_kmh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ssf": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "altura_cg_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "via_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "velocidad_alabeo_rad_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "ObjetoEscena": {
+      "type": "object",
+      "description": "Geometría de un objeto del entorno, la misma para el visor y para el análisis de visibilidad.",
+      "additionalProperties": false,
+      "required": ["id", "tipo", "forma", "x", "y", "rumbo_deg", "largo_m", "ancho_m", "alto_m"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "arbol",
+            "poste",
+            "muro",
+            "barda",
+            "vehiculo_estacionado",
+            "puesto",
+            "contenedor",
+            "senal",
+            "parada_autobus",
+            "barrera",
+            "guarnicion",
+            "otro"
+          ]
+        },
+        "forma": {
+          "type": "string",
+          "enum": ["arbol", "cilindro", "caja", "senal"]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "rumbo_deg": {
+          "type": "number"
+        },
+        "largo_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ancho_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alto_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radio_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "copa": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["radio_m", "centro_m", "tronco_alto_m"],
+          "properties": {
+            "radio_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "centro_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "tronco_alto_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "clase_vehiculo": {
+          "type": "string",
+          "maxLength": 40
+        }
+      }
+    },
+    "Visibilidad": {
+      "type": "object",
+      "description": "Línea de vista desde el ojo de un conductor hacia otro actor antes del impacto (PLAN §6.1.9): si se veía, qué lo tapaba y a qué distancia.",
+      "additionalProperties": false,
+      "required": [
+        "observador",
+        "objetivo",
+        "tipo_objetivo",
+        "altura_ojo_m",
+        "t",
+        "visible",
+        "fraccion",
+        "distancia_m",
+        "causa",
+        "resumen"
+      ],
+      "properties": {
+        "observador": {
+          "$ref": "#/$defs/Id"
+        },
+        "objetivo": {
+          "$ref": "#/$defs/Id"
+        },
+        "tipo_objetivo": {
+          "type": "string",
+          "enum": ["vehiculo", "persona", "objeto"]
+        },
+        "altura_ojo_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "t": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "visible": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 2000
+        },
+        "fraccion": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "maxItems": 2000
+        },
+        "distancia_m": {
+          "$ref": "#/$defs/Numeros"
+        },
+        "causa": {
+          "type": "array",
+          "description": "Por qué no se veía en cada instante: `objeto:<id>`, `vehiculo:<id>`, `noche` o `clima`; vacío si se veía.",
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "maxItems": 2000
+        },
+        "resumen": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visible_al_impacto", "limitado_por"],
+          "properties": {
+            "visible_al_impacto": {
+              "type": "boolean"
+            },
+            "oclusor_principal": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Lo que más tiempo tapó la vista antes de verse (si algo la tapó)."
+            },
+            "limitado_por": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "maxItems": 64
+            },
+            "visible_desde_s": {
+              "type": "number"
+            },
+            "distancia_al_verse_m": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tiempo_disponible_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "visible_toda_la_aproximacion": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "Percentiles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["p10", "p50", "p90"],
+      "description": "Percentiles 10, 50 y 90 de las muestras.",
+      "properties": {
+        "p10": {
+          "type": "number"
+        },
+        "p50": {
+          "type": "number"
+        },
+        "p90": {
+          "type": "number"
+        }
+      }
+    },
+    "CampoMuestreado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ruta", "distribucion", "min", "max", "nota"],
+      "properties": {
+        "ruta": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Ruta del campo en la EscenaSpec (p. ej. vehiculos.0.velocidad_previa) o, para un parámetro del solver que no está en la escena, parametros.<nombre> (desde 1.6.0)."
+        },
+        "distribucion": {
+          "type": "string",
+          "enum": ["uniforme"]
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "nota": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "De dónde sale el rango."
+        }
+      }
+    },
+    "IncertidumbreVehiculo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "v_impacto_kmh",
+        "delta_v_kmh",
+        "reposo_x_m",
+        "reposo_y_m",
+        "distancia_post_m"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "v_impacto_kmh": {
+          "$ref": "#/$defs/Percentiles"
+        },
+        "delta_v_kmh": {
+          "$ref": "#/$defs/Percentiles"
+        },
+        "reposo_x_m": {
+          "$ref": "#/$defs/Percentiles"
+        },
+        "reposo_y_m": {
+          "$ref": "#/$defs/Percentiles"
+        },
+        "distancia_post_m": {
+          "$ref": "#/$defs/Percentiles"
+        }
+      }
+    },
+    "IncertidumbrePersona": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "distancia_proyeccion_m"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "distancia_proyeccion_m": {
+          "$ref": "#/$defs/Percentiles"
+        }
+      }
+    },
+    "Incertidumbre": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Monte Carlo sobre los campos inciertos (PLAN §6.1.11): cada campo muestreado con su rango y los percentiles de las salidas principales.",
+      "required": ["semilla", "muestras", "validas", "campos", "vehiculos", "personas"],
+      "properties": {
+        "semilla": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "muestras": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "validas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "campos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CampoMuestreado"
+          },
+          "maxItems": 64
+        },
+        "vehiculos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IncertidumbreVehiculo"
+          },
+          "maxItems": 16
+        },
+        "personas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IncertidumbrePersona"
+          },
+          "maxItems": 32
+        }
+      }
+    },
+    "EstimacionParametro": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Mejor ajuste y percentiles de las reestimaciones con entradas perturbadas.",
+      "required": ["mejor", "p10", "p50", "p90", "muestras"],
+      "properties": {
+        "mejor": {
+          "type": "number"
+        },
+        "p10": {
+          "type": "number"
+        },
+        "p50": {
+          "type": "number"
+        },
+        "p90": {
+          "type": "number"
+        },
+        "muestras": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "rango_por": {
+          "type": "string",
+          "enum": ["laplace"],
+          "description": "Si las muestras no se apartaron de la solución (el costo tiene un quiebre ahí), el p10–p90 es el lineal: mejor ± 1.2816·σ local, dentro de los límites (ADR 0091). Sin este campo, el p10–p90 es el de las muestras."
+        }
+      }
+    },
+    "ParametroInvertido": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Incógnita de la inversión. Sin `estimacion` cuando la evidencia no la fija (identificable = false): queda en su valor inicial.",
+      "required": [
+        "parametro",
+        "vehiculo",
+        "unidad",
+        "inicial",
+        "inicial_declarado",
+        "identificable"
+      ],
+      "properties": {
+        "parametro": {
+          "type": "string",
+          "enum": ["velocidad_previa", "rumbo_inicial"]
+        },
+        "vehiculo": {
+          "$ref": "#/$defs/Id"
+        },
+        "unidad": {
+          "type": "string",
+          "enum": ["km/h", "deg"]
+        },
+        "inicial": {
+          "type": "number"
+        },
+        "inicial_declarado": {
+          "type": "boolean",
+          "description": "El valor inicial lo dijo el relato o la persona usuaria."
+        },
+        "identificable": {
+          "type": "boolean"
+        },
+        "fijada_por": {
+          "type": "string",
+          "enum": ["declarada"],
+          "description": "La evidencia no fija esta velocidad: la fija la velocidad declarada (narración, perito o vía) con su rango (ronda 4). Falta si la fija la evidencia."
+        },
+        "sigma_local": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Desviación local (Laplace) en el mejor ajuste; falta si la evidencia no mueve el parámetro."
+        },
+        "estimacion": {
+          "$ref": "#/$defs/EstimacionParametro"
+        },
+        "en_limite": {
+          "type": "boolean",
+          "description": "El mejor ajuste quedó en el límite de búsqueda: la evidencia lleva el parámetro fuera de lo que el modelo permite."
+        }
+      }
+    },
+    "VelocidadImpactoInvertida": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vehiculo", "p10", "p50", "p90", "muestras"],
+      "properties": {
+        "vehiculo": {
+          "$ref": "#/$defs/Id"
+        },
+        "p10": {
+          "type": "number"
+        },
+        "p50": {
+          "type": "number"
+        },
+        "p90": {
+          "type": "number"
+        },
+        "muestras": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "valores_kmh": {
+          "type": "array",
+          "description": "La velocidad al impacto de cada reestimación con entradas perturbadas (km/h), en orden: la distribución real de donde salen los percentiles.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 1000
+        }
+      }
+    },
+    "Residuo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nombre", "sigma"],
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sigma": {
+          "type": "number"
+        }
+      }
+    },
+    "Inversion": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Inversión (PLAN §6.1.10): velocidades y rumbos que reproducen la evidencia declarada, con mínimos cuadrados robustos y reestimaciones con semilla.",
+      "required": [
+        "semilla",
+        "muestras",
+        "evidencia",
+        "parametros",
+        "velocidad_impacto",
+        "residuos",
+        "convergio"
+      ],
+      "properties": {
+        "semilla": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "muestras": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "evidencia": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "pattern": "^(reposo|rumbo_final|marcas_frenado|marcas_despues|proyeccion|dano|dano_minimo|reposo_supuesto|rumbo_final_supuesto|orden_alcance|paso|punto_inicial|velocidad_declarada):[A-Za-z0-9_-]+$"
+          }
+        },
+        "parametros": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParametroInvertido"
+          },
+          "maxItems": 32
+        },
+        "velocidad_impacto": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VelocidadImpactoInvertida"
+          },
+          "maxItems": 16
+        },
+        "residuos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Residuo"
+          },
+          "maxItems": 128
+        },
+        "convergio": {
+          "type": "boolean"
+        },
+        "ajuste_completo": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "El ajuste conjunto con todos los parámetros libres, cuando la evidencia no fija alguno (ADR 0091): la reconstrucción que mejor la cumple, aunque no la fije. Sus valores no son estimaciones.",
+          "required": ["valores", "residuos"],
+          "properties": {
+            "valores": {
+              "type": "array",
+              "description": "Cada parámetro («velocidad:<id>» en km/h, «rumbo:<id>» en grados) con su valor.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["nombre", "valor"],
+                "properties": {
+                  "nombre": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "valor": {
+                    "type": "number"
+                  }
+                }
+              },
+              "maxItems": 64
+            },
+            "residuos": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Residuo"
+              },
+              "maxItems": 128
+            }
+          }
+        },
+        "multiarranque": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Multiarranque determinista (ADR 0091): los modos que encontró, del menor costo al mayor, y el margen para presentar otro como hipótesis.",
+          "required": ["margen_costo", "modos"],
+          "properties": {
+            "margen_costo": {
+              "type": "number",
+              "minimum": 0
+            },
+            "modos": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ModoInversion"
+              },
+              "minItems": 1,
+              "maxItems": 16
+            }
+          }
+        },
+        "alternativas": {
+          "type": "array",
+          "description": "Los otros modos dentro del margen, en orden de costo, cada uno con su estimación (ADR 0091).",
+          "items": {
+            "$ref": "#/$defs/InversionAlternativa"
+          },
+          "maxItems": 8
+        }
+      }
+    },
+    "ModoInversion": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Un mínimo del costo del multiarranque (ADR 0091): su ajuste completo, su costo y cuántos arranques llegaron a él.",
+      "required": ["valores", "costo", "arranques", "elegido", "en_margen"],
+      "properties": {
+        "valores": {
+          "type": "array",
+          "description": "Cada parámetro («velocidad:<id>» en km/h, «rumbo:<id>» en grados) con su valor.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["nombre", "valor"],
+            "properties": {
+              "nombre": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "valor": {
+                "type": "number"
+              }
+            }
+          },
+          "maxItems": 64
+        },
+        "costo": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Costo soft_l1 del ajuste (con residuos chicos, ½ χ²)."
+        },
+        "arranques": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "elegido": {
+          "type": "boolean",
+          "description": "El de menor costo: el que se muestra."
+        },
+        "en_margen": {
+          "type": "boolean",
+          "description": "Otro modo dentro del margen de costo del elegido: se presenta como hipótesis."
+        }
+      }
+    },
+    "InversionAlternativa": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Otro modo del multiarranque dentro del margen de costo del mejor (ADR 0091), con su propia estimación: la misma forma que la inversión, sin sus modos ni alternativas.",
+      "required": [
+        "semilla",
+        "muestras",
+        "evidencia",
+        "parametros",
+        "velocidad_impacto",
+        "residuos",
+        "convergio"
+      ],
+      "properties": {
+        "semilla": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "muestras": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "evidencia": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "pattern": "^(reposo|rumbo_final|marcas_frenado|marcas_despues|proyeccion|dano|dano_minimo|reposo_supuesto|rumbo_final_supuesto|orden_alcance|paso|punto_inicial|velocidad_declarada):[A-Za-z0-9_-]+$"
+          }
+        },
+        "parametros": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParametroInvertido"
+          },
+          "maxItems": 32
+        },
+        "velocidad_impacto": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VelocidadImpactoInvertida"
+          },
+          "maxItems": 16
+        },
+        "residuos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Residuo"
+          },
+          "maxItems": 128
+        },
+        "convergio": {
+          "type": "boolean"
+        },
+        "ajuste_completo": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "El ajuste conjunto con todos los parámetros libres, cuando la evidencia no fija alguno (ADR 0091): la reconstrucción que mejor la cumple, aunque no la fije. Sus valores no son estimaciones.",
+          "required": ["valores", "residuos"],
+          "properties": {
+            "valores": {
+              "type": "array",
+              "description": "Cada parámetro («velocidad:<id>» en km/h, «rumbo:<id>» en grados) con su valor.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["nombre", "valor"],
+                "properties": {
+                  "nombre": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "valor": {
+                    "type": "number"
+                  }
+                }
+              },
+              "maxItems": 64
+            },
+            "residuos": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Residuo"
+              },
+              "maxItems": 128
+            }
+          }
+        }
+      }
+    },
+    "Inconsistencia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["codigo", "mensaje", "datos"],
+      "properties": {
+        "codigo": {
+          "type": "string",
+          "enum": [
+            "detenido_con_velocidad",
+            "marcas_vs_velocidad",
+            "proyeccion_vs_velocidad",
+            "dano_vs_velocidad",
+            "reposo_inalcanzable",
+            "velocidad_vs_evidencia",
+            "fuera_de_la_via_del_mapa",
+            "dano_no_alcanzado",
+            "reposo_supuesto_vs_dano"
+          ]
+        },
+        "mensaje": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "datos": {
+          "$ref": "#/$defs/DatosInconsistencia"
+        }
+      }
+    },
+    "DatosInconsistencia": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Números detrás de la bandera (km/h y m); los pares son [mínimo, máximo].",
+      "required": ["vehiculo"],
+      "properties": {
+        "vehiculo": {
+          "$ref": "#/$defs/Id"
+        },
+        "velocidad_kmh": {
+          "type": "number"
+        },
+        "marcas_m": {
+          "type": "number"
+        },
+        "minima_kmh": {
+          "type": "number"
+        },
+        "declarada_max_kmh": {
+          "type": "number"
+        },
+        "distancia_m": {
+          "type": "number"
+        },
+        "rango_kmh": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "dano_minimo_kmh": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "reconstruccion_kmh": {
+          "type": "number"
+        },
+        "dano_kmh": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "velocidades_kmh": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "distancia_minima_m": {
+          "type": "number"
+        },
+        "evidencia_kmh": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "declarada_kmh": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "evidencia": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "DanoPosterior": {
+      "type": "object",
+      "description": "El daño de un impacto posterior (carambola) en un vehículo que ya tenía daño de un impacto anterior: el mismo perfil que `Dano`, con el evento, el instante, el delta-v y la PDOF de ese impacto (desde 1.9.0, ADR 0066).",
+      "additionalProperties": false,
+      "required": [
+        "evento_id",
+        "t",
+        "delta_v_kmh",
+        "perfil_m",
+        "ancho_m",
+        "centro_m",
+        "energia_j",
+        "origen_rigidez"
+      ],
+      "properties": {
+        "evento_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "t": {
+          "type": "number",
+          "description": "Instante del impacto (s; el primer impacto es t = 0)."
+        },
+        "delta_v_kmh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pdof_horas": {
+          "type": "number"
+        },
+        "perfil_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 6,
+          "maxItems": 6,
+          "description": "C1 a C6 equiespaciados sobre el ancho dañado: de izquierda a derecha del vehículo en el frente y en la parte trasera, de adelante hacia atrás en los costados (convención CRASH3)."
+        },
+        "ancho_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "centro_m": {
+          "type": "number",
+          "description": "Centro del ancho dañado a lo largo de la cara golpeada (m): positivo hacia la izquierda en el frente o la parte trasera, hacia adelante en los costados."
+        },
+        "energia_j": {
+          "type": "number",
+          "minimum": 0
+        },
+        "origen_rigidez": {
+          "type": "string",
+          "enum": ["nhtsa", "reporte", "supuesto", "sin impacto"],
+          "title": "OrigenRigidez"
+        },
+        "cdc": {
+          "$ref": "#/$defs/ZonaCDC"
+        }
+      }
+    },
+    "SimulacionAgentes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contacto"],
+      "description": "Lo que pasa con esas decisiones: el primer contacto entre vehículos o, si no hay, la distancia mínima a la que quedaron.",
+      "properties": {
+        "contacto": {
+          "type": "boolean"
+        },
+        "t": {
+          "type": "number"
+        },
+        "vehiculos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "velocidades_kmh": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["vehiculo", "valor"],
+            "properties": {
+              "vehiculo": {
+                "$ref": "#/$defs/Id"
+              },
+              "valor": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "velocidad_relativa_kmh": {
+          "type": "number"
+        },
+        "distancia_minima_m": {
+          "type": "number"
+        },
+        "trayectorias": {
+          "type": "array",
+          "maxItems": 64,
+          "description": "Por dónde va cada vehículo con esas decisiones, del inicio hasta el primer contacto (o hasta el fin del horizonte si no hay), cada 0.1 s y en el instante final, con su velocidad (m/s). Sirve para dibujar el «¿y si…?»; no cambia ninguna cifra.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["vehiculo", "t", "x", "y", "rumbo", "vx", "vy"],
+            "properties": {
+              "vehiculo": {
+                "$ref": "#/$defs/Id"
+              },
+              "t": {
+                "$ref": "#/$defs/Numeros"
+              },
+              "x": {
+                "$ref": "#/$defs/Numeros"
+              },
+              "y": {
+                "$ref": "#/$defs/Numeros"
+              },
+              "rumbo": {
+                "$ref": "#/$defs/Numeros"
+              },
+              "vx": {
+                "$ref": "#/$defs/Numeros"
+              },
+              "vy": {
+                "$ref": "#/$defs/Numeros"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ConductorAgente": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vehiculo", "tiempo_reaccion_s"],
+      "properties": {
+        "vehiculo": {
+          "$ref": "#/$defs/Id"
+        },
+        "tiempo_reaccion_s": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["valor", "rango", "fuente"],
+          "properties": {
+            "valor": {
+              "type": "number"
+            },
+            "rango": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "fuente": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tipo", "t", "origen"],
+          "properties": {
+            "tipo": {
+              "type": "string",
+              "enum": ["frenar", "volantear_izquierda", "volantear_derecha", "seguir"]
+            },
+            "t": {
+              "type": "number"
+            },
+            "origen": {
+              "type": "string",
+              "enum": ["perito", "reconstruccion", "reaccion"]
+            },
+            "ante": {
+              "$ref": "#/$defs/Id"
+            },
+            "percibio_t": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "Agentes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dt", "t_inicio", "t_fin", "conductores", "resultado", "linea_base"],
+      "description": "Los conductores como agentes (R12a, ADR 0088): solo cuando algún vehículo trae conductor. `resultado` es con las decisiones del perito; `linea_base`, con las de la reconstrucción.",
+      "properties": {
+        "dt": {
+          "type": "number"
+        },
+        "t_inicio": {
+          "type": "number"
+        },
+        "t_fin": {
+          "type": "number"
+        },
+        "conductores": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConductorAgente"
+          },
+          "maxItems": 32
+        },
+        "resultado": {
+          "$ref": "#/$defs/SimulacionAgentes"
+        },
+        "linea_base": {
+          "$ref": "#/$defs/SimulacionAgentes"
+        },
+        "sensibilidad": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["muestras", "semilla", "vehiculos", "sin_contacto"],
+          "properties": {
+            "muestras": {
+              "type": "integer"
+            },
+            "semilla": {
+              "type": "integer"
+            },
+            "vehiculos": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "sin_contacto": {
+              "type": "integer"
+            },
+            "velocidad_relativa_kmh": {
+              "$ref": "#/$defs/Percentiles"
+            }
+          }
+        },
+        "supuestos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "maxItems": 16
+        }
+      }
+    }
+  }
+}

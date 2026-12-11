@@ -1,0 +1,84 @@
+{
+  "fecha": "2026-11-16T00:29:09.076Z",
+  "cifra_antes": "Repetir\nVelocidad antes del impacto\n\n102\nkm/h\nB · Camaro\nrango 72–99\n\nReconstrucción física de Croquis · mejor ajuste\n\nCómo se reparten las simulaciones\nA · Jetta\n40 km/h\nLo fijan\n5 evidencias · 1 decisión de Croquis",
+  "pausa_antes_del_3d_s": 0,
+  "unity_listo_s": 11.792,
+  "marcas": {
+    "arranque": 0,
+    "precarga": 0.1,
+    "precarga_lista": 0.1,
+    "cargador": 0.1,
+    "cargador_listo": 0.3,
+    "instancia": 1.3,
+    "listo": 2.2,
+    "solver": 2.2,
+    "solver_listo": 2.2,
+    "cargar_caso": 2.8,
+    "caso_cargado": 11.6
+  },
+  "pasos_unity": {
+    "leer_sobre": 7.6,
+    "leer_paquete": 706.5,
+    "caracteres_paquete": 293479,
+    "vehiculos": 1723.7,
+    "cielo": 1723.8,
+    "escenario": 2212.2,
+    "caso_y_terreno": 2222.3,
+    "estacionados_y_personas": 2223.1,
+    "antes_de_unir_sombras": 2271.4,
+    "sombras_unidas": 2274.4,
+    "total": 2274.9,
+    "primer_cuadro": 7434.7,
+    "segundo_cuadro": 7450.6,
+    "hasta_cargado": 8169.2,
+    "pedido": 846293570,
+    "tipo": "perfil"
+  },
+  "bytes_unity": [
+    {
+      "archivo": "1407f62e0aade1e7f9b0bca1b6902696.loader.js",
+      "kb": 0,
+      "s": 0.3
+    },
+    {
+      "archivo": "7951c035bbf9749819daba5d4e3f9ef0.framework.js",
+      "kb": 0,
+      "s": 0.4
+    },
+    {
+      "archivo": "15a48099c86e3d4c5b49e84643c915be.wasm",
+      "kb": 0,
+      "s": 2.3
+    },
+    {
+      "archivo": "48665d24501cf08c456adfc9e5b9a2a7.data",
+      "kb": 0,
+      "s": 3.2
+    },
+    {
+      "archivo": "1407f62e0aade1e7f9b0bca1b6902696.loader.js",
+      "kb": 0,
+      "s": 0.2
+    }
+  ],
+  "poste_antes": {
+    "x": 17.953,
+    "y": 3.741
+  },
+  "cifra_despues": "Repetir\nVelocidad antes del impacto\n\n48\nkm/h\nA · Jetta\nrango 43–53\n\nReconstrucción física de Croquis · mejor ajuste\n\nCómo se reparten las simulaciones\nB · Camaro\n27 km/h\nLo fijan\n5 evidencias · 1 decisión de Croquis",
+  "fotos": [
+    {
+      "etiqueta": "Antes del impacto (−1 s)",
+      "bytes": 973690
+    },
+    {
+      "etiqueta": "En el impacto (0 s)",
+      "bytes": 947590
+    },
+    {
+      "etiqueta": "En reposo (+4.1 s)",
+      "bytes": 970734
+    }
+  ],
+  "errores": []
+}

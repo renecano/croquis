@@ -1,0 +1,32 @@
+{
+  "name": "@croquis/cesvi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Método de cálculo de los dictámenes de CESVI y la reproducción de un dictamen (prototipo CESVI)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "corpus": "tsx ../../data/cesvi/scripts/corpus.mts",
+    "narracion": "tsx ../../data/cesvi/scripts/narracion.mts"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "catalog:",
+    "@croquis/extraction": "workspace:*",
+    "@croquis/scene-schema": "workspace:*",
+    "@croquis/solver-ts": "workspace:*"
+  }
+}

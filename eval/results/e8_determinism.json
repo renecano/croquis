@@ -1,0 +1,685 @@
+{
+  "name": "e8_determinism",
+  "generated_at": "2026-11-15T23:43:13.867Z",
+  "git_commit": "de304826",
+  "criterio": "PLAN §8: igualdad exacta entre navegadores y repeticiones del resultado completo del solver y del horneado con Rapier (restos, volcaduras y ragdolls)",
+  "navegadores": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "repeticiones": 2,
+  "escenas_identicas": 14,
+  "escenas_total": 14,
+  "horneados_identicos": 14,
+  "calidad_horneado": "media",
+  "horneado_igual_en_baja_y_ultra": true,
+  "cumple": true,
+  "escenas": [
+    {
+      "escena": "alcance",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "c18470ee5e151b999913cd1776ca07a2c7cbb624e3ce2d52703780c7c660b57b",
+          "c18470ee5e151b999913cd1776ca07a2c7cbb624e3ce2d52703780c7c660b57b"
+        ],
+        "firefox": [
+          "c18470ee5e151b999913cd1776ca07a2c7cbb624e3ce2d52703780c7c660b57b",
+          "c18470ee5e151b999913cd1776ca07a2c7cbb624e3ce2d52703780c7c660b57b"
+        ],
+        "webkit": [
+          "c18470ee5e151b999913cd1776ca07a2c7cbb624e3ce2d52703780c7c660b57b",
+          "c18470ee5e151b999913cd1776ca07a2c7cbb624e3ce2d52703780c7c660b57b"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "carambola",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "288bfb122685938cad6452d0626e828d2ec96f1ad6fe9735253d9444790a0556",
+          "288bfb122685938cad6452d0626e828d2ec96f1ad6fe9735253d9444790a0556"
+        ],
+        "firefox": [
+          "288bfb122685938cad6452d0626e828d2ec96f1ad6fe9735253d9444790a0556",
+          "288bfb122685938cad6452d0626e828d2ec96f1ad6fe9735253d9444790a0556"
+        ],
+        "webkit": [
+          "288bfb122685938cad6452d0626e828d2ec96f1ad6fe9735253d9444790a0556",
+          "288bfb122685938cad6452d0626e828d2ec96f1ad6fe9735253d9444790a0556"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "frontal_curva",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "1b9d25692c1f18e783338a083af48da22144df5fc39988aaf4d79812e63e8cf6",
+          "1b9d25692c1f18e783338a083af48da22144df5fc39988aaf4d79812e63e8cf6"
+        ],
+        "firefox": [
+          "1b9d25692c1f18e783338a083af48da22144df5fc39988aaf4d79812e63e8cf6",
+          "1b9d25692c1f18e783338a083af48da22144df5fc39988aaf4d79812e63e8cf6"
+        ],
+        "webkit": [
+          "1b9d25692c1f18e783338a083af48da22144df5fc39988aaf4d79812e63e8cf6",
+          "1b9d25692c1f18e783338a083af48da22144df5fc39988aaf4d79812e63e8cf6"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "glorieta",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "866efc5bb5fde6a84b9fbaeb122fc1b2ada12c10f9c6b7496b783ce2ca2264a9",
+          "866efc5bb5fde6a84b9fbaeb122fc1b2ada12c10f9c6b7496b783ce2ca2264a9"
+        ],
+        "firefox": [
+          "866efc5bb5fde6a84b9fbaeb122fc1b2ada12c10f9c6b7496b783ce2ca2264a9",
+          "866efc5bb5fde6a84b9fbaeb122fc1b2ada12c10f9c6b7496b783ce2ca2264a9"
+        ],
+        "webkit": [
+          "866efc5bb5fde6a84b9fbaeb122fc1b2ada12c10f9c6b7496b783ce2ca2264a9",
+          "866efc5bb5fde6a84b9fbaeb122fc1b2ada12c10f9c6b7496b783ce2ca2264a9"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "interseccion_toluca",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "7ca76f93d7356fc344618408298f5d6bc25c1819a01be5b08134dfe2ab5a9107",
+          "7ca76f93d7356fc344618408298f5d6bc25c1819a01be5b08134dfe2ab5a9107"
+        ],
+        "firefox": [
+          "7ca76f93d7356fc344618408298f5d6bc25c1819a01be5b08134dfe2ab5a9107",
+          "7ca76f93d7356fc344618408298f5d6bc25c1819a01be5b08134dfe2ab5a9107"
+        ],
+        "webkit": [
+          "7ca76f93d7356fc344618408298f5d6bc25c1819a01be5b08134dfe2ab5a9107",
+          "7ca76f93d7356fc344618408298f5d6bc25c1819a01be5b08134dfe2ab5a9107"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "lateral_interseccion",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "cebeba13975620d15eda79f80efab2973c9816452aa17e0587eca1e510929ef0",
+          "cebeba13975620d15eda79f80efab2973c9816452aa17e0587eca1e510929ef0"
+        ],
+        "firefox": [
+          "cebeba13975620d15eda79f80efab2973c9816452aa17e0587eca1e510929ef0",
+          "cebeba13975620d15eda79f80efab2973c9816452aa17e0587eca1e510929ef0"
+        ],
+        "webkit": [
+          "cebeba13975620d15eda79f80efab2973c9816452aa17e0587eca1e510929ef0",
+          "cebeba13975620d15eda79f80efab2973c9816452aa17e0587eca1e510929ef0"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "motociclista",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "3f08de1c0be4d9392fca4a89a4bf4feda6a096cf0049473084a564c13861fdd1",
+          "3f08de1c0be4d9392fca4a89a4bf4feda6a096cf0049473084a564c13861fdd1"
+        ],
+        "firefox": [
+          "3f08de1c0be4d9392fca4a89a4bf4feda6a096cf0049473084a564c13861fdd1",
+          "3f08de1c0be4d9392fca4a89a4bf4feda6a096cf0049473084a564c13861fdd1"
+        ],
+        "webkit": [
+          "3f08de1c0be4d9392fca4a89a4bf4feda6a096cf0049473084a564c13861fdd1",
+          "3f08de1c0be4d9392fca4a89a4bf4feda6a096cf0049473084a564c13861fdd1"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "nocturno_lluvia",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "ddc86d0d9051716092921b9c0a13dbbd3ddbd86c2c20b4eb2d900e316c3d0573",
+          "ddc86d0d9051716092921b9c0a13dbbd3ddbd86c2c20b4eb2d900e316c3d0573"
+        ],
+        "firefox": [
+          "ddc86d0d9051716092921b9c0a13dbbd3ddbd86c2c20b4eb2d900e316c3d0573",
+          "ddc86d0d9051716092921b9c0a13dbbd3ddbd86c2c20b4eb2d900e316c3d0573"
+        ],
+        "webkit": [
+          "ddc86d0d9051716092921b9c0a13dbbd3ddbd86c2c20b4eb2d900e316c3d0573",
+          "ddc86d0d9051716092921b9c0a13dbbd3ddbd86c2c20b4eb2d900e316c3d0573"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "objeto_fijo_arbol",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "f8dcfa21f8937572821066deebba56e8773f8f69e32dc49c5bebb0db64fecf29",
+          "f8dcfa21f8937572821066deebba56e8773f8f69e32dc49c5bebb0db64fecf29"
+        ],
+        "firefox": [
+          "f8dcfa21f8937572821066deebba56e8773f8f69e32dc49c5bebb0db64fecf29",
+          "f8dcfa21f8937572821066deebba56e8773f8f69e32dc49c5bebb0db64fecf29"
+        ],
+        "webkit": [
+          "f8dcfa21f8937572821066deebba56e8773f8f69e32dc49c5bebb0db64fecf29",
+          "f8dcfa21f8937572821066deebba56e8773f8f69e32dc49c5bebb0db64fecf29"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "peaton_cruce",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "ffe8009e98187cc248c68e5f14d6b3d621c94e14799ed6192dfe91f9897d0a17",
+          "ffe8009e98187cc248c68e5f14d6b3d621c94e14799ed6192dfe91f9897d0a17"
+        ],
+        "firefox": [
+          "ffe8009e98187cc248c68e5f14d6b3d621c94e14799ed6192dfe91f9897d0a17",
+          "ffe8009e98187cc248c68e5f14d6b3d621c94e14799ed6192dfe91f9897d0a17"
+        ],
+        "webkit": [
+          "ffe8009e98187cc248c68e5f14d6b3d621c94e14799ed6192dfe91f9897d0a17",
+          "ffe8009e98187cc248c68e5f14d6b3d621c94e14799ed6192dfe91f9897d0a17"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "poste",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "95482ffbd6ba8d660a3fc66cd2c4ea3b218cfa51044f9131cb6325af4de43157",
+          "95482ffbd6ba8d660a3fc66cd2c4ea3b218cfa51044f9131cb6325af4de43157"
+        ],
+        "firefox": [
+          "95482ffbd6ba8d660a3fc66cd2c4ea3b218cfa51044f9131cb6325af4de43157",
+          "95482ffbd6ba8d660a3fc66cd2c4ea3b218cfa51044f9131cb6325af4de43157"
+        ],
+        "webkit": [
+          "95482ffbd6ba8d660a3fc66cd2c4ea3b218cfa51044f9131cb6325af4de43157",
+          "95482ffbd6ba8d660a3fc66cd2c4ea3b218cfa51044f9131cb6325af4de43157"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "reversa",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "420b543ee6a2d52082ab03b75b4465c08899df93d232551a97ebe31757aae3aa",
+          "420b543ee6a2d52082ab03b75b4465c08899df93d232551a97ebe31757aae3aa"
+        ],
+        "firefox": [
+          "420b543ee6a2d52082ab03b75b4465c08899df93d232551a97ebe31757aae3aa",
+          "420b543ee6a2d52082ab03b75b4465c08899df93d232551a97ebe31757aae3aa"
+        ],
+        "webkit": [
+          "420b543ee6a2d52082ab03b75b4465c08899df93d232551a97ebe31757aae3aa",
+          "420b543ee6a2d52082ab03b75b4465c08899df93d232551a97ebe31757aae3aa"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "terraceria_topes",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "08adae69103fc14c4f33c6006761124b806aea633a3469886a2d828a097d0249",
+          "08adae69103fc14c4f33c6006761124b806aea633a3469886a2d828a097d0249"
+        ],
+        "firefox": [
+          "08adae69103fc14c4f33c6006761124b806aea633a3469886a2d828a097d0249",
+          "08adae69103fc14c4f33c6006761124b806aea633a3469886a2d828a097d0249"
+        ],
+        "webkit": [
+          "08adae69103fc14c4f33c6006761124b806aea633a3469886a2d828a097d0249",
+          "08adae69103fc14c4f33c6006761124b806aea633a3469886a2d828a097d0249"
+        ]
+      },
+      "diferencias": {}
+    },
+    {
+      "escena": "volcadura",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "d95fdf206d69272af9853e10608980aa97073d4c93e11b22401722b005a1d9e4",
+          "d95fdf206d69272af9853e10608980aa97073d4c93e11b22401722b005a1d9e4"
+        ],
+        "firefox": [
+          "d95fdf206d69272af9853e10608980aa97073d4c93e11b22401722b005a1d9e4",
+          "d95fdf206d69272af9853e10608980aa97073d4c93e11b22401722b005a1d9e4"
+        ],
+        "webkit": [
+          "d95fdf206d69272af9853e10608980aa97073d4c93e11b22401722b005a1d9e4",
+          "d95fdf206d69272af9853e10608980aa97073d4c93e11b22401722b005a1d9e4"
+        ]
+      },
+      "diferencias": {}
+    }
+  ],
+  "horneado": [
+    {
+      "escena": "alcance",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "eecaaee47bcf20c7f5f0c051ce473fe06781011ecb3ad0d410eb541532264ba5",
+          "eecaaee47bcf20c7f5f0c051ce473fe06781011ecb3ad0d410eb541532264ba5"
+        ],
+        "firefox": [
+          "eecaaee47bcf20c7f5f0c051ce473fe06781011ecb3ad0d410eb541532264ba5",
+          "eecaaee47bcf20c7f5f0c051ce473fe06781011ecb3ad0d410eb541532264ba5"
+        ],
+        "webkit": [
+          "eecaaee47bcf20c7f5f0c051ce473fe06781011ecb3ad0d410eb541532264ba5",
+          "eecaaee47bcf20c7f5f0c051ce473fe06781011ecb3ad0d410eb541532264ba5"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 45,
+          "sha256": "4bc35c09822c06c5df4979ec660613befd2ce04fc5689e30caf53490fe4ba47d"
+        },
+        "volcaduras": [],
+        "ragdolls": []
+      }
+    },
+    {
+      "escena": "carambola",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "4a0d1ae9c0baca10ed062f437dd9539139e7868d33db844cd4f384277885d409",
+          "4a0d1ae9c0baca10ed062f437dd9539139e7868d33db844cd4f384277885d409"
+        ],
+        "firefox": [
+          "4a0d1ae9c0baca10ed062f437dd9539139e7868d33db844cd4f384277885d409",
+          "4a0d1ae9c0baca10ed062f437dd9539139e7868d33db844cd4f384277885d409"
+        ],
+        "webkit": [
+          "4a0d1ae9c0baca10ed062f437dd9539139e7868d33db844cd4f384277885d409",
+          "4a0d1ae9c0baca10ed062f437dd9539139e7868d33db844cd4f384277885d409"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 45,
+          "sha256": "9b52ecfc2374f209deaad7c55dc756586deadfb6585a44ac0f88be2a7062896c"
+        },
+        "volcaduras": [],
+        "ragdolls": []
+      }
+    },
+    {
+      "escena": "frontal_curva",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "88ed7fa30876f1e90e4c835f5d301678c06449b48d47c2ad8cae12aee65a438d",
+          "88ed7fa30876f1e90e4c835f5d301678c06449b48d47c2ad8cae12aee65a438d"
+        ],
+        "firefox": [
+          "88ed7fa30876f1e90e4c835f5d301678c06449b48d47c2ad8cae12aee65a438d",
+          "88ed7fa30876f1e90e4c835f5d301678c06449b48d47c2ad8cae12aee65a438d"
+        ],
+        "webkit": [
+          "88ed7fa30876f1e90e4c835f5d301678c06449b48d47c2ad8cae12aee65a438d",
+          "88ed7fa30876f1e90e4c835f5d301678c06449b48d47c2ad8cae12aee65a438d"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 64,
+          "sha256": "590dfbe249001123a8814128a5e202a5953159e41a92f97205b2337f85467e9b"
+        },
+        "volcaduras": [],
+        "ragdolls": []
+      }
+    },
+    {
+      "escena": "glorieta",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "8fa55c7e533c4512296e0f8e370e835a4bc8a611b862f3a56a3ed4ab9d183c79",
+          "8fa55c7e533c4512296e0f8e370e835a4bc8a611b862f3a56a3ed4ab9d183c79"
+        ],
+        "firefox": [
+          "8fa55c7e533c4512296e0f8e370e835a4bc8a611b862f3a56a3ed4ab9d183c79",
+          "8fa55c7e533c4512296e0f8e370e835a4bc8a611b862f3a56a3ed4ab9d183c79"
+        ],
+        "webkit": [
+          "8fa55c7e533c4512296e0f8e370e835a4bc8a611b862f3a56a3ed4ab9d183c79",
+          "8fa55c7e533c4512296e0f8e370e835a4bc8a611b862f3a56a3ed4ab9d183c79"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 30,
+          "sha256": "5da4ece22f01b65c4c5b46c4a15f3aa49e7b2f049f312a00906edc8cec3ee8a0"
+        },
+        "volcaduras": [],
+        "ragdolls": []
+      }
+    },
+    {
+      "escena": "interseccion_toluca",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "acec862b5a835402774ba2660a7b2eb5e46b342e3a1c1317a9baee109f579d55",
+          "acec862b5a835402774ba2660a7b2eb5e46b342e3a1c1317a9baee109f579d55"
+        ],
+        "firefox": [
+          "acec862b5a835402774ba2660a7b2eb5e46b342e3a1c1317a9baee109f579d55",
+          "acec862b5a835402774ba2660a7b2eb5e46b342e3a1c1317a9baee109f579d55"
+        ],
+        "webkit": [
+          "acec862b5a835402774ba2660a7b2eb5e46b342e3a1c1317a9baee109f579d55",
+          "acec862b5a835402774ba2660a7b2eb5e46b342e3a1c1317a9baee109f579d55"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 150,
+          "sha256": "939312b35c96e0a73c8c0ce2e70321fea7023e434a7b06ad6bbab5e80cbb610b"
+        },
+        "volcaduras": [],
+        "ragdolls": []
+      }
+    },
+    {
+      "escena": "lateral_interseccion",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "533fbbd4b7f194b0acd43c8e4c83e8b4d4c3e25b7f63748be89b66a5be1cea9b",
+          "533fbbd4b7f194b0acd43c8e4c83e8b4d4c3e25b7f63748be89b66a5be1cea9b"
+        ],
+        "firefox": [
+          "533fbbd4b7f194b0acd43c8e4c83e8b4d4c3e25b7f63748be89b66a5be1cea9b",
+          "533fbbd4b7f194b0acd43c8e4c83e8b4d4c3e25b7f63748be89b66a5be1cea9b"
+        ],
+        "webkit": [
+          "533fbbd4b7f194b0acd43c8e4c83e8b4d4c3e25b7f63748be89b66a5be1cea9b",
+          "533fbbd4b7f194b0acd43c8e4c83e8b4d4c3e25b7f63748be89b66a5be1cea9b"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 60,
+          "sha256": "f58daa77f020df34bff9f5aa9af4a2bfa0109dd43948b0a7375c8a8a30a03a4c"
+        },
+        "volcaduras": [],
+        "ragdolls": []
+      }
+    },
+    {
+      "escena": "motociclista",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "d791ffebf9dfbd0d930731e2074397f9d507328d42e4aa20b074c75918a703e2",
+          "d791ffebf9dfbd0d930731e2074397f9d507328d42e4aa20b074c75918a703e2"
+        ],
+        "firefox": [
+          "d791ffebf9dfbd0d930731e2074397f9d507328d42e4aa20b074c75918a703e2",
+          "d791ffebf9dfbd0d930731e2074397f9d507328d42e4aa20b074c75918a703e2"
+        ],
+        "webkit": [
+          "d791ffebf9dfbd0d930731e2074397f9d507328d42e4aa20b074c75918a703e2",
+          "d791ffebf9dfbd0d930731e2074397f9d507328d42e4aa20b074c75918a703e2"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 30,
+          "sha256": "598ce2c81c59a8b0e5503f8e4ca2f8e35c170e0964529f8d3f513036e48c43c7"
+        },
+        "volcaduras": [],
+        "ragdolls": [
+          {
+            "persona": "per-b1",
+            "k": 0.9291437631523942,
+            "distancia": 15.438861909455989,
+            "sha256": "9b4604a755e5bcfe44acd894ab41a84356b54c659e9924b51b51b28ff6f1283a"
+          }
+        ]
+      }
+    },
+    {
+      "escena": "nocturno_lluvia",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "8b79764541acb9d4402d068f5b6db292e6b2b32e698c45443ebf61e70131cbfe",
+          "8b79764541acb9d4402d068f5b6db292e6b2b32e698c45443ebf61e70131cbfe"
+        ],
+        "firefox": [
+          "8b79764541acb9d4402d068f5b6db292e6b2b32e698c45443ebf61e70131cbfe",
+          "8b79764541acb9d4402d068f5b6db292e6b2b32e698c45443ebf61e70131cbfe"
+        ],
+        "webkit": [
+          "8b79764541acb9d4402d068f5b6db292e6b2b32e698c45443ebf61e70131cbfe",
+          "8b79764541acb9d4402d068f5b6db292e6b2b32e698c45443ebf61e70131cbfe"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 47,
+          "sha256": "0508b1b4ca22b4e892a569e01d411516e48d7b775832b52ef38cf619f2fd772b"
+        },
+        "volcaduras": [],
+        "ragdolls": []
+      }
+    },
+    {
+      "escena": "objeto_fijo_arbol",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "cc44f1666a4cfc55a2bef7a40c8d106dbea27e5100046bf154800d585fc6dc86",
+          "cc44f1666a4cfc55a2bef7a40c8d106dbea27e5100046bf154800d585fc6dc86"
+        ],
+        "firefox": [
+          "cc44f1666a4cfc55a2bef7a40c8d106dbea27e5100046bf154800d585fc6dc86",
+          "cc44f1666a4cfc55a2bef7a40c8d106dbea27e5100046bf154800d585fc6dc86"
+        ],
+        "webkit": [
+          "cc44f1666a4cfc55a2bef7a40c8d106dbea27e5100046bf154800d585fc6dc86",
+          "cc44f1666a4cfc55a2bef7a40c8d106dbea27e5100046bf154800d585fc6dc86"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 46,
+          "sha256": "1fc51892be367d66cabd16014597e938fd146a8d5d23223b633ce17a3883fa25"
+        },
+        "volcaduras": [],
+        "ragdolls": []
+      }
+    },
+    {
+      "escena": "peaton_cruce",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "a1e412c781a3df1d7d5e27e87e90d80da48b6d5e7379b69d6b6dc45ff24b4648",
+          "a1e412c781a3df1d7d5e27e87e90d80da48b6d5e7379b69d6b6dc45ff24b4648"
+        ],
+        "firefox": [
+          "a1e412c781a3df1d7d5e27e87e90d80da48b6d5e7379b69d6b6dc45ff24b4648",
+          "a1e412c781a3df1d7d5e27e87e90d80da48b6d5e7379b69d6b6dc45ff24b4648"
+        ],
+        "webkit": [
+          "a1e412c781a3df1d7d5e27e87e90d80da48b6d5e7379b69d6b6dc45ff24b4648",
+          "a1e412c781a3df1d7d5e27e87e90d80da48b6d5e7379b69d6b6dc45ff24b4648"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "volcaduras": [],
+        "ragdolls": [
+          {
+            "persona": "per-peaton",
+            "k": 0.9417797099169876,
+            "distancia": 4.8058133875306766,
+            "sha256": "aee4be814a4ccaa56863ddb411193dfabd06db352db6443220af243b3a97954f"
+          }
+        ]
+      }
+    },
+    {
+      "escena": "poste",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "b09c99b4a52c029ef936ac19ec1e48a7e35a6f7a584475922b9df9eae431d452",
+          "b09c99b4a52c029ef936ac19ec1e48a7e35a6f7a584475922b9df9eae431d452"
+        ],
+        "firefox": [
+          "b09c99b4a52c029ef936ac19ec1e48a7e35a6f7a584475922b9df9eae431d452",
+          "b09c99b4a52c029ef936ac19ec1e48a7e35a6f7a584475922b9df9eae431d452"
+        ],
+        "webkit": [
+          "b09c99b4a52c029ef936ac19ec1e48a7e35a6f7a584475922b9df9eae431d452",
+          "b09c99b4a52c029ef936ac19ec1e48a7e35a6f7a584475922b9df9eae431d452"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 16,
+          "sha256": "a9e78d79b1ec09133eb4bf983e774df37fb68fef79773ae4cfa057adcc726903"
+        },
+        "volcaduras": [],
+        "ragdolls": []
+      }
+    },
+    {
+      "escena": "reversa",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "357ea0879515960a99a4ccaf8a8a6e93689d14c72a55fcad5260273183102f9d",
+          "357ea0879515960a99a4ccaf8a8a6e93689d14c72a55fcad5260273183102f9d"
+        ],
+        "firefox": [
+          "357ea0879515960a99a4ccaf8a8a6e93689d14c72a55fcad5260273183102f9d",
+          "357ea0879515960a99a4ccaf8a8a6e93689d14c72a55fcad5260273183102f9d"
+        ],
+        "webkit": [
+          "357ea0879515960a99a4ccaf8a8a6e93689d14c72a55fcad5260273183102f9d",
+          "357ea0879515960a99a4ccaf8a8a6e93689d14c72a55fcad5260273183102f9d"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 30,
+          "sha256": "d1b2ce8df8d781529780b99304b2e4b72a0a5ef9c50f10f3fab84dabbb642f81"
+        },
+        "volcaduras": [],
+        "ragdolls": []
+      }
+    },
+    {
+      "escena": "terraceria_topes",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "e0b44a8460cd9452d2fa2e6667f2f04e17d367e61831c3efab9d415010b9e166",
+          "e0b44a8460cd9452d2fa2e6667f2f04e17d367e61831c3efab9d415010b9e166"
+        ],
+        "firefox": [
+          "e0b44a8460cd9452d2fa2e6667f2f04e17d367e61831c3efab9d415010b9e166",
+          "e0b44a8460cd9452d2fa2e6667f2f04e17d367e61831c3efab9d415010b9e166"
+        ],
+        "webkit": [
+          "e0b44a8460cd9452d2fa2e6667f2f04e17d367e61831c3efab9d415010b9e166",
+          "e0b44a8460cd9452d2fa2e6667f2f04e17d367e61831c3efab9d415010b9e166"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 46,
+          "sha256": "65e36d6ed16d6d741f59069d9acd94720c554ef3b58fcea0c06a31f4876b0b54"
+        },
+        "volcaduras": [],
+        "ragdolls": []
+      }
+    },
+    {
+      "escena": "volcadura",
+      "identico": true,
+      "hashes": {
+        "chromium": [
+          "ce2369b3e9f150cf9d59368ab16bb3310bc0c167ac49811a478c86f391aad903",
+          "ce2369b3e9f150cf9d59368ab16bb3310bc0c167ac49811a478c86f391aad903"
+        ],
+        "firefox": [
+          "ce2369b3e9f150cf9d59368ab16bb3310bc0c167ac49811a478c86f391aad903",
+          "ce2369b3e9f150cf9d59368ab16bb3310bc0c167ac49811a478c86f391aad903"
+        ],
+        "webkit": [
+          "ce2369b3e9f150cf9d59368ab16bb3310bc0c167ac49811a478c86f391aad903",
+          "ce2369b3e9f150cf9d59368ab16bb3310bc0c167ac49811a478c86f391aad903"
+        ]
+      },
+      "diferencias": {},
+      "contenido": {
+        "restos": {
+          "piezas": 105,
+          "sha256": "b088f789161c5a4e6b840eb51d40728e080e38b8bffc418fcdfa2a39a4276d8c"
+        },
+        "volcaduras": [
+          {
+            "vehiculo": "veh-a",
+            "sha256": "fc3cf086960d6bb8d84a88dee225b28727e2949a13e303f29c8d25c5e8a7f456"
+          }
+        ],
+        "ragdolls": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "huella": "db3ecf500908643f",
+  "base": "https://fmb6kf9hhoc8c9mk.public.blob.vercel-storage.com/",
+  "prefijo": "recursos/visor-unity/db3ecf500908643f/",
+  "loader": "a176709b5afc96cc1be608eba6781618.loader.js",
+  "data": "40189bd5d51deb935ea577480f2e3871.data",
+  "framework": "e0808d80d657e66f569eb0441b4c701f.framework.js",
+  "code": "323c954ea3184e317d02281f422d19de.wasm",
+  "caso": "axa_alcance.json",
+  "casos": [
+    "axa-dia",
+    "axa-noche",
+    "carambola-dia",
+    "carambola-noche",
+    "lateral_interseccion-dia",
+    "lateral_interseccion-noche",
+    "nocturno_lluvia-dia",
+    "nocturno_lluvia-noche",
+    "terraceria-dia",
+    "terraceria-noche"
+  ],
+  "puente": "1.5.0"
+}

@@ -1,0 +1,45 @@
+# Lo que Unity regenera (https://github.com/github/gitignore/blob/main/Unity.gitignore).
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/Assets/StreamingAssets/aa/
+.vs/
+.vsconfig
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-build.properties
+
+# El proyecto de pruebas sí se versiona; sus salidas no.
+!/tests/**/*.csproj
+/tests/**/bin/
+/tests/**/obj/
+
+# Lo escribe ConstruirVisor desde apps/web/recursos.json en cada build.
+/Assets/Resources/recursos_visor.json
+/Assets/Resources/recursos_visor.json.meta
+
+# Recursos del escenario: los trae tools/unity/recursos.mjs (ADR 0113).
+/Assets/Croquis/Recursos/
+/Assets/Croquis/Recursos.meta
+/Assets/Resources/PerformanceTestRun*

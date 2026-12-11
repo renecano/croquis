@@ -1,0 +1,885 @@
+{
+  "etiquetas": {
+    "antes/media": {
+      "etiqueta": "antes",
+      "calidad": "media",
+      "fecha": "2026-11-01T16:17:19.172Z",
+      "commit": "28406b1",
+      "navegador": "156.0.8078.4",
+      "capturas": [
+        {
+          "escena": "axa",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/antes/axa-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "axa",
+          "camara": "dano",
+          "archivo": "capturas/t1/antes/axa-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/antes/carambola-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "dano",
+          "archivo": "capturas/t1/antes/carambola-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/antes/lateral_interseccion-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "dano",
+          "archivo": "capturas/t1/antes/lateral_interseccion-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/antes/nocturno_lluvia-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "dano",
+          "archivo": "capturas/t1/antes/nocturno_lluvia-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        }
+      ],
+      "fps": {
+        "axa": {
+          "backend": "webgpu",
+          "fps_promedio": 59.1,
+          "fps_mediana": 82,
+          "fps_p1_bajo": 36.9,
+          "llamadas_dibujo": 97,
+          "triangulos": 165120,
+          "tiempo_hasta_listo_ms": 5791
+        },
+        "lateral_interseccion": {
+          "backend": "webgpu",
+          "fps_promedio": 58.6,
+          "fps_mediana": 93.5,
+          "fps_p1_bajo": 18.7,
+          "llamadas_dibujo": 147,
+          "triangulos": 230371,
+          "tiempo_hasta_listo_ms": 4728
+        },
+        "nocturno_lluvia": {
+          "backend": "webgpu",
+          "fps_promedio": 22.7,
+          "fps_mediana": 357.1,
+          "fps_p1_bajo": 1.6,
+          "llamadas_dibujo": 81,
+          "triangulos": 244717,
+          "tiempo_hasta_listo_ms": 4582
+        },
+        "carambola": {
+          "backend": "webgpu",
+          "fps_promedio": 37.6,
+          "fps_mediana": 98,
+          "fps_p1_bajo": 1.5,
+          "llamadas_dibujo": 187,
+          "triangulos": 190300,
+          "tiempo_hasta_listo_ms": 4702
+        }
+      },
+      "cumple_media": true
+    },
+    "t1.1/media": {
+      "etiqueta": "t1.1",
+      "calidad": "media",
+      "fecha": "2026-11-02T04:08:47.762Z",
+      "commit": "28406b1",
+      "navegador": "156.0.8078.4",
+      "capturas": [
+        {
+          "escena": "axa",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.1/axa-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "axa",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.1/axa-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.1/carambola-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.1/carambola-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.1/lateral_interseccion-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.1/lateral_interseccion-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.1/nocturno_lluvia-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.1/nocturno_lluvia-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        }
+      ],
+      "fps": {
+        "axa": {
+          "backend": "webgpu",
+          "fps_promedio": 64.6,
+          "fps_mediana": 66.2,
+          "fps_p1_bajo": 41.3,
+          "llamadas_dibujo": 117,
+          "triangulos": 194077,
+          "tiempo_hasta_listo_ms": 4414
+        },
+        "lateral_interseccion": {
+          "backend": "webgpu",
+          "fps_promedio": 63.5,
+          "fps_mediana": 65.8,
+          "fps_p1_bajo": 36.2,
+          "llamadas_dibujo": 147,
+          "triangulos": 230371,
+          "tiempo_hasta_listo_ms": 3614
+        },
+        "nocturno_lluvia": {
+          "backend": "webgpu",
+          "fps_promedio": 20.8,
+          "fps_mediana": 38.9,
+          "fps_p1_bajo": 23.1,
+          "llamadas_dibujo": 88,
+          "triangulos": 246253,
+          "tiempo_hasta_listo_ms": 4056
+        },
+        "carambola": {
+          "backend": "webgpu",
+          "fps_promedio": 59.9,
+          "fps_mediana": 64.9,
+          "fps_p1_bajo": 28.2,
+          "llamadas_dibujo": 134,
+          "triangulos": 143958,
+          "tiempo_hasta_listo_ms": 3860
+        }
+      },
+      "cumple_media": false
+    },
+    "t1.2/media": {
+      "etiqueta": "t1.2",
+      "calidad": "media",
+      "fecha": "2026-11-03T13:28:13.620Z",
+      "commit": "9022fb6",
+      "navegador": "156.0.8078.4",
+      "capturas": [
+        {
+          "escena": "axa",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.2/axa-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "axa",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.2/axa-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.2/carambola-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.2/carambola-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.2/lateral_interseccion-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.2/lateral_interseccion-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.2/nocturno_lluvia-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.2/nocturno_lluvia-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        }
+      ],
+      "fps": {
+        "axa": {
+          "backend": "webgpu",
+          "fps_promedio": 52.1,
+          "fps_mediana": 62.9,
+          "fps_p1_bajo": 25.1,
+          "llamadas_dibujo": 128,
+          "triangulos": 205029,
+          "tiempo_hasta_listo_ms": 5402
+        },
+        "lateral_interseccion": {
+          "backend": "webgpu",
+          "fps_promedio": 74.8,
+          "fps_mediana": 76.9,
+          "fps_p1_bajo": 41.7,
+          "llamadas_dibujo": 147,
+          "triangulos": 230371,
+          "tiempo_hasta_listo_ms": 2464
+        },
+        "nocturno_lluvia": {
+          "backend": "webgpu",
+          "fps_promedio": 38.4,
+          "fps_mediana": 68.5,
+          "fps_p1_bajo": 35.7,
+          "llamadas_dibujo": 88,
+          "triangulos": 230845,
+          "tiempo_hasta_listo_ms": 2930
+        },
+        "carambola": {
+          "backend": "webgpu",
+          "fps_promedio": 68,
+          "fps_mediana": 70.4,
+          "fps_p1_bajo": 35.3,
+          "llamadas_dibujo": 187,
+          "triangulos": 183276,
+          "tiempo_hasta_listo_ms": 2820
+        }
+      },
+      "cumple_media": true
+    },
+    "t1.3/media": {
+      "etiqueta": "t1.3",
+      "calidad": "media",
+      "fecha": "2026-11-03T14:47:40.894Z",
+      "commit": "7f588b6",
+      "navegador": "156.0.8078.4",
+      "capturas": [
+        {
+          "escena": "axa",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3/axa-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "axa",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3/axa-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3/carambola-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3/carambola-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3/lateral_interseccion-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3/lateral_interseccion-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3/nocturno_lluvia-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3/nocturno_lluvia-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        }
+      ],
+      "fps": {
+        "axa": {
+          "backend": "webgpu",
+          "fps_promedio": 53,
+          "fps_mediana": 67.6,
+          "fps_p1_bajo": 33.3,
+          "llamadas_dibujo": 155,
+          "triangulos": 277311,
+          "tiempo_hasta_listo_ms": 4318
+        },
+        "lateral_interseccion": {
+          "backend": "webgpu",
+          "fps_promedio": 67.5,
+          "fps_mediana": 70.9,
+          "fps_p1_bajo": 36.6,
+          "llamadas_dibujo": 155,
+          "triangulos": 254929,
+          "tiempo_hasta_listo_ms": 2565
+        },
+        "nocturno_lluvia": {
+          "backend": "webgpu",
+          "fps_promedio": 30,
+          "fps_mediana": 63.3,
+          "fps_p1_bajo": 25.3,
+          "llamadas_dibujo": 93,
+          "triangulos": 249799,
+          "tiempo_hasta_listo_ms": 2748
+        },
+        "carambola": {
+          "backend": "webgpu",
+          "fps_promedio": 61.7,
+          "fps_mediana": 64.5,
+          "fps_p1_bajo": 30.2,
+          "llamadas_dibujo": 195,
+          "triangulos": 205222,
+          "tiempo_hasta_listo_ms": 2537
+        }
+      },
+      "cumple_media": true
+    },
+    "t1.4-flota/media": {
+      "etiqueta": "t1.4-flota",
+      "calidad": "media",
+      "fecha": "2026-11-03T15:38:03.319Z",
+      "commit": "d39f577",
+      "navegador": "156.0.8078.4",
+      "capturas": [
+        {
+          "escena": "flota_a",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.4-flota/flota_a-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "flota_a",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.4-flota/flota_a-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "flota_b",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.4-flota/flota_b-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "flota_b",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.4-flota/flota_b-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        }
+      ],
+      "fps": null,
+      "cumple_media": null
+    },
+    "t1.4/media": {
+      "etiqueta": "t1.4",
+      "calidad": "media",
+      "fecha": "2026-11-03T16:50:36.909Z",
+      "commit": "852caf8",
+      "navegador": "156.0.8078.4",
+      "capturas": [
+        {
+          "escena": "axa",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.4/axa-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "axa",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.4/axa-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.4/carambola-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.4/carambola-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.4/lateral_interseccion-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.4/lateral_interseccion-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.4/nocturno_lluvia-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.4/nocturno_lluvia-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        }
+      ],
+      "fps": {
+        "axa": {
+          "backend": "webgpu",
+          "fps_promedio": 52.5,
+          "fps_mediana": 63.7,
+          "fps_p1_bajo": 27.9,
+          "llamadas_dibujo": 115,
+          "triangulos": 264011,
+          "tiempo_hasta_listo_ms": 3479
+        },
+        "lateral_interseccion": {
+          "backend": "webgpu",
+          "fps_promedio": 69.1,
+          "fps_mediana": 70.9,
+          "fps_p1_bajo": 36.4,
+          "llamadas_dibujo": 111,
+          "triangulos": 244145,
+          "tiempo_hasta_listo_ms": 2513
+        },
+        "nocturno_lluvia": {
+          "backend": "webgpu",
+          "fps_promedio": 36.9,
+          "fps_mediana": 61.7,
+          "fps_p1_bajo": 27.2,
+          "llamadas_dibujo": 82,
+          "triangulos": 243158,
+          "tiempo_hasta_listo_ms": 2566
+        },
+        "carambola": {
+          "backend": "webgpu",
+          "fps_promedio": 64.6,
+          "fps_mediana": 68,
+          "fps_p1_bajo": 21,
+          "llamadas_dibujo": 137,
+          "triangulos": 201278,
+          "tiempo_hasta_listo_ms": 2493
+        }
+      },
+      "cumple_media": true
+    },
+    "t1.5/media": {
+      "etiqueta": "t1.5",
+      "calidad": "media",
+      "fecha": "2026-11-03T19:40:18.301Z",
+      "commit": "5531b5c",
+      "navegador": "156.0.8078.4",
+      "capturas": [
+        {
+          "escena": "axa",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.5/axa-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "axa",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.5/axa-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.5/carambola-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.5/carambola-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.5/lateral_interseccion-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.5/lateral_interseccion-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.5/nocturno_lluvia-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.5/nocturno_lluvia-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        }
+      ],
+      "fps": {
+        "axa": {
+          "backend": "webgpu",
+          "fps_promedio": 59,
+          "fps_mediana": 70.9,
+          "fps_p1_bajo": 35.1,
+          "llamadas_dibujo": 115,
+          "triangulos": 264011,
+          "tiempo_hasta_listo_ms": 4711
+        },
+        "lateral_interseccion": {
+          "backend": "webgpu",
+          "fps_promedio": 73,
+          "fps_mediana": 74.6,
+          "fps_p1_bajo": 38.3,
+          "llamadas_dibujo": 111,
+          "triangulos": 243521,
+          "tiempo_hasta_listo_ms": 3275
+        },
+        "nocturno_lluvia": {
+          "backend": "webgpu",
+          "fps_promedio": 39.2,
+          "fps_mediana": 70.4,
+          "fps_p1_bajo": 34.4,
+          "llamadas_dibujo": 82,
+          "triangulos": 241614,
+          "tiempo_hasta_listo_ms": 3761
+        },
+        "carambola": {
+          "backend": "webgpu",
+          "fps_promedio": 72.4,
+          "fps_mediana": 73.5,
+          "fps_p1_bajo": 41.7,
+          "llamadas_dibujo": 137,
+          "triangulos": 201518,
+          "tiempo_hasta_listo_ms": 3528
+        }
+      },
+      "cumple_media": true
+    },
+    "t1.3b/media": {
+      "etiqueta": "t1.3b",
+      "calidad": "media",
+      "fecha": "2026-11-03T21:09:18.462Z",
+      "commit": "9d31a11",
+      "navegador": "156.0.8078.4",
+      "capturas": [
+        {
+          "escena": "axa",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3b/axa-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "axa",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3b/axa-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3b/carambola-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3b/carambola-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3b/lateral_interseccion-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3b/lateral_interseccion-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3b/nocturno_lluvia-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3b/nocturno_lluvia-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        }
+      ],
+      "fps": {
+        "axa": {
+          "backend": "webgpu",
+          "fps_promedio": 55.5,
+          "fps_mediana": 66.7,
+          "fps_p1_bajo": 27.5,
+          "llamadas_dibujo": 146,
+          "triangulos": 251633,
+          "tiempo_hasta_listo_ms": 3980
+        },
+        "lateral_interseccion": {
+          "backend": "webgpu",
+          "fps_promedio": 71,
+          "fps_mediana": 71.9,
+          "fps_p1_bajo": 38.8,
+          "llamadas_dibujo": 150,
+          "triangulos": 256871,
+          "tiempo_hasta_listo_ms": 2928
+        },
+        "nocturno_lluvia": {
+          "backend": "webgpu",
+          "fps_promedio": 40.7,
+          "fps_mediana": 72.5,
+          "fps_p1_bajo": 36.1,
+          "llamadas_dibujo": 87,
+          "triangulos": 254164,
+          "tiempo_hasta_listo_ms": 3123
+        },
+        "carambola": {
+          "backend": "webgpu",
+          "fps_promedio": 67.5,
+          "fps_mediana": 68.5,
+          "fps_p1_bajo": 31.2,
+          "llamadas_dibujo": 150,
+          "triangulos": 214886,
+          "tiempo_hasta_listo_ms": 3742
+        }
+      },
+      "cumple_media": true
+    },
+    "t1.3c/media": {
+      "etiqueta": "t1.3c",
+      "calidad": "media",
+      "fecha": "2026-11-04T17:41:55.260Z",
+      "commit": "75da0cf",
+      "navegador": "156.0.8078.4",
+      "capturas": [
+        {
+          "escena": "axa",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3c/axa-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "axa",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3c/axa-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3c/carambola-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "carambola",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3c/carambola-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3c/lateral_interseccion-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "lateral_interseccion",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3c/lateral_interseccion-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "cinematica",
+          "archivo": "capturas/t1/t1.3c/nocturno_lluvia-media-cinematica.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        },
+        {
+          "escena": "nocturno_lluvia",
+          "camara": "dano",
+          "archivo": "capturas/t1/t1.3c/nocturno_lluvia-media-dano.jpg",
+          "backend": "WebGPU",
+          "errores": []
+        }
+      ],
+      "fps": {
+        "axa": {
+          "backend": "webgpu",
+          "fps_promedio": 67.7,
+          "fps_mediana": 80.6,
+          "fps_p1_bajo": 37.9,
+          "llamadas_dibujo": 146,
+          "triangulos": 251633,
+          "tiempo_hasta_listo_ms": 3976
+        },
+        "lateral_interseccion": {
+          "backend": "webgpu",
+          "fps_promedio": 56.2,
+          "fps_mediana": 62.1,
+          "fps_p1_bajo": 24.9,
+          "llamadas_dibujo": 154,
+          "triangulos": 258399,
+          "tiempo_hasta_listo_ms": 3328
+        },
+        "nocturno_lluvia": {
+          "backend": "webgpu",
+          "fps_promedio": 29,
+          "fps_mediana": 65.8,
+          "fps_p1_bajo": 24.6,
+          "llamadas_dibujo": 89,
+          "triangulos": 254464,
+          "tiempo_hasta_listo_ms": 4062
+        },
+        "carambola": {
+          "backend": "webgpu",
+          "fps_promedio": 66,
+          "fps_mediana": 68,
+          "fps_p1_bajo": 31,
+          "llamadas_dibujo": 155,
+          "triangulos": 215278,
+          "tiempo_hasta_listo_ms": 3207
+        }
+      },
+      "cumple_media": true
+    }
+  },
+  "descripcion": "T1: capturas de las 4 escenas de referencia con la cámara cinematográfica y la del daño, antes y después de cada subtramo, y sus fps (protocolo de E6). René las aprueba a ojo; los fps son de CI manual.",
+  "escenas": {
+    "axa": "AXA, autopista federal de día",
+    "lateral_interseccion": "Cruce urbano (Toluca centro)",
+    "nocturno_lluvia": "Noche con lluvia (Tollocan)",
+    "carambola": "Carambola de R11 (Tollocan, semáforo)",
+    "flota_a": "Flota T1.4: van y autobús",
+    "flota_b": "Flota T1.4: combi y tractocamión"
+  },
+  "t_captura_s": 0.2
+}

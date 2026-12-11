@@ -1,0 +1,506 @@
+{
+  "name": "axa_diagnostico",
+  "generated_at": "2026-10-25T20:12:21Z",
+  "git_commit": "6a0786c",
+  "descripcion": "AXA A2010930: por qué la reconstrucción del solver da una velocidad de V2 distinta del 63.15 km/h del reporte de CESVI. Entradas, sensibilidad de V2 y métodos.",
+  "escena": "El caso de ejemplo de /cesvi (lectura grabada del reporte) con la versión de la evidencia sobre MEX 15D y V2 en reposo detrás de V1; inversión del port TS (4 muestras).",
+  "entradas": [
+    {
+      "entrada": "Masa de V2 (Tacoma)",
+      "cesvi": "1431.083 kg («m = 1431.083 kg»)",
+      "solver": "1431.083 kg",
+      "difiere": false,
+      "origen": "La lectura del reporte."
+    },
+    {
+      "entrada": "Masa de V1 (Silverado)",
+      "cesvi": "El reporte no la da.",
+      "solver": "2562.1 kg, de la ficha técnica de la Silverado 2500 HD 2007 de cuatro puertas (punto medio de su rango; data/SOURCES.md), supuesto",
+      "difiere": true,
+      "origen": "Dato que falta en el reporte; se toma de la ficha técnica de su modelo y año (cabina de cuatro puertas: el reporte describe la «puerta delantera» y la «ventanilla posterior izquierda del habitáculo»)."
+    },
+    {
+      "entrada": "Daños de V2 con medidas",
+      "cesvi": "Una deformación medida: el frente (la del McHenry)",
+      "solver": "1 (F)",
+      "difiere": false,
+      "origen": "Se usa solo la de la cara del impacto (arreglado, ADR 0091)."
+    },
+    {
+      "entrada": "Perfil de deformación de V2",
+      "cesvi": "C1–C4 = 0.96, 0.86, 0.52, 0.2 m, L = 1.689 m (frontal)",
+      "solver": "F: profundidad 0.96 m, ancho 1.689 m, perfil [0.96,0.86,0.52,0.2]",
+      "difiere": false,
+      "origen": "El perfil C1–C4 del reporte (arreglado: antes llegaba solo la profundidad máxima, pareja en todo el ancho)."
+    },
+    {
+      "entrada": "Rigidez A y B de V2",
+      "cesvi": "A = 55.405, B = 385.336 (impresas como N/m; son kN/m y kN/m², ADR 0048)",
+      "solver": "A = 55405 N/m, B = 385336 N/m² (la del reporte)",
+      "difiere": false,
+      "origen": "La del reporte (arreglado: antes, la de la clase de NHTSA, que con el mismo perfil da 2.6 veces la energía)."
+    },
+    {
+      "entrada": "Energía de deformación de V2",
+      "cesvi": "220.1900228 (kJ; impresa como «Julios»)",
+      "solver": "6.74 kJ en la reconstrucción con las velocidades que ajusta la inversión",
+      "difiere": true,
+      "origen": "Sale de la reconstrucción, no se mide: depende de las velocidades que ajusta la inversión."
+    },
+    {
+      "entrada": "Fricción después del impacto",
+      "cesvi": "a = 0.9 («a = 0.9»)",
+      "solver": "llanta 0.7 (fricke; toolbox); arrastre después del impacto 0.35 (supuesto)",
+      "difiere": true,
+      "origen": "De método: CESVI supone deslizamiento con 0.9; el solver, llantas que ruedan con arrastre."
+    },
+    {
+      "entrada": "Distancia después del impacto",
+      "cesvi": "D = 15.89 m, la separación de los restos, como recorrido de V1",
+      "solver": "reposo de V1 a 15.89 m del impacto en la vía (posición de la versión de la evidencia)",
+      "difiere": false,
+      "origen": "La misma medida del reporte."
+    },
+    {
+      "entrada": "Reposo de V2",
+      "cesvi": "El reporte no lo da.",
+      "solver": "Detrás de V1, tocándolo (el supuesto del método de los restos: avanzan juntos)",
+      "difiere": true,
+      "origen": "Dato que falta en el reporte; supuesto."
+    },
+    {
+      "entrada": "Posiciones y ángulo de impacto",
+      "cesvi": "Alcance colineal (el reporte no da posiciones)",
+      "solver": "Colineal sobre MEX 15D, rumbo 14.28° (versión de la evidencia)",
+      "difiere": false,
+      "origen": "Supuesto de la versión de la evidencia, igual al del reporte."
+    }
+  ],
+  "errores": [],
+  "sensibilidad": {
+    "v2_base_kmh": 58.15,
+    "filas": [
+      {
+        "entrada": "Fricción de la llanta",
+        "valor": "0.55",
+        "v2_kmh": 55.3,
+        "v1_kmh": 19.34
+      },
+      {
+        "entrada": "Fricción de la llanta",
+        "valor": "0.7",
+        "v2_kmh": 58.15,
+        "v1_kmh": 31.38
+      },
+      {
+        "entrada": "Fricción de la llanta",
+        "valor": "0.8",
+        "v2_kmh": 60.01,
+        "v1_kmh": 23
+      },
+      {
+        "entrada": "Fricción de la llanta",
+        "valor": "0.9",
+        "v2_kmh": 67.14,
+        "v1_kmh": 34.72
+      },
+      {
+        "entrada": "Reposo de V1 desde el impacto (m)",
+        "valor": "12.89",
+        "v2_kmh": 57.13,
+        "v1_kmh": 28.63
+      },
+      {
+        "entrada": "Reposo de V1 desde el impacto (m)",
+        "valor": "15.89",
+        "v2_kmh": 58.15,
+        "v1_kmh": 31.38
+      },
+      {
+        "entrada": "Reposo de V1 desde el impacto (m)",
+        "valor": "18.89",
+        "v2_kmh": 62.13,
+        "v1_kmh": 32.72
+      },
+      {
+        "entrada": "Reposo de V2",
+        "valor": "detras",
+        "v2_kmh": 58.15,
+        "v1_kmh": 31.38
+      },
+      {
+        "entrada": "Reposo de V2",
+        "valor": "impacto",
+        "v2_kmh": 104.37,
+        "v1_kmh": 0
+      },
+      {
+        "entrada": "Reposo de V2",
+        "valor": "ninguno",
+        "v2_kmh": null,
+        "v1_kmh": null
+      },
+      {
+        "entrada": "Ángulo de V2 en el impacto (°)",
+        "valor": "-10",
+        "v2_kmh": 40.38,
+        "v1_kmh": 0
+      },
+      {
+        "entrada": "Ángulo de V2 en el impacto (°)",
+        "valor": "0",
+        "v2_kmh": 58.15,
+        "v1_kmh": 31.38
+      },
+      {
+        "entrada": "Ángulo de V2 en el impacto (°)",
+        "valor": "10",
+        "v2_kmh": 40.94,
+        "v1_kmh": 0
+      },
+      {
+        "entrada": "PDOF de V2 (horas)",
+        "valor": "11",
+        "v2_kmh": 58.15,
+        "v1_kmh": 31.38
+      },
+      {
+        "entrada": "PDOF de V2 (horas)",
+        "valor": "12",
+        "v2_kmh": 58.15,
+        "v1_kmh": 31.38
+      },
+      {
+        "entrada": "PDOF de V2 (horas)",
+        "valor": "1",
+        "v2_kmh": 58.15,
+        "v1_kmh": 31.38
+      },
+      {
+        "entrada": "Ruedas después del impacto",
+        "valor": "bloqueadas en los dos (deslizan, como supone CESVI)",
+        "v2_kmh": 96.03,
+        "v1_kmh": 57.14
+      },
+      {
+        "entrada": "Masa de V1 (kg)",
+        "valor": "2000",
+        "v2_kmh": 47.61,
+        "v1_kmh": 37.59
+      },
+      {
+        "entrada": "Masa de V1 (kg)",
+        "valor": "2600",
+        "v2_kmh": 66.78,
+        "v1_kmh": 27.59
+      },
+      {
+        "entrada": "Masa de V1 (kg)",
+        "valor": "3200",
+        "v2_kmh": 63.58,
+        "v1_kmh": 31.66
+      },
+      {
+        "entrada": "Masa de V2 (kg)",
+        "valor": "1287.97",
+        "v2_kmh": 68.58,
+        "v1_kmh": 28.02
+      },
+      {
+        "entrada": "Masa de V2 (kg)",
+        "valor": "1431.08",
+        "v2_kmh": 58.01,
+        "v1_kmh": 31.45
+      },
+      {
+        "entrada": "Masa de V2 (kg)",
+        "valor": "1574.19",
+        "v2_kmh": 57.8,
+        "v1_kmh": 30.48
+      }
+    ]
+  },
+  "metodos": {
+    "cesvi_deformacion": {
+      "valor_kmh": 63.15,
+      "metodo": "Velocidad equivalente de barrera (EBS) de V2: la velocidad a la que toda la energía de su deformación (McHenry con C1–C4, L, A y B) se absorbería contra una barrera rígida, v = √(2E/m), con la masa de V2. Es una equivalencia de energía, no la velocidad a la que circulaba.",
+      "croquis_con_los_mismos_datos_kmh": 63.9,
+      "croquis_recalculado_kmh": 63.9
+    },
+    "cesvi_restos": {
+      "valor_kmh": 60.27,
+      "metodo": "Velocidad de V1 al salir del impacto, para recorrer la separación de los restos (15.89 m) deslizando con a = 0.9: v = √(2·a·g·D). Es de V1 después del impacto, no de V2 antes.",
+      "croquis_recalculado_kmh": 60.27
+    },
+    "solver": {
+      "valor_kmh": 58.15,
+      "metodo": "Velocidad de V2 justo antes del impacto que hace que la simulación (impulso con conservación de momento y la trayectoria después del impacto con las llantas del solver) termine donde quedaron los vehículos. Es la velocidad a la que circulaba.",
+      "evidencia_que_usa": [
+        "reposo:veh-a",
+        "reposo:veh-b",
+        "rumbo_final:veh-a",
+        "rumbo_final:veh-b",
+        "dano_minimo:veh-a"
+      ]
+    },
+    "comprobacion_fisica": {
+      "masa_v1_supuesta_kg": 2562.1,
+      "energia_v2_kj": 225.45,
+      "velocidad_cierre_minima_kmh": 79.78,
+      "energia_v2_rigidez_clase_kj": 586.97,
+      "razon_clase_contra_reporte": 2.6,
+      "solver_v1_kmh": 31.38,
+      "solver_cierre_kmh": 26.77,
+      "residuo_dano_minimo_sigma": -3.764,
+      "lectura": "En un alcance entre dos vehículos, la energía de deformación sale de la velocidad de cierre con la masa reducida (½·μ·v²), no con la masa de V2 sola: con la deformación de V2 la velocidad de cierre es al menos este valor (más si V1 también se deformó). Un cierre cercano a cero no es compatible con 0.96 m de deformación."
+    }
+  },
+  "arranques": [
+    {
+      "arranque": "por omisión (40 km/h los dos)",
+      "v2_kmh": 46.35,
+      "v1_kmh": 39.22,
+      "costo": 8.18,
+      "residuos_sigma": {
+        "dano_minimo:veh-a": -8.85,
+        "reposo:veh-a:x": -0.34,
+        "reposo:veh-a:y": -0.42,
+        "reposo:veh-b:x": -0.11,
+        "reposo:veh-b:y": 0.5,
+        "rumbo_final:veh-a": 0.02,
+        "rumbo_final:veh-b": 0.02
+      }
+    },
+    {
+      "arranque": "compatible con la deformación (V2 a 79.78 km/h, V1 detenido)",
+      "v2_kmh": 78.11,
+      "v1_kmh": 1.26,
+      "costo": 25.2,
+      "residuos_sigma": {
+        "dano_minimo:veh-a": 0,
+        "reposo:veh-a:x": -3.74,
+        "reposo:veh-a:y": -14.66,
+        "reposo:veh-b:x": -2.41,
+        "reposo:veh-b:y": -7.96,
+        "rumbo_final:veh-a": 0,
+        "rumbo_final:veh-b": 0.06
+      }
+    }
+  ],
+  "paso6": {
+    "filas": [
+      {
+        "vehiculo": "V2",
+        "metodo": "Deformación (EBS)",
+        "cesviQue": "velocidad equivalente de barrera de V2",
+        "cesviKmh": 63.15,
+        "croquisQue": "velocidad de V2 antes del impacto",
+        "croquisKmh": 58.15,
+        "croquisRango": [
+          56.48,
+          60.17
+        ],
+        "diferenciaKmh": -5,
+        "diferenciaPct": -7.92,
+        "porQue": "CESVI convierte la energía de la deformación de V2 en la velocidad de un choque contra un muro fijo, √(2E/m), con la masa de V2 sola; Croquis calcula a qué velocidad circulaba, con el momento de los dos vehículos y lo que recorrieron después del impacto."
+      },
+      {
+        "vehiculo": "V1",
+        "metodo": "Restos (desplazamiento)",
+        "cesviQue": "velocidad de V1 al salir del impacto",
+        "cesviKmh": 60.27,
+        "croquisQue": "velocidad de V1 al salir del impacto",
+        "croquisKmh": 41.76,
+        "croquisRango": null,
+        "diferenciaKmh": -18.51,
+        "diferenciaPct": -30.71,
+        "porQue": "CESVI hace que los vehículos se deslicen juntos 15.89 m con a = 0.9 (llantas que no ruedan); en Croquis, después del golpe las llantas ruedan con un arrastre de 0.35 de la fricción y cada vehículo sigue su propia trayectoria, así que la misma distancia pide otra velocidad."
+      }
+    ],
+    "avisos": [
+      "La reconstrucción no alcanza la deformación medida de V2: solo con ella, su cambio de velocidad sería de al menos 29–99 km/h, y en la reconstrucción que reproduce las posiciones finales es de 19 km/h. Revisa las posiciones finales que sean supuestos: con ellas, la velocidad de V2 sale baja para ese daño."
+    ]
+  },
+  "hipotesis": {
+    "banderas": [
+      {
+        "codigo": "reposo_supuesto_vs_dano",
+        "mensaje": "Con la deformación medida, el vehículo A termina a unos 5 m de su posición final supuesta: el daño y ese reposo no caben juntos. Hay dos hipótesis, «cuadra con el daño medido» y «cuadra con el reposo supuesto»; el perito elige."
+      }
+    ],
+    "hipotesis": [
+      {
+        "clave": "dano",
+        "titulo": "Cuadra con el daño medido",
+        "velocidades": [
+          {
+            "vehiculo": "V2",
+            "kmh": 63.17,
+            "fijada": true,
+            "sigmaKmh": 2.9,
+            "rango": [
+              60.77,
+              113.09
+            ]
+          },
+          {
+            "vehiculo": "V1",
+            "kmh": 23.35,
+            "fijada": true,
+            "sigmaKmh": 1.69,
+            "rango": [
+              0,
+              25.65
+            ]
+          }
+        ],
+        "reposos": [
+          {
+            "vehiculo": "V2",
+            "m": 5.2
+          }
+        ],
+        "alcanzaDano": true,
+        "v2_contra_ebs": {
+          "kmh": 0.02,
+          "pct": 0.03,
+          "fijada": true
+        },
+        "paso6": {
+          "filas": [
+            {
+              "vehiculo": "V2",
+              "metodo": "Deformación (EBS)",
+              "cesviQue": "velocidad equivalente de barrera de V2",
+              "cesviKmh": 63.15,
+              "croquisQue": "velocidad de V2 antes del impacto",
+              "croquisKmh": 63.17,
+              "croquisRango": [
+                60.77,
+                113.09
+              ],
+              "diferenciaKmh": 0.02,
+              "diferenciaPct": 0.03,
+              "porQue": "CESVI convierte la energía de la deformación de V2 en la velocidad de un choque contra un muro fijo, √(2E/m), con la masa de V2 sola; Croquis calcula a qué velocidad circulaba, con el momento de los dos vehículos y lo que recorrieron después del impacto."
+            },
+            {
+              "vehiculo": "V1",
+              "metodo": "Restos (desplazamiento)",
+              "cesviQue": "velocidad de V1 al salir del impacto",
+              "cesviKmh": 60.27,
+              "croquisQue": "velocidad de V1 al salir del impacto",
+              "croquisKmh": 38.87,
+              "croquisRango": null,
+              "diferenciaKmh": -21.4,
+              "diferenciaPct": -35.51,
+              "porQue": "CESVI hace que los vehículos se deslicen juntos 15.89 m con a = 0.9 (llantas que no ruedan); en Croquis, después del golpe las llantas ruedan con un arrastre de 0.35 de la fricción y cada vehículo sigue su propia trayectoria, así que la misma distancia pide otra velocidad."
+            }
+          ],
+          "avisos": []
+        }
+      },
+      {
+        "clave": "reposo",
+        "titulo": "Cuadra con el reposo supuesto",
+        "velocidades": [
+          {
+            "vehiculo": "V2",
+            "kmh": 41.73,
+            "fijada": true,
+            "sigmaKmh": 12.95,
+            "rango": [
+              40.86,
+              54.06
+            ]
+          },
+          {
+            "vehiculo": "V1",
+            "kmh": 41.71,
+            "fijada": true,
+            "sigmaKmh": 1.79,
+            "rango": [
+              36.07,
+              41.72
+            ]
+          }
+        ],
+        "reposos": [
+          {
+            "vehiculo": "V2",
+            "m": 0
+          }
+        ],
+        "alcanzaDano": false,
+        "v2_contra_ebs": {
+          "kmh": -21.42,
+          "pct": -33.92,
+          "fijada": true
+        },
+        "paso6": {
+          "filas": [
+            {
+              "vehiculo": "V2",
+              "metodo": "Deformación (EBS)",
+              "cesviQue": "velocidad equivalente de barrera de V2",
+              "cesviKmh": 63.15,
+              "croquisQue": "velocidad de V2 antes del impacto",
+              "croquisKmh": 41.73,
+              "croquisRango": [
+                40.86,
+                54.06
+              ],
+              "diferenciaKmh": -21.42,
+              "diferenciaPct": -33.92,
+              "porQue": "CESVI convierte la energía de la deformación de V2 en la velocidad de un choque contra un muro fijo, √(2E/m), con la masa de V2 sola; Croquis calcula a qué velocidad circulaba, con el momento de los dos vehículos y lo que recorrieron después del impacto."
+            },
+            {
+              "vehiculo": "V1",
+              "metodo": "Restos (desplazamiento)",
+              "cesviQue": "velocidad de V1 al salir del impacto",
+              "cesviKmh": 60.27,
+              "croquisQue": "velocidad de V1 al salir del impacto",
+              "croquisKmh": 41.54,
+              "croquisRango": null,
+              "diferenciaKmh": -18.73,
+              "diferenciaPct": -31.08,
+              "porQue": "CESVI hace que los vehículos se deslicen juntos 15.89 m con a = 0.9 (llantas que no ruedan); en Croquis, después del golpe las llantas ruedan con un arrastre de 0.35 de la fricción y cada vehículo sigue su propia trayectoria, así que la misma distancia pide otra velocidad."
+            }
+          ],
+          "avisos": []
+        }
+      }
+    ]
+  },
+  "conclusion": {
+    "antes": {
+      "git_commit": "8ab9271",
+      "v2_kmh": 41.01,
+      "errores": [
+        "Medidas de deformación duplicadas",
+        "Perfil de deformación incompleto",
+        "La deformación no entra a la inversión"
+      ]
+    },
+    "despues": {
+      "v2_kmh": 58.15,
+      "errores_pendientes": []
+    },
+    "diferencia_con_deformacion": {
+      "kmh": -5,
+      "pct": -7.92
+    },
+    "diferencia_con_restos": {
+      "kmh": -2.12,
+      "pct": -3.52
+    },
+    "error": [],
+    "metodo": "El 63.15 de CESVI es una equivalencia de energía de V2 contra una barrera; el 60.27 es V1 después del impacto con deslizamiento a 0.9; el del solver es la velocidad previa de V2 por momento y trayectorias. Son tres magnitudes distintas: aun sin errores, no tienen por qué coincidir.",
+    "datos": "Faltan en el reporte la masa de V1 (se toma de su ficha técnica, data/SOURCES.md) y el reposo de V2 (supuesto: detrás de V1, tocándolo); la fricción después del impacto se supone distinta (CESVI: deslizan juntos con a = 0.9; el solver: llantas que ruedan con arrastre de 0.35·μ).",
+    "consistencia": "Con la deformación del reporte, la velocidad de cierre debe ser al menos la de «comprobacion_fisica». Con la regla de ADR 0091 la deformación medida es una restricción: la reconstrucción se acerca a ella todo lo que le dejan las posiciones que pesan como dato; lo que le falte se dice con «dano_no_alcanzado» y sus números.",
+    "arranques": "Desde el arranque por omisión el ajuste ya llega a un cierre compatible con la deformación, y desde el cierre mínimo queda con más costo («arranques»): no es un mínimo local.",
+    "hipotesis": "Con el reposo de V2 marcado como supuesto (paso 3), ese reposo y la deformación no caben juntos: «cuadra con el daño medido» deja a V2 a unos metros de su reposo supuesto y «cuadra con el reposo supuesto» no alcanza la deformación. Croquis muestra las dos con sus números y el perito elige («hipotesis»).",
+    "bandera_dano_no_alcanzado": [
+      "Solo con su deformación, el daño medido en el vehículo A pide un cambio de velocidad mínimo de 29 a 99 km/h; en la reconstrucción que reproduce dónde quedaron los vehículos es de 19 km/h. ¿Son correctas las posiciones finales? Si alguna es un supuesto, con ella la reconstrucción no alcanza ese daño."
+    ]
+  }
+}

@@ -1,0 +1,1286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://croquis.mx/schemas/caso3d/1.0.0/caso3d.schema.json",
+  "title": "Caso3D",
+  "description": "Paquete caso-3d: la única entrada del visor Unity (plan v4 §2.1). Lleva la escena y el resultado sin copiar sus esquemas, el relieve si lo hay y las convenciones de ejes y unidades. Lo arma `armarCaso3d`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version_caso3d", "escena", "resultado", "convenciones"],
+  "properties": {
+    "version_caso3d": {
+      "const": "1.0.0"
+    },
+    "escena": {
+      "$ref": "https://croquis.mx/schemas/escena/1.0.0/escena.schema.json"
+    },
+    "resultado": {
+      "$ref": "https://croquis.local/schema/resultado/1.9.0"
+    },
+    "relieve": {
+      "$ref": "#/$defs/Relieve"
+    },
+    "escenario": {
+      "$ref": "#/$defs/Escenario"
+    },
+    "convenciones": {
+      "$ref": "#/$defs/Convenciones"
+    },
+    "piso": {
+      "$ref": "#/$defs/PisoMapa"
+    },
+    "fantasma": {
+      "$ref": "#/$defs/Fantasma"
+    }
+  },
+  "$defs": {
+    "PisoMapa": {
+      "type": "object",
+      "description": "Ronda 4, punto 9 (ADR 0124): el modo «mapa real». Una imagen del lugar, norte arriba, que Unity pone como piso en vez del entorno procedural. En el paquete va solo el mapa de OpenStreetMap; la foto satelital de Esri se manda en vivo con el mensaje `piso` del puente y nunca se guarda.",
+      "additionalProperties": false,
+      "required": ["imagen", "centro_x", "centro_y", "lado_m", "atribucion"],
+      "properties": {
+        "imagen": {
+          "type": "string",
+          "description": "La imagen como data URL (image/jpeg o image/png), cuadrada.",
+          "pattern": "^data:image/(jpeg|png);base64,"
+        },
+        "centro_x": {
+          "type": "number",
+          "description": "Metros hacia el este desde el origen de la escena."
+        },
+        "centro_y": {
+          "type": "number",
+          "description": "Metros hacia el norte desde el origen de la escena."
+        },
+        "lado_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2000,
+          "description": "Cuántos metros cubre cada lado de la imagen."
+        },
+        "atribucion": {
+          "type": "string",
+          "description": "El crédito que pide la licencia de lo que se ve en la imagen."
+        }
+      }
+    },
+    "Fantasma": {
+      "type": "object",
+      "description": "Ronda 4, punto 8 (ADR 0123): una versión del caso (lo que declaró un conductor o una hipótesis del perito) que Unity dibuja translúcida sobre la reconstrucción, con el mismo reloj. Unity solo la reproduce.",
+      "additionalProperties": false,
+      "required": ["etiqueta", "resultado"],
+      "properties": {
+        "etiqueta": {
+          "type": "string",
+          "description": "Cómo se llama la versión en pantalla: «lo que declaró el conductor de B · GM Camaro»."
+        },
+        "resultado": {
+          "$ref": "https://croquis.local/schema/resultado/1.9.0"
+        }
+      }
+    },
+    "OrigenRelieve": {
+      "type": "object",
+      "description": "Dónde está la esquina suroeste de la malla: en el mundo y en la escena.",
+      "additionalProperties": false,
+      "required": ["lat", "lon", "x", "y"],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "x": {
+          "type": "number",
+          "description": "Metros hacia el este desde el origen de la escena."
+        },
+        "y": {
+          "type": "number",
+          "description": "Metros hacia el norte desde el origen de la escena."
+        }
+      }
+    },
+    "Relieve": {
+      "type": "object",
+      "description": "Malla regular de alturas. Las filas van de sur a norte y, en cada fila, de oeste a este: alturas_m[fila * ancho + columna].",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "origen",
+        "resolucion_m",
+        "ancho",
+        "alto",
+        "alturas_m",
+        "fuente",
+        "licencia",
+        "resolucion_nativa_m"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Lo cita `lugar.terreno.relieve.malla_id`."
+        },
+        "origen": {
+          "$ref": "#/$defs/OrigenRelieve"
+        },
+        "resolucion_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Metros entre nodos de la malla."
+        },
+        "ancho": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 2048,
+          "description": "Nodos de oeste a este."
+        },
+        "alto": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 2048,
+          "description": "Nodos de sur a norte."
+        },
+        "alturas_m": {
+          "type": "array",
+          "description": "Alturas en metros, relativas al punto de impacto (allí vale 0).",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4194304
+        },
+        "fuente": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "De dónde salieron las alturas (p. ej. el modelo de elevación)."
+        },
+        "licencia": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "El aviso de la licencia de la fuente, tal como pide mostrarlo (el de Copernicus GLO-30 pasa de 120 caracteres)."
+        },
+        "resolucion_nativa_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "La resolución real de la fuente: lo que sea más chico que esto no se ve en la malla."
+        }
+      }
+    },
+    "Convenciones": {
+      "type": "object",
+      "description": "Cómo leer los números del paquete. Son fijas en esta versión: se declaran para que quien lo consuma no tenga que adivinarlas.",
+      "additionalProperties": false,
+      "required": ["ejes", "angulos_resultado", "angulos_escena", "tiempo", "longitud", "unity"],
+      "properties": {
+        "ejes": {
+          "const": "x_este_y_norte_z_arriba"
+        },
+        "angulos_resultado": {
+          "const": "radianes_antihorario_desde_x"
+        },
+        "angulos_escena": {
+          "const": "grados_antihorario_desde_x"
+        },
+        "tiempo": {
+          "const": "segundos_t0_impacto_principal"
+        },
+        "longitud": {
+          "const": "metros"
+        },
+        "unity": {
+          "const": "posicion_x_z_y_yaw_90_menos_rumbo_grados"
+        }
+      }
+    },
+    "PuntoPlano": {
+      "title": "PuntoPlano",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "SegmentoPlano": {
+      "title": "SegmentoPlano",
+      "description": "Un segmento en planta, de a a b.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ax", "ay", "bx", "by"],
+      "properties": {
+        "ax": {
+          "type": "number"
+        },
+        "ay": {
+          "type": "number"
+        },
+        "bx": {
+          "type": "number"
+        },
+        "by": {
+          "type": "number"
+        }
+      }
+    },
+    "CapaEscenario": {
+      "title": "CapaEscenario",
+      "description": "Una malla en planta de la vía.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nombre", "altura_m", "posiciones", "indices"],
+      "properties": {
+        "nombre": {
+          "title": "NombreCapa",
+          "type": "string",
+          "enum": [
+            "acotamiento",
+            "calzada",
+            "banqueta",
+            "camellon",
+            "rayas_blancas",
+            "rayas_amarillas",
+            "paso_peatonal"
+          ]
+        },
+        "altura_m": {
+          "type": "number",
+          "description": "Altura de la cara de arriba sobre el piso."
+        },
+        "posiciones": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Vértices (x, y) seguidos, en metros."
+        },
+        "indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Triángulos, antihorarios vistos desde arriba."
+        }
+      }
+    },
+    "SueloEscenario": {
+      "title": "SueloEscenario",
+      "description": "Una malla regular de suelo alrededor de la acción, con el relieve leve procedural.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["centro", "lado_m", "segmentos", "alturas_m", "tonos"],
+      "properties": {
+        "centro": {
+          "$ref": "#/$defs/PuntoPlano"
+        },
+        "lado_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "segmentos": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 512
+        },
+        "hueco_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Hueco cuadrado al centro, para no taparse con el parche fino."
+        },
+        "alturas_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Nodo (i, j) en j × (segmentos + 1) + i: i hacia el este, j hacia el norte."
+        },
+        "tonos": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Tono de parcela por nodo: 0 es pasto y 1 es barbecho."
+        },
+        "seco": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "0 lejos de la vía y 1 en su orilla: tierra seca junto al asfalto."
+        }
+      }
+    },
+    "AmbienteEscenario": {
+      "title": "AmbienteEscenario",
+      "description": "Cielo, luz y clima del hecho, calculados como en el visor web (`environmentFor`).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "noche",
+        "mojado",
+        "superficie",
+        "precipitacion",
+        "luminarias",
+        "sol_azimut_deg",
+        "sol_elevacion_deg",
+        "direccion_luz",
+        "intensidad_sol",
+        "intensidad_ambiente",
+        "color_cielo",
+        "color_ambiente",
+        "color_suelo",
+        "densidad_niebla",
+        "turbidez",
+        "supuestos"
+      ],
+      "properties": {
+        "noche": {
+          "type": "boolean"
+        },
+        "mojado": {
+          "type": "boolean"
+        },
+        "superficie": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "precipitacion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "luminarias": {
+          "type": "boolean",
+          "description": "Si hay alumbrado público encendido."
+        },
+        "sol_azimut_deg": {
+          "type": "number",
+          "description": "Grados desde el norte, en sentido horario."
+        },
+        "sol_elevacion_deg": {
+          "type": "number",
+          "description": "Grados sobre el horizonte; negativo de noche."
+        },
+        "direccion_luz": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Hacia la luz principal (sol, o luna de noche), unitaria, en el marco de la escena."
+        },
+        "intensidad_sol": {
+          "type": "number"
+        },
+        "intensidad_ambiente": {
+          "type": "number"
+        },
+        "color_cielo": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "color_ambiente": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "color_suelo": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "densidad_niebla": {
+          "type": "number"
+        },
+        "turbidez": {
+          "type": "number"
+        },
+        "supuestos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Lo que se supuso para el cielo, como la hora o la ubicación."
+        }
+      }
+    },
+    "ArbolEscenario": {
+      "title": "ArbolEscenario",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z", "tronco_m", "copa_m", "rumbo_rad", "tipo"],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "tronco_m": {
+          "type": "number"
+        },
+        "copa_m": {
+          "type": "number"
+        },
+        "rumbo_rad": {
+          "type": "number"
+        },
+        "tipo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2,
+          "description": "0: redondo; 1: alargado; 2: arbusto."
+        },
+        "especie": {
+          "title": "EspecieArbol",
+          "type": "string",
+          "enum": ["jacaranda", "fresno", "pirul", "palmera"]
+        },
+        "altura_m": {
+          "type": "number"
+        }
+      }
+    },
+    "EdificioEscenario": {
+      "title": "EdificioEscenario",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z",
+        "largo_m",
+        "fondo_m",
+        "alto_m",
+        "rumbo_rad",
+        "frente_rad",
+        "pisos",
+        "color",
+        "material",
+        "cortina",
+        "toldo",
+        "letrero",
+        "tinacos",
+        "antena",
+        "varillas",
+        "tipo",
+        "remetimiento_m",
+        "herreria",
+        "zaguan"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "largo_m": {
+          "type": "number"
+        },
+        "fondo_m": {
+          "type": "number"
+        },
+        "alto_m": {
+          "type": "number"
+        },
+        "rumbo_rad": {
+          "type": "number"
+        },
+        "frente_rad": {
+          "type": "number",
+          "description": "Hacia dónde da la fachada que mira a la calle."
+        },
+        "pisos": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "material": {
+          "title": "MaterialFachada",
+          "type": "string",
+          "enum": ["yeso", "tabique"]
+        },
+        "cortina": {
+          "type": "boolean"
+        },
+        "toldo": {
+          "type": "boolean"
+        },
+        "letrero": {
+          "type": "boolean"
+        },
+        "tinacos": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "antena": {
+          "type": "boolean"
+        },
+        "varillas": {
+          "type": "boolean"
+        },
+        "tipo": {
+          "title": "TipoLote",
+          "description": "Qué hay en el lote. «fondo» es un volumen sin detalle, de las cuadras de atrás.",
+          "type": "string",
+          "enum": ["casa", "comercio", "baldio", "taller", "fondo"]
+        },
+        "remetimiento_m": {
+          "type": "number",
+          "description": "Cuánto se mete la casa respecto a la banqueta; al frente queda una barda baja con reja."
+        },
+        "herreria": {
+          "type": "boolean",
+          "description": "Protecciones de herrería en las ventanas."
+        },
+        "zaguan": {
+          "type": "boolean",
+          "description": "Portón de cochera."
+        }
+      }
+    },
+    "PosteEscenario": {
+      "title": "PosteEscenario",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z", "rumbo_rad"],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "rumbo_rad": {
+          "type": "number"
+        }
+      }
+    },
+    "SenalEscenario": {
+      "title": "SenalEscenario",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z", "rumbo_rad", "tipo"],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "rumbo_rad": {
+          "type": "number"
+        },
+        "tipo": {
+          "title": "TipoSenal",
+          "type": "string",
+          "enum": ["alto", "ceda", "velocidad", "informativa"]
+        }
+      }
+    },
+    "CerroEscenario": {
+      "title": "CerroEscenario",
+      "description": "Un anillo de cerros lejanos: altura por segmento.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["radio_m", "desde_rad", "hasta_rad", "alturas_m"],
+      "properties": {
+        "radio_m": {
+          "type": "number"
+        },
+        "desde_rad": {
+          "type": "number"
+        },
+        "hasta_rad": {
+          "type": "number"
+        },
+        "alturas_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "SiluetaEscenario": {
+      "title": "SiluetaEscenario",
+      "description": "Un bloque de la silueta urbana lejana.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["angulo_rad", "abertura_rad", "alto_m"],
+      "properties": {
+        "angulo_rad": {
+          "type": "number"
+        },
+        "abertura_rad": {
+          "type": "number"
+        },
+        "alto_m": {
+          "type": "number"
+        }
+      }
+    },
+    "LuminariaEscenario": {
+      "title": "LuminariaEscenario",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z", "altura_m", "rumbo_deg"],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "altura_m": {
+          "type": "number"
+        },
+        "rumbo_deg": {
+          "type": "number",
+          "description": "Hacia dónde apunta el brazo: a la calzada."
+        }
+      }
+    },
+    "Escenario": {
+      "title": "Escenario",
+      "description": "Lo que rodea al choque, calculado en TS con las funciones del croquis 2D y del visor web (ADR 0112). Unity solo lo dibuja. Lo procedural va con la semilla de la escena.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "semilla",
+        "procedural",
+        "centro",
+        "ambiente",
+        "via",
+        "suelo",
+        "entorno",
+        "luminarias",
+        "dispositivos",
+        "huellas",
+        "manchas",
+        "evidencias",
+        "marcadores",
+        "vehiculos",
+        "terreno"
+      ],
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "semilla": {
+          "type": "integer"
+        },
+        "procedural": {
+          "const": true,
+          "description": "Lo procedural se marca así en la leyenda: no es el lugar real."
+        },
+        "centro": {
+          "$ref": "#/$defs/PuntoPlano"
+        },
+        "ambiente": {
+          "$ref": "#/$defs/AmbienteEscenario"
+        },
+        "estructura": {
+          "type": "object",
+          "description": "Un puente o paso a desnivel bajo la vía del choque (ronda 4), ilustrativo: la losa con sus parapetos y pilas, y el piso más abajo. Su largo, su altura y sus pilas son supuestos del 3D; la física va sobre la losa, a nivel.",
+          "additionalProperties": false,
+          "required": ["tipo", "centro", "rumbo_deg", "largo_m", "ancho_m", "altura_m"],
+          "properties": {
+            "tipo": {
+              "type": "string",
+              "enum": ["puente", "paso_a_desnivel"]
+            },
+            "centro": {
+              "$ref": "#/$defs/PuntoPlano"
+            },
+            "rumbo_deg": {
+              "type": "number",
+              "description": "El eje de la losa, en grados desde el eje x de la escena (antihorario)."
+            },
+            "largo_m": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 400
+            },
+            "ancho_m": {
+              "type": "number",
+              "minimum": 4,
+              "maximum": 60
+            },
+            "altura_m": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 30
+            }
+          }
+        },
+        "via": {
+          "title": "ViaEscenario",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["capas", "guarniciones", "altura_guarnicion_m", "barreras", "rodadas"],
+          "properties": {
+            "capas": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CapaEscenario"
+              }
+            },
+            "guarniciones": {
+              "description": "Caras verticales de las guarniciones.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SegmentoPlano"
+              }
+            },
+            "altura_guarnicion_m": {
+              "type": "number"
+            },
+            "barreras": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PuntoPlano"
+                }
+              },
+              "description": "Barreras metálicas, como polilíneas."
+            },
+            "rodadas": {
+              "description": "Por dónde pisan las llantas en cada carril: el eje de cada rodada. Es decoración del desgaste, no un dato del hecho.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SegmentoPlano"
+              }
+            }
+          }
+        },
+        "suelo": {
+          "description": "Un parche fino alrededor de la acción y el terreno lejano.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SueloEscenario"
+          }
+        },
+        "entorno": {
+          "title": "EntornoEscenario",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "zona",
+            "arboles",
+            "edificios",
+            "postes",
+            "cercas",
+            "senales",
+            "cerros",
+            "silueta"
+          ],
+          "properties": {
+            "zona": {
+              "title": "ZonaEntorno",
+              "type": "string",
+              "enum": ["rural", "urbana"]
+            },
+            "paisaje": {
+              "title": "PaisajeEntorno",
+              "type": "string",
+              "enum": ["arido", "templado"],
+              "description": "El paisaje del lugar para el 3D (ronda final, 2026-11-26): «arido» donde la cobertura de OpenStreetMap alrededor del lugar es de zona seca (`natural=scrub|sand|bare_rock|scree|desert`) más que verde (`natural=wood|grassland|heath`, `landuse=forest|meadow|farmland|orchard|grass`); si no, «templado». Lo calcula la web con los mismos datos de OSM del caso. Sin él, Unity dibuja el templado de siempre. Solo cambia el suelo, las matas y los árboles procedurales; ninguna cifra."
+            },
+            "arboles": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ArbolEscenario"
+              }
+            },
+            "edificios": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/EdificioEscenario"
+              }
+            },
+            "postes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PosteEscenario"
+              }
+            },
+            "cercas": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SegmentoPlano"
+              }
+            },
+            "senales": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SenalEscenario"
+              }
+            },
+            "cerros": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CerroEscenario"
+              }
+            },
+            "silueta": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SiluetaEscenario"
+              }
+            }
+          }
+        },
+        "luminarias": {
+          "description": "Postes de alumbrado procedurales, si la escena no trae los suyos.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LuminariaEscenario"
+          }
+        },
+        "dispositivos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DispositivoEscenario"
+          }
+        },
+        "huellas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HuellaEscenario"
+          }
+        },
+        "manchas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ManchaEscenario"
+          }
+        },
+        "evidencias": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenciaEscenario"
+          }
+        },
+        "marcadores": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MarcadorEscenario"
+          }
+        },
+        "vehiculos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VehiculoEscenario"
+          }
+        },
+        "terreno": {
+          "$ref": "#/$defs/TerrenoEscenario"
+        }
+      }
+    },
+    "LuzSemaforo": {
+      "title": "LuzSemaforo",
+      "description": "Un cambio de luz: vale desde `t` hasta el siguiente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t", "luz"],
+      "properties": {
+        "t": {
+          "type": "number",
+          "description": "Desde qué instante (s; 0 es el impacto principal)."
+        },
+        "luz": {
+          "title": "ColorLuz",
+          "type": "string",
+          "enum": ["verde", "amarillo", "rojo", "apagado"]
+        }
+      }
+    },
+    "DispositivoEscenario": {
+      "title": "DispositivoEscenario",
+      "description": "Un dispositivo de control con posición en la escena.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "tipo", "x", "y", "rumbo_deg", "luces", "intermitente"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "tipo": {
+          "title": "TipoDispositivo",
+          "type": "string",
+          "enum": [
+            "semaforo",
+            "semaforo_peatonal",
+            "alto",
+            "ceda_el_paso",
+            "tope",
+            "limite_velocidad",
+            "no_vuelta",
+            "un_sentido",
+            "otro"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "rumbo_deg": {
+          "type": "number",
+          "description": "Hacia dónde mira: hacia el flujo al que aplica."
+        },
+        "luces": {
+          "description": "La luz en el tiempo, ya resuelta con las reglas del visor web (`lampAt`). Vacío si no es semáforo.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LuzSemaforo"
+          }
+        },
+        "intermitente": {
+          "type": "boolean"
+        },
+        "limite_kmh": {
+          "type": "number"
+        }
+      }
+    },
+    "HuellaEscenario": {
+      "title": "HuellaEscenario",
+      "description": "Un tramo de huella de llanta, calculado de la trayectoria (`computeGroundMarks`).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "esquinas", "t"],
+      "properties": {
+        "tipo": {
+          "title": "TipoHuella",
+          "type": "string",
+          "enum": ["frenado", "derrape"]
+        },
+        "esquinas": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 8,
+          "maxItems": 8,
+          "description": "Cuatro esquinas (x, y) seguidas."
+        },
+        "t": {
+          "type": "number",
+          "description": "Instante en que aparece."
+        }
+      }
+    },
+    "ManchaEscenario": {
+      "title": "ManchaEscenario",
+      "description": "Fluido derramado tras el impacto: crece desde `t0`.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "t0", "radio_m"],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "t0": {
+          "type": "number"
+        },
+        "radio_m": {
+          "type": "number"
+        }
+      }
+    },
+    "EvidenciaEscenario": {
+      "title": "EvidenciaEscenario",
+      "description": "Una evidencia que el perito declaró con puntos en el lugar.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "tipo", "puntos"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "tipo": {
+          "title": "TipoEvidencia",
+          "type": "string",
+          "enum": ["marcas_frenado", "marcas_derrape", "restos", "vidrios", "otra"]
+        },
+        "puntos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PuntoPlano"
+          }
+        }
+      }
+    },
+    "MarcadorEscenario": {
+      "title": "MarcadorEscenario",
+      "description": "Un punto de C1: dónde fue el primer golpe, un choque intermedio o un punto de paso.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "x", "y"],
+      "properties": {
+        "tipo": {
+          "title": "TipoMarcador",
+          "type": "string",
+          "enum": ["primer_golpe", "choque_intermedio", "punto_paso", "punto_inicial"]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "vehiculo_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "orden": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "t": {
+          "type": "number"
+        }
+      }
+    },
+    "TramoFreno": {
+      "title": "TramoFreno",
+      "description": "Un intervalo con las luces de freno encendidas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["desde", "hasta"],
+      "properties": {
+        "desde": {
+          "type": "number"
+        },
+        "hasta": {
+          "type": "number"
+        }
+      }
+    },
+    "VehiculoEscenario": {
+      "title": "VehiculoEscenario",
+      "description": "Lo que el visor necesita de cada vehículo y no está en su trayectoria.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "faros", "frenado"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "El color del caso; sin él, el del modelo."
+        },
+        "faros": {
+          "type": "boolean",
+          "description": "Si lleva los faros encendidos."
+        },
+        "frenado": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TramoFreno"
+          }
+        },
+        "trayecto_previo": {
+          "$ref": "#/$defs/TrayectoPrevio"
+        }
+      }
+    },
+    "TrayectoPrevio": {
+      "title": "TrayectoPrevio",
+      "description": "De dónde venía el vehículo (René, 2026-11-27): la ruta por las calles desde donde marcó el perito hasta el primer punto de su trayectoria en el Resultado, con sus tiempos. Ilustrativo, no evidencia: no entra al solver ni a ninguna cifra. Termina en la posición, la velocidad y el instante del inicio de la reconstrucción (`resultado.t_inicio`).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "t", "distancia_m"],
+      "properties": {
+        "x": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "number" },
+          "description": "Metros al este, del inicio al empalme."
+        },
+        "y": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "number" },
+          "description": "Metros al norte."
+        },
+        "t": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "number" },
+          "description": "El instante de cada punto (s; 0 es el impacto). Crece; el último es `resultado.t_inicio`."
+        },
+        "v_ms": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0 },
+          "description": "La velocidad en cada punto (m/s), nunca mayor que la reconstruida."
+        },
+        "distancia_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "SuperficieEscenario": {
+      "title": "SuperficieEscenario",
+      "description": "Una zona del piso con otra superficie.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "poligono"],
+      "properties": {
+        "tipo": {
+          "title": "TipoSuperficie",
+          "type": "string",
+          "enum": [
+            "asfalto",
+            "concreto",
+            "adoquin",
+            "empedrado",
+            "terraceria",
+            "grava",
+            "pasto",
+            "tierra",
+            "lodo"
+          ]
+        },
+        "poligono": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PuntoPlano"
+          },
+          "minItems": 3
+        }
+      }
+    },
+    "OndulacionEscenario": {
+      "title": "OndulacionEscenario",
+      "description": "Una zona ondulada: crestas perpendiculares a `rumbo_deg`.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["poligono", "amplitud_m", "longitud_onda_m", "rumbo_deg"],
+      "properties": {
+        "poligono": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PuntoPlano"
+          },
+          "minItems": 3
+        },
+        "amplitud_m": {
+          "type": "number"
+        },
+        "longitud_onda_m": {
+          "type": "number"
+        },
+        "rumbo_deg": {
+          "type": "number"
+        }
+      }
+    },
+    "TopeEscenario": {
+      "title": "TopeEscenario",
+      "description": "Un tope: la línea que cruza la vía, su alto y su largo en el sentido de la marcha.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ax", "ay", "bx", "by", "alto_m", "largo_m"],
+      "properties": {
+        "ax": {
+          "type": "number"
+        },
+        "ay": {
+          "type": "number"
+        },
+        "bx": {
+          "type": "number"
+        },
+        "by": {
+          "type": "number"
+        },
+        "alto_m": {
+          "type": "number"
+        },
+        "largo_m": {
+          "type": "number"
+        }
+      }
+    },
+    "TerrenoEscenario": {
+      "title": "TerrenoEscenario",
+      "description": "El terreno de C3 que declara la escena (`lugar.terreno`), para dibujarlo. La malla de relieve viaja aparte, en `relieve`.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["superficies", "ondulaciones", "topes"],
+      "properties": {
+        "superficies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuperficieEscenario"
+          }
+        },
+        "ondulaciones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OndulacionEscenario"
+          }
+        },
+        "topes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TopeEscenario"
+          }
+        }
+      }
+    }
+  }
+}

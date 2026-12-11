@@ -1,0 +1,2543 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://croquis.mx/schemas/escena/1.0.0/escena.schema.json",
+  "title": "EscenaSpec",
+  "description": "Escena estructurada de un percance vial, producida por el extractor LLM o editada por la persona. Es el único contrato entre extracción, croquis 2D, solver y visor. Cada dato lleva su procedencia (fuente, confianza y evidencia del relato). Unidades: el solver normaliza a SI; la interfaz muestra km/h y metros. Marco de referencia: metros, eje X al este, eje Y al norte, rumbo en grados desde +X en sentido antihorario.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "lugar",
+    "entorno",
+    "vehiculos",
+    "personas",
+    "eventos",
+    "danos_declarados",
+    "evidencias"
+  ],
+  "properties": {
+    "meta": { "$ref": "#/$defs/Meta" },
+    "lugar": { "$ref": "#/$defs/Lugar" },
+    "entorno": { "$ref": "#/$defs/Entorno" },
+    "vehiculos": {
+      "type": "array",
+      "description": "Vehículos involucrados, incluidos los que no chocaron pero influyen (p. ej. uno estacionado va en entorno.objetos).",
+      "items": { "$ref": "#/$defs/Vehiculo" },
+      "minItems": 0,
+      "maxItems": 8
+    },
+    "personas": {
+      "type": "array",
+      "description": "Personas involucradas, sin nombres ni datos personales.",
+      "items": { "$ref": "#/$defs/Persona" },
+      "maxItems": 32
+    },
+    "eventos": {
+      "type": "array",
+      "description": "Secuencia temporal de lo que pasó. El evento de impacto principal tiene t = 0.",
+      "items": { "$ref": "#/$defs/Evento" },
+      "maxItems": 32
+    },
+    "danos_declarados": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/DanoDeclarado" },
+      "maxItems": 32
+    },
+    "evidencias": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/EvidenciaFisica" },
+      "maxItems": 64
+    },
+    "expediente": {
+      "$ref": "#/$defs/Expediente",
+      "description": "El expediente de CESVI (desde 2.0.0): opcional; una escena del relato no lo trae."
+    }
+  },
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "description": "Identificador estable dentro de la escena.",
+      "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+    },
+    "Fuente": {
+      "type": "string",
+      "description": "De dónde salió el dato: del relato (con evidencia textual), lo escribió o corrigió la persona, lo supuso el sistema, es el valor por defecto de la clase, o salió del mapa de OpenStreetMap en `ubicacion_real` (desde 1.2.0).",
+      "enum": ["relato", "usuario", "supuesto", "default", "mapa"]
+    },
+    "Confianza": {
+      "type": "number",
+      "description": "Confianza en el valor, de 0 (adivinado) a 1 (seguro).",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "EvidenciaTexto": {
+      "type": "object",
+      "description": "Fragmento literal del relato que respalda el dato. Los offsets son índices de caracteres (inicio inclusivo, fin exclusivo) sobre el relato normalizado.",
+      "additionalProperties": false,
+      "required": ["inicio", "fin", "texto"],
+      "properties": {
+        "inicio": { "type": "integer", "minimum": 0 },
+        "fin": { "type": "integer", "minimum": 1 },
+        "texto": { "type": "string", "minLength": 1, "maxLength": 500 }
+      }
+    },
+    "ListaEvidencia": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/EvidenciaTexto" },
+      "maxItems": 8
+    },
+    "Procedencia": {
+      "type": "object",
+      "description": "Procedencia de un objeto compuesto (pose, objeto del entorno, daño, evidencia) cuyos campos internos comparten origen.",
+      "additionalProperties": false,
+      "required": ["fuente", "confianza"],
+      "properties": {
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "RangoNumerico": {
+      "type": "array",
+      "description": "Intervalo [mínimo, máximo] plausible en la misma unidad que valor.",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "CampoLongitud": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "unidad", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "number", "minimum": 0 },
+        "unidad": { "type": "string", "enum": ["m", "cm", "mm", "km"] },
+        "rango": { "$ref": "#/$defs/RangoNumerico" },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoVelocidad": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "unidad", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "number", "minimum": 0, "maximum": 400 },
+        "unidad": { "type": "string", "enum": ["km/h", "m/s"] },
+        "rango": { "$ref": "#/$defs/RangoNumerico" },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 },
+        "cota": {
+          "type": "string",
+          "enum": ["minimo", "maximo"],
+          "description": "Solo con `a_priori`: la velocidad declarada es una cota («a más de 90 km/h»: al menos `valor`), no un valor con su rango; el solver la hace cumplir sin empujar hacia ella."
+        },
+        "a_priori": {
+          "type": "boolean",
+          "description": "Solo en `velocidad_previa`: la velocidad declarada (narración, perito o vía) entra a la inversión como supuesto con su `rango` (p10–p90). Pesa solo donde la evidencia no fija la velocidad, y en las simulaciones se sortea dentro de su rango (ronda 4)."
+        },
+        "medida": {
+          "type": "boolean",
+          "description": "Solo en `velocidad_previa` (René, 2026-11-27): la midió un instrumento (cámara, GPS, tacógrafo). Es una restricción dura: el solver no la ajusta, ajusta lo demás y avisa si la evidencia no cuadra con ella. No va junto con `a_priori`."
+        }
+      }
+    },
+    "CampoMasa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "unidad", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "number", "exclusiveMinimum": 0 },
+        "unidad": { "type": "string", "enum": ["kg", "t", "lb"] },
+        "rango": { "$ref": "#/$defs/RangoNumerico" },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoTiempo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "unidad", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "number" },
+        "unidad": { "type": "string", "enum": ["s", "ms", "min"] },
+        "rango": { "$ref": "#/$defs/RangoNumerico" },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoAngulo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "unidad", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "number" },
+        "unidad": { "type": "string", "enum": ["deg", "rad"] },
+        "rango": { "$ref": "#/$defs/RangoNumerico" },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoAceleracion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "unidad", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "number" },
+        "unidad": { "type": "string", "enum": ["m/s2", "g"] },
+        "rango": { "$ref": "#/$defs/RangoNumerico" },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoPorcentaje": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "unidad", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "number", "minimum": -100, "maximum": 100 },
+        "unidad": { "type": "string", "enum": ["%"] },
+        "rango": { "$ref": "#/$defs/RangoNumerico" },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoAdimensional": {
+      "type": "object",
+      "description": "Magnitud sin unidad (p. ej. coeficiente de fricción).",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "number" },
+        "rango": { "$ref": "#/$defs/RangoNumerico" },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoEntero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "integer" },
+        "rango": { "$ref": "#/$defs/RangoNumerico" },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoBooleano": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "boolean" },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoTexto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "string", "maxLength": 200 },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoTipoVia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": [
+            "recta",
+            "curva",
+            "interseccion_x",
+            "interseccion_t",
+            "glorieta",
+            "incorporacion",
+            "retorno",
+            "estacionamiento",
+            "carretera_dos_carriles",
+            "autopista"
+          ]
+        },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoSentidos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "string", "enum": ["un_sentido", "doble_sentido"] },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoSuperficie": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": ["asfalto", "concreto", "adoquin", "empedrado", "terraceria"]
+        },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoEstadoSuperficie": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": ["seco", "mojado", "encharcado", "grava_suelta", "aceite", "lodo"]
+        },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoClima": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": ["despejado", "nublado", "lluvia_ligera", "lluvia_fuerte", "niebla", "granizo"]
+        },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoIluminacion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": ["dia", "amanecer", "atardecer", "noche_con_alumbrado", "noche_sin_alumbrado"]
+        },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoClaseVehiculo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": [
+            "sedan_compacto",
+            "sedan_mediano",
+            "hatchback",
+            "suv_compacta",
+            "suv_grande",
+            "pickup",
+            "van",
+            "microbus_combi",
+            "autobus",
+            "camion_unitario",
+            "tractocamion",
+            "motocicleta",
+            "bicicleta",
+            "scooter"
+          ]
+        },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoManiobra": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": [
+            "recto",
+            "vuelta_izquierda",
+            "vuelta_derecha",
+            "vuelta_u",
+            "cambio_carril_izquierda",
+            "cambio_carril_derecha",
+            "reversa",
+            "incorporacion",
+            "detenido",
+            "estacionado"
+          ]
+        },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoSentidoMarcha": {
+      "type": "object",
+      "description": "El sentido de marcha, aparte del rumbo del frente (`posicion_inicial.rumbo_deg`) y de la forma de la maniobra: «reversa» si el vehículo recorre su maniobra con la parte posterior por delante.",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "string", "enum": ["adelante", "reversa"] },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoEstadoPintura": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": { "type": "string", "enum": ["nueva", "normal", "desgastada"] },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoRolPersona": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": ["conductor", "pasajero", "peaton", "ciclista", "motociclista"]
+        },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoAsiento": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": [
+            "conductor",
+            "copiloto",
+            "trasero_izquierdo",
+            "trasero_centro",
+            "trasero_derecho",
+            "tercera_fila",
+            "otro"
+          ]
+        },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoPostura": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": [
+            "sentado",
+            "de_pie",
+            "caminando",
+            "corriendo",
+            "cruzando",
+            "pedaleando",
+            "en_moto",
+            "tirado"
+          ]
+        },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "Punto2D": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": {
+          "type": "number",
+          "description": "Metros hacia el este desde el origen de la escena."
+        },
+        "y": {
+          "type": "number",
+          "description": "Metros hacia el norte desde el origen de la escena."
+        }
+      }
+    },
+    "Pose2D": {
+      "type": "object",
+      "description": "Posición y rumbo de un cuerpo en el plano. El rumbo se mide en grados desde +X (este) en sentido antihorario.",
+      "additionalProperties": false,
+      "required": ["x", "y", "rumbo_deg", "procedencia"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "rumbo_deg": { "type": "number", "minimum": -360, "maximum": 360 },
+        "procedencia": { "$ref": "#/$defs/Procedencia" }
+      }
+    },
+    "Color": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nombre", "hex"],
+      "properties": {
+        "nombre": { "$ref": "#/$defs/CampoTexto" },
+        "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+      }
+    },
+    "Meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version_esquema", "idioma", "semilla", "creado"],
+      "properties": {
+        "id": { "type": "string", "minLength": 8, "maxLength": 64, "pattern": "^[A-Za-z0-9_-]+$" },
+        "version_esquema": { "type": "string", "const": "2.3.0" },
+        "idioma": { "type": "string", "enum": ["es-MX", "en"] },
+        "semilla": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "description": "Semilla de toda aleatoriedad (Monte Carlo, ragdolls, variación visual). Misma escena + misma semilla ⇒ misma reconstrucción."
+        },
+        "creado": { "type": "string", "format": "date-time" },
+        "titulo": { "type": "string", "maxLength": 120 },
+        "hash_relato": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 del relato normalizado. El texto completo solo vive en el dispositivo salvo consentimiento."
+        },
+        "relato": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "Texto del relato con PII ya redactada. Opcional; solo presente en el dispositivo o con consentimiento."
+        },
+        "origen_relato": { "type": "string", "enum": ["escrito", "voz", "precargado", "manual"] },
+        "sintetico": {
+          "type": "boolean",
+          "description": "Verdadero si la escena es un caso de prueba o demostración, no un percance real."
+        }
+      }
+    },
+    "FaseSemaforo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["movimiento", "color"],
+      "properties": {
+        "movimiento": {
+          "type": "string",
+          "description": "A qué flujo aplica: id de vehículo, o descripción como 'norte-sur'.",
+          "maxLength": 60
+        },
+        "color": {
+          "type": "string",
+          "enum": ["verde", "amarillo", "rojo", "intermitente", "apagado"]
+        },
+        "tiempo_en_fase": { "$ref": "#/$defs/CampoTiempo" }
+      }
+    },
+    "Dispositivo": {
+      "type": "object",
+      "description": "Dispositivo de control de tránsito. En un `semaforo_peatonal` (desde 1.3.0), cada fase es para los peatones: verde es la figura que camina, rojo la figura detenida e intermitente la figura que camina destellando (despeje).",
+      "additionalProperties": false,
+      "required": ["id", "tipo", "posicion", "procedencia"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "semaforo",
+            "semaforo_peatonal",
+            "alto",
+            "ceda_el_paso",
+            "tope",
+            "paso_peatonal",
+            "linea_continua",
+            "linea_discontinua",
+            "limite_velocidad",
+            "no_vuelta",
+            "un_sentido",
+            "otro"
+          ]
+        },
+        "posicion": { "$ref": "#/$defs/Punto2D" },
+        "orientacion_deg": { "type": "number", "minimum": -360, "maximum": 360 },
+        "aplica_a": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Id" },
+          "maxItems": 8,
+          "description": "Ids de vehículos a cuyo flujo aplica."
+        },
+        "fases": { "type": "array", "items": { "$ref": "#/$defs/FaseSemaforo" }, "maxItems": 8 },
+        "limite_velocidad": { "$ref": "#/$defs/CampoVelocidad" },
+        "procedencia": { "$ref": "#/$defs/Procedencia" }
+      }
+    },
+    "RedVial": {
+      "type": "object",
+      "description": "Calles de OpenStreetMap alrededor de `ubicacion_real`, proyectadas a metros en el marco local de la escena (desde 1.2.0). Se guardan en la escena para que sea determinista y funcione sin red.",
+      "additionalProperties": false,
+      "required": ["fuente_datos", "licencia", "atribucion", "consultado", "vias"],
+      "properties": {
+        "fuente_datos": { "type": "string", "const": "OpenStreetMap" },
+        "licencia": { "type": "string", "const": "ODbL-1.0" },
+        "atribucion": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "consultado": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Fecha de los datos de OSM (`timestamp_osm_base` de Overpass), ISO 8601."
+        },
+        "nodo_cruce": {
+          "type": "integer",
+          "description": "Nodo OSM del cruce que queda en el origen de la escena, si lo hay."
+        },
+        "vias": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/ViaMapa" }
+        },
+        "nodos": {
+          "type": "array",
+          "maxItems": 128,
+          "items": { "$ref": "#/$defs/NodoMapa" },
+          "description": "Los semáforos y pasos peatonales de OSM sobre las calles (desde 2.3.0 sin cambiar la versión)."
+        }
+      }
+    },
+    "ViaMapa": {
+      "type": "object",
+      "description": "Una calle de OSM (un `way` con `highway`), ya en metros locales.",
+      "additionalProperties": false,
+      "required": ["id_osm", "tipo", "puntos"],
+      "properties": {
+        "id_osm": { "type": "integer" },
+        "tipo": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "nombre": { "type": "string", "maxLength": 120 },
+        "carriles": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "ancho_m": { "type": "number", "minimum": 2, "maximum": 60 },
+        "un_sentido": { "type": "boolean" },
+        "carriles_ida": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12,
+          "description": "Carriles en el sentido de los puntos (`lanes:forward`; desde 2.3.0 sin cambiar la versión, como ADR 0142)."
+        },
+        "carriles_vuelta": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12,
+          "description": "Carriles en contra del sentido de los puntos (`lanes:backward`)."
+        },
+        "vueltas": {
+          "type": "array",
+          "maxItems": 12,
+          "items": { "type": "string", "maxLength": 60 },
+          "description": "Las flechas de cada carril en el sentido de los puntos, de izquierda a derecha (`turn:lanes` o `turn:lanes:forward`): «left», «through;right», «» sin flecha."
+        },
+        "vueltas_vuelta": {
+          "type": "array",
+          "maxItems": 12,
+          "items": { "type": "string", "maxLength": 60 },
+          "description": "Igual que `vueltas`, para los carriles en contra del sentido de los puntos (`turn:lanes:backward`), de izquierda a derecha según su propio sentido."
+        },
+        "banqueta": {
+          "type": "string",
+          "enum": ["ambos", "izquierda", "derecha", "ninguna"],
+          "description": "Dónde tiene banqueta (`sidewalk`), a la izquierda o a la derecha según el sentido de los puntos."
+        },
+        "puntos": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 400,
+          "items": { "$ref": "#/$defs/Punto2D" }
+        }
+      }
+    },
+    "NodoMapa": {
+      "type": "object",
+      "description": "Un nodo de OSM sobre las calles, ya en metros locales: un semáforo (`highway=traffic_signals`) o un paso peatonal (`highway=crossing` o `crossing=*`).",
+      "additionalProperties": false,
+      "required": ["id_osm", "tipo", "x", "y"],
+      "properties": {
+        "id_osm": { "type": "integer" },
+        "tipo": { "type": "string", "enum": ["semaforo", "paso_peatonal"] },
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "UbicacionReal": {
+      "type": "object",
+      "description": "Coordenadas opcionales para generar la geometría desde OpenStreetMap (atribución ODbL en pantalla).",
+      "additionalProperties": false,
+      "required": ["lat", "lon", "procedencia"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+        "radio_m": { "type": "number", "minimum": 20, "maximum": 500 },
+        "rotacion_deg": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360,
+          "description": "Rotación aplicada al norte real para alinear con el eje de la escena."
+        },
+        "procedencia": { "$ref": "#/$defs/Procedencia" }
+      }
+    },
+    "PuntoPaso": {
+      "type": "object",
+      "description": "«El vehículo pasó por aquí» (C1, desde 2.3.0). Es evidencia: entra a la inversión como la distancia mínima de la trayectoria al punto, con su precisión; si trae `t_s`, también la posición en ese instante.",
+      "additionalProperties": false,
+      "required": ["id", "orden", "posicion", "procedencia"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "orden": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "posicion": {
+          "$ref": "#/$defs/Punto2D"
+        },
+        "precision_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Cuánto se puede fiar del punto, en metros. Si falta, vale la incertidumbre de una posición medida del solver."
+        },
+        "t_s": {
+          "type": "number",
+          "description": "Instante en segundos, si se conoce (t = 0 es el impacto principal)."
+        },
+        "rumbo_deg": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "nota": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "procedencia": {
+          "$ref": "#/$defs/Procedencia"
+        }
+      }
+    },
+    "PoligonoTerreno": {
+      "type": "array",
+      "description": "Vértices del polígono en metros de la escena, sin repetir el primero al final.",
+      "items": {
+        "$ref": "#/$defs/Punto2D"
+      },
+      "minItems": 3,
+      "maxItems": 64
+    },
+    "RelieveTerreno": {
+      "type": "object",
+      "description": "De dónde sale la altura del terreno. La malla no viaja en la escena: va en `relieve` del paquete caso-3d (caso3d.schema.json).",
+      "additionalProperties": false,
+      "required": ["fuente", "procedencia"],
+      "properties": {
+        "fuente": {
+          "type": "string",
+          "enum": ["dem", "declarado", "plano"]
+        },
+        "resolucion_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "malla_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "El `id` de la malla en el paquete caso-3d."
+        },
+        "procedencia": {
+          "$ref": "#/$defs/Procedencia"
+        }
+      }
+    },
+    "ZonaSuperficie": {
+      "type": "object",
+      "description": "Una zona con su superficie y su fricción. Fuera de las zonas vale `lugar.superficie`.",
+      "additionalProperties": false,
+      "required": ["id", "tipo", "poligono", "friccion", "procedencia"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "asfalto",
+            "concreto",
+            "adoquin",
+            "empedrado",
+            "terraceria",
+            "grava",
+            "pasto",
+            "tierra",
+            "lodo"
+          ]
+        },
+        "poligono": {
+          "$ref": "#/$defs/PoligonoTerreno"
+        },
+        "friccion": {
+          "$ref": "#/$defs/CampoAdimensional"
+        },
+        "procedencia": {
+          "$ref": "#/$defs/Procedencia"
+        }
+      }
+    },
+    "OndulacionTerreno": {
+      "type": "object",
+      "description": "Una zona ondulada, declarada por amplitud y longitud de onda.",
+      "additionalProperties": false,
+      "required": ["id", "poligono", "amplitud_m", "longitud_onda_m", "rumbo_deg", "procedencia"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "poligono": {
+          "$ref": "#/$defs/PoligonoTerreno"
+        },
+        "amplitud_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "longitud_onda_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rumbo_deg": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "procedencia": {
+          "$ref": "#/$defs/Procedencia"
+        }
+      }
+    },
+    "TopeVia": {
+      "type": "object",
+      "description": "Un tope: la línea que cruza la vía y sus medidas.",
+      "additionalProperties": false,
+      "required": ["id", "linea", "alto_m", "largo_m", "procedencia"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "linea": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Punto2D"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "alto_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "largo_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "procedencia": {
+          "$ref": "#/$defs/Procedencia"
+        }
+      }
+    },
+    "Terreno": {
+      "type": "object",
+      "description": "El terreno que afecta la reconstrucción (C3, desde 2.3.0). Sin este bloque, o con todo vacío, el resultado es el de un plano.",
+      "additionalProperties": false,
+      "properties": {
+        "relieve": {
+          "$ref": "#/$defs/RelieveTerreno"
+        },
+        "superficies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ZonaSuperficie"
+          },
+          "maxItems": 32
+        },
+        "ondulaciones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OndulacionTerreno"
+          },
+          "maxItems": 16
+        },
+        "topes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TopeVia"
+          },
+          "maxItems": 32
+        }
+      }
+    },
+    "Lugar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tipo_via",
+        "carriles_por_sentido",
+        "ancho_carril",
+        "sentidos",
+        "superficie",
+        "estado_superficie"
+      ],
+      "properties": {
+        "nombre_via": { "$ref": "#/$defs/CampoTexto" },
+        "nombre_via_secundaria": { "$ref": "#/$defs/CampoTexto" },
+        "tipo_via": { "$ref": "#/$defs/CampoTipoVia" },
+        "carriles_por_sentido": { "$ref": "#/$defs/CampoEntero" },
+        "carriles_por_sentido_secundaria": { "$ref": "#/$defs/CampoEntero" },
+        "ancho_carril": { "$ref": "#/$defs/CampoLongitud" },
+        "sentidos": { "$ref": "#/$defs/CampoSentidos" },
+        "camellon": { "$ref": "#/$defs/CampoBooleano" },
+        "ancho_camellon": { "$ref": "#/$defs/CampoLongitud" },
+        "banquetas": { "$ref": "#/$defs/CampoBooleano" },
+        "guarniciones": { "$ref": "#/$defs/CampoBooleano" },
+        "acotamiento": { "$ref": "#/$defs/CampoBooleano" },
+        "ancho_acotamiento": { "$ref": "#/$defs/CampoLongitud" },
+        "pendiente": { "$ref": "#/$defs/CampoPorcentaje" },
+        "peralte": { "$ref": "#/$defs/CampoPorcentaje" },
+        "estructura": {
+          "type": "object",
+          "description": "Si el hecho fue sobre un puente o un paso a desnivel (ronda 4). La física va sobre la losa, a nivel; el 3D dibuja la estructura.",
+          "additionalProperties": false,
+          "required": ["valor", "fuente", "confianza"],
+          "properties": {
+            "valor": { "type": "string", "enum": ["puente", "paso_a_desnivel"] },
+            "fuente": { "$ref": "#/$defs/Fuente" },
+            "confianza": { "$ref": "#/$defs/Confianza" },
+            "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+            "nota": { "type": "string", "maxLength": 300 }
+          }
+        },
+        "eje_via": {
+          "type": "object",
+          "description": "El eje real de la vía del choque (ronda 4; René, 2026-11-19): la polilínea de la calle guardada con el caso, en metros de la escena. Si viene, la trayectoria sigue su carril en vez del arco de plantilla de `tipo_via` y `radio_curva`.",
+          "additionalProperties": false,
+          "required": ["puntos", "fuente", "confianza"],
+          "properties": {
+            "puntos": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 400,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x", "y"],
+                "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+              }
+            },
+            "nombre": { "type": "string", "maxLength": 200 },
+            "fuente": { "$ref": "#/$defs/Fuente" },
+            "confianza": { "$ref": "#/$defs/Confianza" },
+            "nota": { "type": "string", "maxLength": 300 }
+          }
+        },
+        "radio_curva": { "$ref": "#/$defs/CampoLongitud" },
+        "superficie": { "$ref": "#/$defs/CampoSuperficie" },
+        "estado_superficie": { "$ref": "#/$defs/CampoEstadoSuperficie" },
+        "friccion": { "$ref": "#/$defs/CampoAdimensional" },
+        "dispositivos": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Dispositivo" },
+          "maxItems": 32
+        },
+        "ubicacion_real": { "$ref": "#/$defs/UbicacionReal" },
+        "red_vial": { "$ref": "#/$defs/RedVial" },
+        "terreno": { "$ref": "#/$defs/Terreno" }
+      }
+    },
+    "ObjetoEntorno": {
+      "type": "object",
+      "description": "Objeto fijo o estacionado que puede ser golpeado o tapar la vista.",
+      "additionalProperties": false,
+      "required": ["id", "tipo", "posicion", "procedencia"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "arbol",
+            "poste",
+            "muro",
+            "barda",
+            "vehiculo_estacionado",
+            "puesto",
+            "contenedor",
+            "senal",
+            "parada_autobus",
+            "barrera",
+            "guarnicion",
+            "otro"
+          ]
+        },
+        "posicion": { "$ref": "#/$defs/Punto2D" },
+        "rumbo_deg": { "type": "number", "minimum": -360, "maximum": 360 },
+        "largo": { "$ref": "#/$defs/CampoLongitud" },
+        "ancho": { "$ref": "#/$defs/CampoLongitud" },
+        "alto": { "$ref": "#/$defs/CampoLongitud" },
+        "diametro_tronco": { "$ref": "#/$defs/CampoLongitud" },
+        "material": {
+          "type": "string",
+          "enum": ["madera", "concreto", "metal", "mamposteria", "vegetal", "otro"]
+        },
+        "clase_vehiculo": { "$ref": "#/$defs/CampoClaseVehiculo" },
+        "color": { "$ref": "#/$defs/Color" },
+        "procedencia": { "$ref": "#/$defs/Procedencia" }
+      }
+    },
+    "Entorno": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clima", "iluminacion"],
+      "properties": {
+        "fecha_hora": { "$ref": "#/$defs/CampoTexto" },
+        "clima": { "$ref": "#/$defs/CampoClima" },
+        "visibilidad": { "$ref": "#/$defs/CampoLongitud" },
+        "iluminacion": { "$ref": "#/$defs/CampoIluminacion" },
+        "alumbrado_publico": { "$ref": "#/$defs/CampoBooleano" },
+        "temperatura_c": { "$ref": "#/$defs/CampoAdimensional" },
+        "objetos": { "type": "array", "items": { "$ref": "#/$defs/ObjetoEntorno" }, "maxItems": 64 }
+      }
+    },
+    "Frenado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aplico"],
+      "properties": {
+        "aplico": { "$ref": "#/$defs/CampoBooleano" },
+        "distancia_antes_impacto": { "$ref": "#/$defs/CampoLongitud" },
+        "abs": { "$ref": "#/$defs/CampoBooleano" },
+        "bloqueo_llantas": { "$ref": "#/$defs/CampoBooleano" }
+      }
+    },
+    "Vehiculo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rol",
+        "clase",
+        "color",
+        "maniobra",
+        "velocidad_previa",
+        "posicion_inicial"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "rol": {
+          "type": "string",
+          "pattern": "^[A-H]$",
+          "description": "Letra con la que se nombra en el croquis (A, B, C…)."
+        },
+        "clase": { "$ref": "#/$defs/CampoClaseVehiculo" },
+        "marca": { "$ref": "#/$defs/CampoTexto" },
+        "modelo": { "$ref": "#/$defs/CampoTexto" },
+        "anio": { "$ref": "#/$defs/CampoEntero" },
+        "color": { "$ref": "#/$defs/Color" },
+        "estado_pintura": { "$ref": "#/$defs/CampoEstadoPintura" },
+        "masa": { "$ref": "#/$defs/CampoMasa" },
+        "largo": { "$ref": "#/$defs/CampoLongitud" },
+        "ancho": { "$ref": "#/$defs/CampoLongitud" },
+        "alto": { "$ref": "#/$defs/CampoLongitud" },
+        "distancia_entre_ejes": { "$ref": "#/$defs/CampoLongitud" },
+        "voladizo_delantero": { "$ref": "#/$defs/CampoLongitud" },
+        "voladizo_trasero": { "$ref": "#/$defs/CampoLongitud" },
+        "maniobra": { "$ref": "#/$defs/CampoManiobra" },
+        "sentido_marcha": {
+          "$ref": "#/$defs/CampoSentidoMarcha",
+          "description": "Si falta, el vehículo avanza de frente, salvo que la maniobra sea «reversa» (la reversa recta). Con «reversa», cualquier maniobra se recorre hacia atrás: en una vuelta o un cambio de carril, izquierda y derecha son las del conductor."
+        },
+        "velocidad_previa": { "$ref": "#/$defs/CampoVelocidad" },
+        "frenado": { "$ref": "#/$defs/Frenado" },
+        "aceleracion": { "$ref": "#/$defs/CampoAceleracion" },
+        "luces_encendidas": { "$ref": "#/$defs/CampoBooleano" },
+        "direccionales": {
+          "type": "string",
+          "enum": ["ninguna", "izquierda", "derecha", "intermitentes"]
+        },
+        "carril": { "$ref": "#/$defs/CampoEntero" },
+        "posicion_inicial": { "$ref": "#/$defs/Pose2D" },
+        "posicion_final": { "$ref": "#/$defs/Pose2D" },
+        "puntos_paso": {
+          "type": "array",
+          "description": "Puntos por donde se sabe que pasó (C1).",
+          "items": {
+            "$ref": "#/$defs/PuntoPaso"
+          },
+          "maxItems": 32
+        },
+        "posicion_final_supuesta": {
+          "type": "boolean",
+          "description": "La posición final es un supuesto a propósito (el reporte no la da; la supone el perito o un método, p. ej. el de los restos): con procedencia «supuesto», entra a la inversión como evidencia blanda, por debajo de lo medido (ADR 0091). Las posiciones que pone la escena por omisión no la llevan."
+        },
+        "ocupantes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Id" },
+          "maxItems": 60,
+          "description": "Ids de personas a bordo."
+        },
+        "conductor": { "$ref": "#/$defs/Conductor" }
+      }
+    },
+    "Conductor": {
+      "type": "object",
+      "description": "El conductor como agente (R12a, ADR 0088): su tiempo de reacción y, si el perito prueba una hipótesis, qué decide y cuándo. Con este campo el solver simula a los conductores.",
+      "additionalProperties": false,
+      "properties": {
+        "tiempo_reaccion": { "$ref": "#/$defs/CampoTiempo" },
+        "decision": { "$ref": "#/$defs/CampoDecision" },
+        "instante_decision": {
+          "$ref": "#/$defs/CampoTiempo",
+          "description": "Respecto del impacto reconstruido (t = 0): negativo es antes."
+        }
+      }
+    },
+    "CampoDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": ["frenar", "volantear_izquierda", "volantear_derecha", "seguir"]
+        },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "Persona": {
+      "type": "object",
+      "description": "Persona involucrada. Nunca lleva nombre ni datos de contacto.",
+      "additionalProperties": false,
+      "required": ["id", "rol"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "rol": { "$ref": "#/$defs/CampoRolPersona" },
+        "vehiculo_id": { "$ref": "#/$defs/Id" },
+        "asiento": { "$ref": "#/$defs/CampoAsiento" },
+        "edad_aprox": { "$ref": "#/$defs/CampoEntero" },
+        "estatura": { "$ref": "#/$defs/CampoLongitud" },
+        "masa": { "$ref": "#/$defs/CampoMasa" },
+        "cinturon": { "$ref": "#/$defs/CampoBooleano" },
+        "casco": { "$ref": "#/$defs/CampoBooleano" },
+        "sistema_retencion_infantil": { "$ref": "#/$defs/CampoBooleano" },
+        "postura": { "$ref": "#/$defs/CampoPostura" },
+        "direccion_movimiento": { "$ref": "#/$defs/CampoAngulo" },
+        "velocidad": { "$ref": "#/$defs/CampoVelocidad" },
+        "posicion_inicial": { "$ref": "#/$defs/Pose2D" },
+        "posicion_final": { "$ref": "#/$defs/Pose2D" }
+      }
+    },
+    "ZonaCDC": {
+      "type": "object",
+      "description": "Zona de daño con la convención CDC (SAE J224): lado del vehículo, zona horizontal, zona vertical y extensión.",
+      "additionalProperties": false,
+      "required": ["lado"],
+      "properties": {
+        "lado": {
+          "type": "string",
+          "enum": ["F", "B", "L", "R", "T", "U"],
+          "description": "F frente, B atrás, L izquierda, R derecha, T techo, U bajos."
+        },
+        "zona_horizontal": {
+          "type": "string",
+          "enum": ["L", "C", "R", "Y", "Z", "D", "F", "P", "B"],
+          "description": "Para F/B: L izquierda, C centro, R derecha, Y izq+centro, Z centro+der, D distribuido. Para L/R: F delantera, P pasajeros, B trasera, Y, Z, D."
+        },
+        "zona_vertical": {
+          "type": "string",
+          "enum": ["A", "E", "G", "H", "L", "M", "W"],
+          "description": "A todo, E todo salvo bajos, G bajos y carrocería, H cofre/cajuela, L defensa, M carrocería media, W parabrisas/ventanas."
+        },
+        "extension": { "type": "integer", "minimum": 1, "maximum": 9 }
+      }
+    },
+    "Evento": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "orden", "tipo", "actores", "procedencia"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "orden": { "type": "integer", "minimum": 0, "maximum": 99 },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "inicio_frenado",
+            "impacto_vehiculo_vehiculo",
+            "impacto_vehiculo_objeto",
+            "impacto_vehiculo_persona",
+            "giro",
+            "derrape",
+            "volcadura",
+            "arrastre",
+            "segundo_impacto",
+            "reposo"
+          ]
+        },
+        "t": { "$ref": "#/$defs/CampoTiempo" },
+        "actores": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Id" },
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "Ids de vehículos, personas u objetos que participan."
+        },
+        "zonas_impacto": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ZonaImpacto" },
+          "maxItems": 8
+        },
+        "pdof_horas": { "$ref": "#/$defs/CampoAdimensional" },
+        "punto_impacto": { "$ref": "#/$defs/Punto2D" },
+        "descripcion": { "type": "string", "maxLength": 400 },
+        "procedencia": { "$ref": "#/$defs/Procedencia" }
+      }
+    },
+    "ZonaImpacto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vehiculo_id", "cdc"],
+      "properties": {
+        "vehiculo_id": { "$ref": "#/$defs/Id" },
+        "cdc": { "$ref": "#/$defs/ZonaCDC" },
+        "pdof_horas": { "$ref": "#/$defs/CampoAdimensional" }
+      }
+    },
+    "CampoPerfilAplastamiento": {
+      "type": "object",
+      "description": "Perfil de aplastamiento C1–Cn medido a lo ancho del daño (CRASH3 / McHenry: 2, 4 o 6 medidas, de un extremo al otro). Con él, la energía sale del perfil y no de una profundidad pareja.",
+      "additionalProperties": false,
+      "required": ["valor", "unidad", "fuente", "confianza"],
+      "properties": {
+        "valor": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0 },
+          "minItems": 2,
+          "maxItems": 6
+        },
+        "unidad": { "type": "string", "enum": ["m", "cm", "mm"] },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "evidencia": { "$ref": "#/$defs/ListaEvidencia" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "CampoRigidez": {
+      "type": "object",
+      "description": "Coeficientes de rigidez CRASH3 de la cara dañada: A en N/m y B en N/m² (los del reporte del perito, si los da). Sin ellos, el solver usa los de la clase.",
+      "additionalProperties": false,
+      "required": ["a", "b", "fuente", "confianza"],
+      "properties": {
+        "a": { "type": "number", "exclusiveMinimum": 0 },
+        "b": { "type": "number", "exclusiveMinimum": 0 },
+        "fuente": { "$ref": "#/$defs/Fuente" },
+        "confianza": { "$ref": "#/$defs/Confianza" },
+        "nota": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "DanoDeclarado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vehiculo_id", "zona", "severidad", "procedencia"],
+      "properties": {
+        "vehiculo_id": { "$ref": "#/$defs/Id" },
+        "zona": { "$ref": "#/$defs/ZonaCDC" },
+        "severidad": {
+          "type": "string",
+          "enum": ["ninguno", "leve", "moderado", "severo", "perdida_total"]
+        },
+        "profundidad_aplastamiento": { "$ref": "#/$defs/CampoLongitud" },
+        "ancho_danado": { "$ref": "#/$defs/CampoLongitud" },
+        "perfil_aplastamiento": { "$ref": "#/$defs/CampoPerfilAplastamiento" },
+        "rigidez": { "$ref": "#/$defs/CampoRigidez" },
+        "vidrios": { "type": "string", "enum": ["intactos", "estrellados", "rotos"] },
+        "bolsas_aire": { "$ref": "#/$defs/CampoBooleano" },
+        "piezas_desprendidas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "defensa",
+              "espejo",
+              "faro",
+              "calavera",
+              "cofre",
+              "puerta",
+              "llanta",
+              "tapon",
+              "moldura",
+              "placa",
+              "otra"
+            ]
+          },
+          "maxItems": 11
+        },
+        "fugas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["anticongelante", "aceite", "combustible", "ninguna"]
+          },
+          "maxItems": 4
+        },
+        "descripcion": { "type": "string", "maxLength": 400 },
+        "procedencia": { "$ref": "#/$defs/Procedencia" }
+      }
+    },
+    "EvidenciaFisica": {
+      "type": "object",
+      "description": "Huella física o testimonio que restringe la reconstrucción.",
+      "additionalProperties": false,
+      "required": ["id", "tipo", "procedencia"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "marcas_frenado",
+            "marcas_derrape",
+            "restos",
+            "vidrios",
+            "posicion_final",
+            "distancia_proyeccion",
+            "testigo",
+            "foto",
+            "video",
+            "otra"
+          ]
+        },
+        "vehiculo_id": { "$ref": "#/$defs/Id" },
+        "persona_id": { "$ref": "#/$defs/Id" },
+        "longitud": { "$ref": "#/$defs/CampoLongitud" },
+        "fase": {
+          "type": "string",
+          "enum": ["antes_impacto", "despues_impacto"],
+          "description": "Si las marcas quedaron antes o después del impacto (desde 1.1.0). Sin este campo, unas marcas_frenado se toman como de antes del impacto (la convención de 1.0.0) y unas marcas_derrape tienen fase desconocida y el solver no las usa."
+        },
+        "puntos": { "type": "array", "items": { "$ref": "#/$defs/Punto2D" }, "maxItems": 64 },
+        "descripcion": { "type": "string", "maxLength": 400 },
+        "procedencia": { "$ref": "#/$defs/Procedencia" }
+      }
+    },
+    "FuenteExpediente": {
+      "type": "string",
+      "description": "De dónde sale un dato del expediente de CESVI (v2): lo escribió el perito, lo dijo un conductor, viene del expediente del caso, de un dictamen importado, lo supuso el sistema o salió del mapa.",
+      "enum": ["perito", "conductor", "expediente", "dictamen_importado", "supuesto", "mapa"]
+    },
+    "IdVehiculoExpediente": {
+      "type": "string",
+      "description": "Identificador del vehículo en el expediente: A, B, C… (o V1, V2… en un dictamen importado).",
+      "pattern": "^[A-Z][A-Z0-9]{0,3}$"
+    },
+    "Cita": {
+      "type": "object",
+      "description": "La frase literal de donde sale un dato, y la página si es de un PDF.",
+      "properties": {
+        "texto": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200,
+          "description": "Fragmento literal."
+        },
+        "pagina": { "type": "integer", "minimum": 1, "description": "Página del PDF." }
+      },
+      "required": ["texto"],
+      "additionalProperties": false
+    },
+    "DatoExpediente": {
+      "type": "object",
+      "description": "Un dato de texto con su fuente y su cita.",
+      "properties": {
+        "valor": { "type": "string", "minLength": 1, "maxLength": 600, "description": "El dato." },
+        "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["valor", "fuente"],
+      "additionalProperties": false
+    },
+    "MedidaExpediente": {
+      "type": "object",
+      "description": "Un número con unidad, su fuente y su cita.",
+      "properties": {
+        "valor": { "type": "number", "description": "El número." },
+        "unidad": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "description": "Unidad (m, cm, km/h, m/s, kJ, kg, N/m, N/m², g…)."
+        },
+        "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["valor", "unidad", "fuente"],
+      "additionalProperties": false
+    },
+    "Coordenadas": {
+      "type": "object",
+      "description": "Un punto en el mapa (WGS84).",
+      "properties": {
+        "lat": { "type": "number", "description": "Latitud.", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "description": "Longitud.", "minimum": -180, "maximum": 180 }
+      },
+      "required": ["lat", "lon"],
+      "additionalProperties": false
+    },
+    "Modalidad": {
+      "type": "string",
+      "description": "Modalidad del hecho de tránsito según los dictámenes de CESVI.",
+      "enum": [
+        "alcance",
+        "lateral",
+        "frontal",
+        "crucero",
+        "reversa",
+        "volcadura",
+        "salida_de_camino",
+        "objeto_fijo",
+        "atropellamiento",
+        "carambola",
+        "otra"
+      ]
+    },
+    "CasoExpediente": {
+      "type": "object",
+      "description": "Los datos del caso: aseguradora, siniestro, fecha, lugar y modalidades. Sin nombres de personas.",
+      "properties": {
+        "aseguradora": { "$ref": "#/$defs/DatoExpediente" },
+        "siniestro": { "$ref": "#/$defs/DatoExpediente" },
+        "fecha_hora": { "$ref": "#/$defs/DatoExpediente" },
+        "lugar": {
+          "type": "object",
+          "description": "Dónde fue.",
+          "properties": {
+            "descripcion": { "$ref": "#/$defs/DatoExpediente" },
+            "coordenadas": { "$ref": "#/$defs/Coordenadas" },
+            "via": { "$ref": "#/$defs/DatoExpediente" },
+            "carriles": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "description": "Carriles por sentido."
+            },
+            "municipio": { "$ref": "#/$defs/DatoExpediente" },
+            "estado": { "$ref": "#/$defs/DatoExpediente" },
+            "calles_del_mapa": { "$ref": "#/$defs/CallesGuardadas" }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "condiciones": { "$ref": "#/$defs/CondicionesExpediente" },
+        "modalidades": {
+          "type": "array",
+          "description": "Modalidad o modalidades del hecho.",
+          "items": { "$ref": "#/$defs/Modalidad" },
+          "maxItems": 6
+        }
+      },
+      "required": ["modalidades"],
+      "additionalProperties": false
+    },
+    "CallesGuardadas": {
+      "type": "object",
+      "description": "Las calles del lugar del caso, guardadas con él para que La escena, la reconstrucción y el 3D las tengan sin red (ronda 4). De OpenStreetMap (Overpass) o de las teselas del mapa (OpenMapTiles, también datos de OpenStreetMap).",
+      "properties": {
+        "fuente": { "type": "string", "enum": ["overpass", "teselas"] },
+        "atribucion": { "type": "string", "maxLength": 200 },
+        "consultado": { "type": "string", "format": "date-time" },
+        "centro": { "$ref": "#/$defs/Coordenadas" },
+        "radio_m": { "type": "number", "minimum": 10, "maximum": 2000 },
+        "fija": {
+          "type": "boolean",
+          "description": "Las calles de un ejemplo publicado o de AXA (René, 2026-11-27): centradas en el choque y nunca reemplazadas por las que lleguen de la red, para que su cifra no dependa de ella."
+        },
+        "vias": {
+          "type": "array",
+          "maxItems": 600,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "integer" },
+              "tipo": {
+                "type": "string",
+                "maxLength": 40,
+                "description": "El `highway` de OpenStreetMap."
+              },
+              "nombre": { "type": "string", "maxLength": 200 },
+              "maxspeed": { "type": "string", "maxLength": 20 },
+              "carriles": { "type": "string", "maxLength": 10 },
+              "sentido_unico": { "type": "string", "maxLength": 10 },
+              "acotamiento": {
+                "type": "string",
+                "maxLength": 10,
+                "description": "El ancho del acotamiento (René, 2026-11-27): `shoulder:width` de OpenStreetMap (o `shoulder:right:width`, `shoulder:both:width`), tal como viene."
+              },
+              "nivel": {
+                "type": "integer",
+                "minimum": -5,
+                "maximum": 5,
+                "description": "El nivel de la vía (René, 2026-11-27): `layer` de OpenStreetMap; un `bridge` sin `layer`, 1; un `tunnel`, -1. Sin el campo, a ras del piso. Un vehículo narrado abajo no queda en la vía de arriba, ni al revés."
+              },
+              "ancho": { "type": "string", "maxLength": 10 },
+              "puntos": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2000,
+                "description": "[lon, lat] de cada punto, en orden.",
+                "items": {
+                  "type": "array",
+                  "items": { "type": "number" },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": ["id", "tipo", "puntos"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["fuente", "consultado", "centro", "radio_m", "vias"],
+      "additionalProperties": false
+    },
+    "CondicionesExpediente": {
+      "type": "object",
+      "description": "Las condiciones del lugar al momento del hecho, como las narra el perito (opcional; agregado en 2.3.0 sin cambiar la versión, ADR 0142). El estado de la superficie fija la fricción del cálculo; el clima y la iluminación, la vista del 3D y lo que alcanza a ver un conductor.",
+      "properties": {
+        "pendiente": {
+          "type": "object",
+          "description": "Si la vía va en subida o en bajada donde fue el hecho (ronda 4). Con ella, la reconstrucción usa el relieve real del lugar.",
+          "properties": {
+            "valor": { "type": "string", "enum": ["subida", "bajada"] },
+            "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+            "cita": { "$ref": "#/$defs/Cita" }
+          },
+          "required": ["valor", "fuente"],
+          "additionalProperties": false
+        },
+        "estructura": {
+          "type": "object",
+          "description": "Si el hecho fue sobre un puente o un paso a desnivel (ronda 4).",
+          "properties": {
+            "valor": { "type": "string", "enum": ["puente", "paso_a_desnivel"] },
+            "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+            "cita": { "$ref": "#/$defs/Cita" }
+          },
+          "required": ["valor", "fuente"],
+          "additionalProperties": false
+        },
+        "trazo": {
+          "type": "object",
+          "description": "Si el hecho fue en una curva (ronda 4).",
+          "properties": {
+            "valor": { "type": "string", "enum": ["curva"] },
+            "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+            "cita": { "$ref": "#/$defs/Cita" }
+          },
+          "required": ["valor", "fuente"],
+          "additionalProperties": false
+        },
+        "superficie": {
+          "type": "object",
+          "description": "Material de la superficie de rodamiento.",
+          "properties": {
+            "valor": {
+              "type": "string",
+              "enum": ["asfalto", "concreto", "adoquin", "empedrado", "terraceria"]
+            },
+            "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+            "cita": { "$ref": "#/$defs/Cita" }
+          },
+          "required": ["valor", "fuente"],
+          "additionalProperties": false
+        },
+        "estado_superficie": {
+          "type": "object",
+          "description": "Estado de la superficie: seca, mojada, encharcada…",
+          "properties": {
+            "valor": {
+              "type": "string",
+              "enum": ["seco", "mojado", "encharcado", "grava_suelta", "aceite", "lodo"]
+            },
+            "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+            "cita": { "$ref": "#/$defs/Cita" }
+          },
+          "required": ["valor", "fuente"],
+          "additionalProperties": false
+        },
+        "clima": {
+          "type": "object",
+          "description": "Clima al momento del hecho.",
+          "properties": {
+            "valor": {
+              "type": "string",
+              "enum": [
+                "despejado",
+                "nublado",
+                "lluvia_ligera",
+                "lluvia_fuerte",
+                "niebla",
+                "granizo"
+              ]
+            },
+            "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+            "cita": { "$ref": "#/$defs/Cita" }
+          },
+          "required": ["valor", "fuente"],
+          "additionalProperties": false
+        },
+        "iluminacion": {
+          "type": "object",
+          "description": "Luz al momento del hecho. «Noche sin alumbrado» solo si la narración lo dice.",
+          "properties": {
+            "valor": {
+              "type": "string",
+              "enum": ["dia", "amanecer", "atardecer", "noche_con_alumbrado", "noche_sin_alumbrado"]
+            },
+            "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+            "cita": { "$ref": "#/$defs/Cita" }
+          },
+          "required": ["valor", "fuente"],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "Rigidez": {
+      "type": "object",
+      "description": "Coeficientes de rigidez A (N/m) y B (N/m²) con su fuente.",
+      "properties": {
+        "A": { "type": "number", "description": "Coeficiente A (N/m).", "minimum": 0 },
+        "B": { "type": "number", "description": "Coeficiente B (N/m²).", "minimum": 0 },
+        "fuente": {
+          "type": "string",
+          "description": "Del dictamen, de una tabla de CESVI o de NHTSA E2 (marcada como tal).",
+          "enum": ["dictamen", "tabla_cesvi", "nhtsa_e2", "perito"]
+        },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["A", "B", "fuente"],
+      "additionalProperties": false
+    },
+    "VehiculoExpediente": {
+      "type": "object",
+      "description": "Un vehículo del expediente. Sin placas, VIN ni nombres.",
+      "properties": {
+        "id": { "$ref": "#/$defs/IdVehiculoExpediente" },
+        "marca": { "$ref": "#/$defs/DatoExpediente" },
+        "modelo": { "$ref": "#/$defs/DatoExpediente" },
+        "anio": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2100,
+          "description": "Año modelo."
+        },
+        "clase": {
+          "type": "string",
+          "description": "Clase del vehículo (las mismas del contrato: sedan_compacto, pickup…).",
+          "enum": [
+            "sedan_compacto",
+            "sedan_mediano",
+            "hatchback",
+            "suv_compacta",
+            "suv_grande",
+            "pickup",
+            "van",
+            "microbus_combi",
+            "autobus",
+            "camion_unitario",
+            "tractocamion",
+            "motocicleta",
+            "bicicleta",
+            "scooter"
+          ]
+        },
+        "masa": { "$ref": "#/$defs/MedidaExpediente" },
+        "rigidez": { "$ref": "#/$defs/Rigidez" },
+        "altura_defensa_cm": {
+          "type": "object",
+          "description": "Altura de las defensas medida (cm desde el piso).",
+          "properties": {
+            "delantera": {
+              "type": "number",
+              "description": "Delantera (cm).",
+              "minimum": 0,
+              "maximum": 300
+            },
+            "trasera": {
+              "type": "number",
+              "description": "Trasera (cm).",
+              "minimum": 0,
+              "maximum": 300
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "velocidad_narrada": { "$ref": "#/$defs/VelocidadNarrada" }
+      },
+      "required": ["id"],
+      "additionalProperties": false
+    },
+    "VelocidadNarrada": {
+      "type": "object",
+      "description": "La velocidad antes del impacto que dice o describe la narración, que contesta el perito o que se supone por la vía (ronda 4). Entra a la reconstrucción como supuesto declarado con su rango: solo pesa si la evidencia no fija la velocidad.",
+      "properties": {
+        "kmh": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 300,
+          "description": "El valor central (km/h)."
+        },
+        "rango_kmh": {
+          "type": "array",
+          "description": "El rango [mínimo, máximo] en km/h.",
+          "items": { "type": "number", "minimum": 0, "maximum": 300 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "como_se_sabe": {
+          "type": "string",
+          "enum": ["medida", "declarada"],
+          "description": "La respuesta del perito (René, 2026-11-27) a «¿cómo lo sabes?»: medida (cámara, GPS, tacógrafo) entra como restricción dura; declarada (conductor, testigo) se compara con la física y queda como versión. Sin este campo, declarada."
+        },
+        "medio": {
+          "type": "string",
+          "enum": ["camara", "gps", "tacografo", "conductor", "testigo"],
+          "description": "De dónde sale (René, 2026-11-27). Cámara, GPS o tacógrafo van con `como_se_sabe: medida`; conductor o testigo, con `declarada`."
+        },
+        "origen": {
+          "type": "string",
+          "description": "narración: la cifra o la descripción de la narración; perito: la contestó el perito; via: el rango típico de la vía (su límite de OpenStreetMap o su tipo).",
+          "enum": ["narración", "perito", "via"]
+        },
+        "descripcion": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Cómo lo dice («a exceso de velocidad», «a 80 km/h», «límite de 60 km/h de la vía»)."
+        },
+        "cita": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "El fragmento literal de la narración, si sale de ella."
+        },
+        "cota": {
+          "type": "string",
+          "enum": ["minimo", "maximo"],
+          "description": "«a más de X»: X es el mínimo; «a menos de X»: el máximo (ronda 4). Es una cota, no un valor: `kmh` es X y el solver solo la hace cumplir."
+        },
+        "respecto_al_limite": {
+          "type": "string",
+          "enum": ["arriba", "abajo", "alrededor"],
+          "description": "Si la velocidad es relativa al límite de la vía («a exceso de velocidad»: arriba; «despacio»: abajo; la típica de la vía: alrededor). Al conocerse la vía del choque, el valor y el rango se recalculan con su límite."
+        },
+        "limite_kmh": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 200,
+          "description": "El límite de la vía con que se calculó (km/h)."
+        },
+        "limite_fuente": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "De dónde sale el límite: el `maxspeed` de OpenStreetMap o el tipo de vía según la LGMSV, art. 49 fr. III."
+        }
+      },
+      "required": ["kmh", "rango_kmh", "origen", "descripcion"],
+      "additionalProperties": false
+    },
+    "ZonaDiagrama": {
+      "type": "object",
+      "description": "La zona en el diagrama estándar del vehículo: cara, tercio y vértice.",
+      "properties": {
+        "cara": {
+          "type": "string",
+          "enum": [
+            "frontal",
+            "posterior",
+            "lateral_izquierdo",
+            "lateral_derecho",
+            "techo",
+            "inferior"
+          ]
+        },
+        "tercio": {
+          "type": "string",
+          "description": "En el frente y la parte posterior: izquierdo, centro, derecho. En los laterales: delantero, medio, trasero.",
+          "enum": ["izquierdo", "centro", "derecho", "delantero", "medio", "trasero"]
+        },
+        "vertice": {
+          "type": "string",
+          "enum": [
+            "delantero_izquierdo",
+            "delantero_derecho",
+            "posterior_izquierdo",
+            "posterior_derecho"
+          ]
+        }
+      },
+      "required": ["cara"],
+      "additionalProperties": false
+    },
+    "DireccionDeformacion": {
+      "type": "string",
+      "description": "Dirección de la deformación, como la escriben los dictámenes de CESVI.",
+      "enum": [
+        "de_adelante_hacia_atras",
+        "de_atras_hacia_adelante",
+        "de_izquierda_a_derecha",
+        "de_derecha_a_izquierda",
+        "de_arriba_hacia_abajo",
+        "de_abajo_hacia_arriba"
+      ]
+    },
+    "DanoExpediente": {
+      "type": "object",
+      "description": "Un daño de un vehículo: zona, altura, dirección, magnitud, intercambio de material y daño previo.",
+      "properties": {
+        "vehiculo": { "$ref": "#/$defs/IdVehiculoExpediente" },
+        "zona": { "$ref": "#/$defs/ZonaDiagrama" },
+        "altura_cm": {
+          "type": "object",
+          "description": "Altura mínima y máxima del daño desde el piso (cm).",
+          "properties": {
+            "min": {
+              "type": "number",
+              "description": "Mínima (cm).",
+              "minimum": 0,
+              "maximum": 400
+            },
+            "max": { "type": "number", "description": "Máxima (cm).", "minimum": 0, "maximum": 400 }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "direcciones": {
+          "type": "array",
+          "description": "Dirección o direcciones de la deformación.",
+          "items": { "$ref": "#/$defs/DireccionDeformacion" },
+          "maxItems": 4
+        },
+        "tipos": {
+          "type": "array",
+          "description": "Tipo de daño.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "hundimiento",
+              "tallon",
+              "ruptura",
+              "desprendimiento",
+              "deformacion",
+              "fractura",
+              "impregnacion_pintura"
+            ]
+          },
+          "maxItems": 7
+        },
+        "magnitud": {
+          "type": "object",
+          "description": "Magnitud del daño: cualitativa y, si las hay, las medidas de profundidad C y el ancho L.",
+          "properties": {
+            "cualitativa": { "type": "string", "enum": ["leve", "moderada", "severa"] },
+            "c_m": {
+              "type": "array",
+              "description": "Medidas C1…C6 (m).",
+              "items": {
+                "type": "number",
+                "description": "Profundidad C (m).",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "maxItems": 6
+            },
+            "l_m": {
+              "type": "number",
+              "description": "Ancho del daño L (m).",
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "intercambio_material": {
+          "type": "object",
+          "description": "Transferencia de material: color y sobre qué zona.",
+          "properties": {
+            "color": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "description": "Color transferido."
+            },
+            "sobre": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Sobre qué zona o pieza."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "dano_previo": {
+          "type": "boolean",
+          "description": "Daño previo u óxido sin relación con el hecho."
+        },
+        "descripcion": { "$ref": "#/$defs/DatoExpediente" },
+        "fotos": {
+          "type": "array",
+          "description": "Fotos asociadas.",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Referencia a una foto del caso."
+          },
+          "maxItems": 50
+        },
+        "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["vehiculo", "zona", "fuente"],
+      "additionalProperties": false
+    },
+    "TerrenoExpediente": {
+      "type": "object",
+      "description": "El terreno que declara el perito en la escena (C3): zonas de otra superficie, zonas onduladas, topes y si se usa el relieve real. En la escena va a `lugar.terreno`.",
+      "properties": {
+        "superficies": {
+          "type": "array",
+          "description": "Zonas de otra superficie; fuera de ellas vale la del lugar.",
+          "items": { "$ref": "#/$defs/ZonaTerrenoExpediente" },
+          "maxItems": 32
+        },
+        "ondulaciones": {
+          "type": "array",
+          "description": "Zonas onduladas.",
+          "items": { "$ref": "#/$defs/OndulacionExpediente" },
+          "maxItems": 16
+        },
+        "topes": {
+          "type": "array",
+          "description": "Topes, cada uno como la línea que cruza la vía.",
+          "items": { "$ref": "#/$defs/TopeExpediente" },
+          "maxItems": 32
+        },
+        "relieve": {
+          "type": "object",
+          "description": "El relieve real del lugar: la malla no va aquí, se pide a `/api/relieve` y viaja junto al caso.",
+          "properties": {
+            "fuente": { "type": "string", "enum": ["dem", "plano"] },
+            "malla_id": { "type": "string", "minLength": 1, "maxLength": 80 }
+          },
+          "required": ["fuente"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "PoligonoExpediente": {
+      "type": "array",
+      "description": "Vértices del polígono en el mapa, sin repetir el primero al final.",
+      "items": { "$ref": "#/$defs/Coordenadas" },
+      "minItems": 3,
+      "maxItems": 64
+    },
+    "IdTerrenoExpediente": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{1,40}$",
+      "description": "Identificador estable dentro del expediente."
+    },
+    "ZonaTerrenoExpediente": {
+      "type": "object",
+      "description": "Una zona con otra superficie. Sin `friccion`, vale la de la tabla para esa superficie y el estado del lugar.",
+      "properties": {
+        "id": { "$ref": "#/$defs/IdTerrenoExpediente" },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "asfalto",
+            "concreto",
+            "adoquin",
+            "empedrado",
+            "terraceria",
+            "grava",
+            "pasto",
+            "tierra",
+            "lodo"
+          ]
+        },
+        "poligono": { "$ref": "#/$defs/PoligonoExpediente" },
+        "friccion": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1.5,
+          "description": "Coeficiente de fricción que fijó el perito."
+        },
+        "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["id", "tipo", "poligono", "fuente"],
+      "additionalProperties": false
+    },
+    "OndulacionExpediente": {
+      "type": "object",
+      "description": "Una zona ondulada: crestas perpendiculares al rumbo, con su amplitud (de valle a cresta) y su longitud de onda.",
+      "properties": {
+        "id": { "$ref": "#/$defs/IdTerrenoExpediente" },
+        "poligono": { "$ref": "#/$defs/PoligonoExpediente" },
+        "amplitud_m": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+        "longitud_onda_m": { "type": "number", "exclusiveMinimum": 0, "maximum": 200 },
+        "rumbo_deg": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360,
+          "description": "Hacia dónde avanzan las ondas, desde el norte hacia el este."
+        },
+        "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["id", "poligono", "amplitud_m", "longitud_onda_m", "rumbo_deg", "fuente"],
+      "additionalProperties": false
+    },
+    "TopeExpediente": {
+      "type": "object",
+      "description": "Un tope: la línea que cruza la vía, su altura y su largo en el sentido del tránsito.",
+      "properties": {
+        "id": { "$ref": "#/$defs/IdTerrenoExpediente" },
+        "linea": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Coordenadas" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "alto_m": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.5 },
+        "largo_m": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+        "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["id", "linea", "alto_m", "largo_m", "fuente"],
+      "additionalProperties": false
+    },
+    "ObjetoExpediente": {
+      "type": "object",
+      "description": "Un objeto del lugar que el perito coloca en la escena (C2): poste, muro o pared, árbol, barrera, guarnición, señal o vehículo estacionado. Está en la escena aunque nadie choque contra él; en la escena va a `entorno.objetos`.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,40}$",
+          "description": "Identificador estable dentro del expediente."
+        },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "poste",
+            "muro",
+            "arbol",
+            "barrera",
+            "guarnicion",
+            "senal",
+            "vehiculo_estacionado"
+          ]
+        },
+        "punto": { "$ref": "#/$defs/Coordenadas" },
+        "rumbo_deg": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360,
+          "description": "Hacia dónde apunta su largo, desde el norte hacia el este."
+        },
+        "largo_m": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+        "ancho_m": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+        "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["id", "tipo", "punto", "fuente"],
+      "additionalProperties": false
+    },
+    "PersonaExpediente": {
+      "type": "object",
+      "description": "Un peatón o un ciclista que el perito coloca en la escena (ronda 4, A3): dónde estaba cuando lo golpearon, hacia dónde iba y, si se sabe, dónde quedó. De lo golpeado a donde quedó es la distancia de proyección. Un motociclista o un ciclista que va en un vehículo del expediente lleva `vehiculo` (2026-11-28): va con él hasta el impacto y de ahí sale; `final` es donde quedó.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,40}$",
+          "description": "Identificador estable dentro del expediente."
+        },
+        "rol": { "type": "string", "enum": ["peaton", "ciclista", "motociclista"] },
+        "vehiculo": {
+          "$ref": "#/$defs/IdVehiculoExpediente",
+          "description": "El vehículo del expediente en que iba (la moto del motociclista o la bicicleta del ciclista), si va en uno (2026-11-28, opcional): llega con él al impacto y de ahí sale. Sin el campo, va a pie o en una bicicleta que no es vehículo del expediente."
+        },
+        "punto": {
+          "$ref": "#/$defs/Coordenadas",
+          "description": "Dónde estaba al ser golpeado (o donde la colocó el perito)."
+        },
+        "rumbo_deg": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360,
+          "description": "Hacia dónde iba, desde el norte hacia el este."
+        },
+        "final": {
+          "$ref": "#/$defs/Coordenadas",
+          "description": "Dónde quedó después del impacto, si el perito lo marcó."
+        },
+        "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["id", "rol", "punto", "fuente"],
+      "additionalProperties": false
+    },
+    "ImpactoExpediente": {
+      "type": "object",
+      "description": "Un impacto, en orden: qué vehículos u objeto fijo, sus zonas de contacto, dónde y cuándo. Una carambola tiene más de uno.",
+      "properties": {
+        "orden": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "1, 2, 3… en la secuencia."
+        },
+        "vehiculos": {
+          "type": "array",
+          "description": "Vehículos que participan.",
+          "items": { "$ref": "#/$defs/IdVehiculoExpediente" },
+          "maxItems": 6
+        },
+        "objeto_fijo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Objeto fijo, si lo hay (poste, muro, árbol…)."
+        },
+        "persona": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,40}$",
+          "description": "La persona a pie o en bicicleta del impacto (un atropello), por su `id` en `personas` (ronda 4, A3)."
+        },
+        "zonas": {
+          "type": "array",
+          "description": "Zonas de contacto.",
+          "items": {
+            "type": "object",
+            "description": "Zona de contacto de un vehículo.",
+            "properties": {
+              "vehiculo": { "$ref": "#/$defs/IdVehiculoExpediente" },
+              "zona": { "$ref": "#/$defs/ZonaDiagrama" }
+            },
+            "required": ["vehiculo", "zona"],
+            "additionalProperties": false
+          },
+          "maxItems": 6
+        },
+        "punto": { "$ref": "#/$defs/Coordenadas" },
+        "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["orden", "fuente"],
+      "additionalProperties": false
+    },
+    "PosicionExpediente": {
+      "type": "object",
+      "description": "Posición de un vehículo en una fase de una versión.",
+      "properties": {
+        "vehiculo": { "$ref": "#/$defs/IdVehiculoExpediente" },
+        "fase": { "type": "string", "enum": ["inicial", "impacto", "final"] },
+        "punto": { "$ref": "#/$defs/Coordenadas" },
+        "rumbo": {
+          "type": "number",
+          "description": "Rumbo del frente, grados desde el norte.",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "fuente": { "$ref": "#/$defs/FuenteExpediente" }
+      },
+      "required": ["vehiculo", "fase", "punto", "rumbo", "fuente"],
+      "additionalProperties": false
+    },
+    "ManiobraExpediente": {
+      "type": "object",
+      "description": "Una maniobra de un vehículo en una versión.",
+      "properties": {
+        "vehiculo": { "$ref": "#/$defs/IdVehiculoExpediente" },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "circula",
+            "se_detiene",
+            "reversa",
+            "frena",
+            "vira_izquierda",
+            "vira_derecha",
+            "cambia_carril",
+            "evasiva",
+            "otra"
+          ]
+        },
+        "metros": {
+          "type": "number",
+          "description": "Metros, si se dicen.",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "sentido_marcha": {
+          "type": "string",
+          "enum": ["adelante", "reversa"],
+          "description": "El sentido de marcha en esta maniobra, si se dice: una vuelta o un cambio de carril hechos en reversa. Con `tipo: \"reversa\"` no hace falta."
+        },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["vehiculo", "tipo"],
+      "additionalProperties": false
+    },
+    "VersionExpediente": {
+      "type": "object",
+      "description": "Una versión del hecho: la de la evidencia (la arma el perito) o la de un conductor (cita literal y maniobras).",
+      "properties": {
+        "tipo": { "type": "string", "enum": ["evidencia", "declarada"] },
+        "declarante": { "$ref": "#/$defs/IdVehiculoExpediente" },
+        "declaracion": { "$ref": "#/$defs/Cita" },
+        "maniobras": {
+          "type": "array",
+          "description": "Maniobras en orden.",
+          "items": { "$ref": "#/$defs/ManiobraExpediente" },
+          "maxItems": 20
+        },
+        "posiciones": {
+          "type": "array",
+          "description": "Posiciones por vehículo y fase.",
+          "items": { "$ref": "#/$defs/PosicionExpediente" },
+          "maxItems": 60
+        },
+        "puntos_paso": {
+          "type": "array",
+          "description": "Puntos por donde el perito sabe que pasó un vehículo (C1), en su orden.",
+          "items": { "$ref": "#/$defs/PuntoPasoExpediente" },
+          "maxItems": 64
+        }
+      },
+      "required": ["tipo"],
+      "additionalProperties": false
+    },
+    "PuntoPasoExpediente": {
+      "type": "object",
+      "description": "Un punto de paso que marca el perito en el mapa (C1): «el vehículo pasó por aquí». Es evidencia medida: en la escena va a `vehiculos[].puntos_paso`.",
+      "properties": {
+        "vehiculo": { "$ref": "#/$defs/IdVehiculoExpediente" },
+        "orden": { "type": "integer", "minimum": 1, "maximum": 32 },
+        "punto": { "$ref": "#/$defs/Coordenadas" },
+        "precision_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Qué tan preciso es el punto (m). Si falta, vale la incertidumbre de una posición medida del solver."
+        },
+        "t_s": {
+          "type": "number",
+          "description": "Segundos respecto al impacto principal (t = 0), si se sabe."
+        },
+        "fuente": { "$ref": "#/$defs/FuenteExpediente" },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["vehiculo", "orden", "punto", "fuente"],
+      "additionalProperties": false
+    },
+    "EvidenciasLugar": {
+      "type": "object",
+      "description": "Evidencias del lugar.",
+      "properties": {
+        "restos": {
+          "type": "object",
+          "description": "Zona de restos.",
+          "properties": {
+            "inicio": { "$ref": "#/$defs/Coordenadas" },
+            "fin": { "$ref": "#/$defs/Coordenadas" },
+            "longitud": { "$ref": "#/$defs/MedidaExpediente" },
+            "cita": { "$ref": "#/$defs/Cita" }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "huellas": {
+          "type": "array",
+          "description": "Huellas.",
+          "items": {
+            "type": "object",
+            "description": "Huella de frenado, derrape o arrastre.",
+            "properties": {
+              "tipo": { "type": "string", "enum": ["frenado", "derrape", "arrastre"] },
+              "vehiculo": { "$ref": "#/$defs/IdVehiculoExpediente" },
+              "longitud": { "$ref": "#/$defs/MedidaExpediente" },
+              "cita": { "$ref": "#/$defs/Cita" }
+            },
+            "required": ["tipo"],
+            "additionalProperties": false
+          },
+          "maxItems": 20
+        },
+        "objetos_fijos_danados": {
+          "type": "array",
+          "description": "Objetos fijos dañados.",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Objeto fijo dañado."
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "CalculoExpediente": {
+      "type": "object",
+      "description": "Un cálculo del dictamen o del motor: método, entradas con valor y resultado.",
+      "properties": {
+        "metodo": {
+          "type": "string",
+          "enum": [
+            "mchenry",
+            "ebs",
+            "desplazamiento",
+            "frenado_huellas",
+            "cantidad_movimiento",
+            "bolsas_aire",
+            "prueba_choque",
+            "otro"
+          ]
+        },
+        "entradas": {
+          "type": "array",
+          "description": "Entradas.",
+          "items": {
+            "type": "object",
+            "description": "Una entrada del cálculo.",
+            "properties": {
+              "nombre": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "description": "Símbolo o nombre (L, A, B, C1, m, D, a…)."
+              },
+              "valor": { "$ref": "#/$defs/MedidaExpediente" }
+            },
+            "required": ["nombre", "valor"],
+            "additionalProperties": false
+          },
+          "maxItems": 20
+        },
+        "resultado": { "$ref": "#/$defs/MedidaExpediente" },
+        "vehiculo": { "$ref": "#/$defs/IdVehiculoExpediente" },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["metodo"],
+      "additionalProperties": false
+    },
+    "CriterioExpediente": {
+      "type": "object",
+      "description": "Un criterio de correspondencia con su estado y su evidencia.",
+      "properties": {
+        "criterio": {
+          "type": "string",
+          "enum": [
+            "altura",
+            "forma",
+            "direccion",
+            "magnitud",
+            "intercambio_material",
+            "dano_previo",
+            "lugar"
+          ]
+        },
+        "estado": { "type": "string", "enum": ["corresponde", "no_corresponde", "sin_dato"] },
+        "evidencia": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200,
+          "description": "Por qué."
+        },
+        "cita": { "$ref": "#/$defs/Cita" }
+      },
+      "required": ["criterio", "estado"],
+      "additionalProperties": false
+    },
+    "ResultadoExpediente": {
+      "type": "object",
+      "description": "El resultado: conclusión, sugerencia, decisión del perito, quién validó y la huella de las entradas.",
+      "properties": {
+        "conclusion": {
+          "type": "object",
+          "description": "La conclusión sobre la versión declarada.",
+          "properties": {
+            "veredicto": {
+              "type": "string",
+              "enum": ["se_sostiene", "no_se_sostiene", "parcial", "sin_juicio"]
+            },
+            "cita": { "$ref": "#/$defs/Cita" },
+            "fuente": { "$ref": "#/$defs/FuenteExpediente" }
+          },
+          "required": ["veredicto", "fuente"],
+          "additionalProperties": false
+        },
+        "sugerencia": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "La sugerencia de Croquis."
+        },
+        "decision": { "type": "string", "enum": ["aceptada", "editada", "rechazada"] },
+        "validado_por": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Quién validó (cargo o «perito»; sin nombres en el repositorio)."
+        },
+        "fecha_validacion": { "type": "string", "format": "date-time", "description": "Cuándo." },
+        "huella_entradas": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8,64}$",
+          "description": "SHA-256 (o su prefijo) de las entradas."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "Expediente": {
+      "type": "object",
+      "description": "El expediente de CESVI (contrato v2): caso, vehículos 1..N, daños, impactos 1..M en orden, versiones, evidencias del lugar, cálculos, criterios y resultado.",
+      "properties": {
+        "caso": { "$ref": "#/$defs/CasoExpediente" },
+        "vehiculos": {
+          "type": "array",
+          "description": "Vehículos 1..N.",
+          "items": { "$ref": "#/$defs/VehiculoExpediente" },
+          "maxItems": 20
+        },
+        "danos": {
+          "type": "array",
+          "description": "Daños por vehículo.",
+          "items": { "$ref": "#/$defs/DanoExpediente" },
+          "maxItems": 200
+        },
+        "impactos": {
+          "type": "array",
+          "description": "Impactos en orden.",
+          "items": { "$ref": "#/$defs/ImpactoExpediente" },
+          "maxItems": 50
+        },
+        "objetos": {
+          "type": "array",
+          "description": "Objetos del lugar que colocó el perito (C2).",
+          "items": { "$ref": "#/$defs/ObjetoExpediente" },
+          "maxItems": 60
+        },
+        "personas": {
+          "type": "array",
+          "description": "Peatones y ciclistas que colocó el perito (ronda 4, A3; agregado en 2.3.0 sin cambiar la versión, ADR 0142). En la escena van a `personas`.",
+          "items": { "$ref": "#/$defs/PersonaExpediente" },
+          "maxItems": 12
+        },
+        "terreno": { "$ref": "#/$defs/TerrenoExpediente" },
+        "versiones": {
+          "type": "array",
+          "description": "Versiones: la de la evidencia y una por declaración.",
+          "items": { "$ref": "#/$defs/VersionExpediente" },
+          "maxItems": 20
+        },
+        "evidencias": { "$ref": "#/$defs/EvidenciasLugar" },
+        "calculos": {
+          "type": "array",
+          "description": "Cálculos.",
+          "items": { "$ref": "#/$defs/CalculoExpediente" },
+          "maxItems": 60
+        },
+        "criterios": {
+          "type": "array",
+          "description": "Criterios de correspondencia.",
+          "items": { "$ref": "#/$defs/CriterioExpediente" },
+          "maxItems": 40
+        },
+        "resultado": { "$ref": "#/$defs/ResultadoExpediente" }
+      },
+      "required": ["caso", "vehiculos"],
+      "additionalProperties": false
+    }
+  }
+}

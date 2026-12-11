@@ -1,0 +1,804 @@
+{
+  "name": "f9_precarga",
+  "generated_at": "2026-10-21T02:06:18.769Z",
+  "git_commit": "0e9e253",
+  "entradas": 155,
+  "paginas": 15,
+  "archivos_next": 66,
+  "archivos_public": 74,
+  "bytes_archivos": 17452753,
+  "mb_archivos": 16.64,
+  "mib_por_modulo": {
+    "pdfmake": 1.01,
+    "mediabunny": 0.74,
+    "rapier": 4.87,
+    "three": 1.35,
+    "imagenes_historia": 0.16
+  },
+  "mayor": {
+    "url": "/_next/static/chunks/0ei6ssfuz565g.js",
+    "tipo": "next",
+    "bytes": 4369395
+  },
+  "trozos_js_sin_precargar": [],
+  "archivos_public_sin_precargar": [],
+  "paginas_sin_precargar": [],
+  "cumple": true,
+  "lista": [
+    {
+      "url": "/_next/static/VFdh924gAt9CQnoS-uBDc/_ssgManifest.js",
+      "tipo": "next",
+      "bytes": 107
+    },
+    {
+      "url": "/_next/static/VFdh924gAt9CQnoS-uBDc/_clientMiddlewareManifest.js",
+      "tipo": "next",
+      "bytes": 96
+    },
+    {
+      "url": "/_next/static/VFdh924gAt9CQnoS-uBDc/_buildManifest.js",
+      "tipo": "next",
+      "bytes": 219
+    },
+    {
+      "url": "/_next/static/media/anybody-vietnamese-standard-normal.2mq99c8aqxtv9.woff2",
+      "tipo": "next",
+      "bytes": 15420
+    },
+    {
+      "url": "/_next/static/media/anybody-latin-standard-normal.3z0s25i8j7idp.woff2",
+      "tipo": "next",
+      "bytes": 56888
+    },
+    {
+      "url": "/_next/static/media/anybody-latin-ext-standard-normal.3k5wmqp62du3t.woff2",
+      "tipo": "next",
+      "bytes": 45500
+    },
+    {
+      "url": "/_next/static/chunks/turbopack-3-ry682tkyiqk.js",
+      "tipo": "next",
+      "bytes": 10030
+    },
+    {
+      "url": "/_next/static/chunks/44vf6iz5anqax.js",
+      "tipo": "next",
+      "bytes": 29142
+    },
+    {
+      "url": "/_next/static/chunks/43v3j-3rbjww8.js",
+      "tipo": "next",
+      "bytes": 49945
+    },
+    {
+      "url": "/_next/static/chunks/43ipoz4-ufeen.js",
+      "tipo": "next",
+      "bytes": 73308
+    },
+    {
+      "url": "/_next/static/chunks/40izaw5d-8am4.js",
+      "tipo": "next",
+      "bytes": 94683
+    },
+    {
+      "url": "/_next/static/chunks/3_nrpknxerc6m.js",
+      "tipo": "next",
+      "bytes": 201955
+    },
+    {
+      "url": "/_next/static/chunks/3sah9nc_kwxo3.js",
+      "tipo": "next",
+      "bytes": 75886
+    },
+    {
+      "url": "/_next/static/chunks/3paz8ur32ej0-.js",
+      "tipo": "next",
+      "bytes": 76711
+    },
+    {
+      "url": "/_next/static/chunks/3oek9014uyvpd.js",
+      "tipo": "next",
+      "bytes": 174250
+    },
+    {
+      "url": "/_next/static/chunks/3iwfubymmugfb.js",
+      "tipo": "next",
+      "bytes": 78085
+    },
+    {
+      "url": "/_next/static/chunks/3fpd8ksyts5d2.js",
+      "tipo": "next",
+      "bytes": 8859
+    },
+    {
+      "url": "/_next/static/chunks/3dr0ytmccjk9r.js",
+      "tipo": "next",
+      "bytes": 32385
+    },
+    {
+      "url": "/_next/static/chunks/3c-l2d9p4_iqr.js",
+      "tipo": "next",
+      "bytes": 8181
+    },
+    {
+      "url": "/_next/static/chunks/3bzc_oy478jsu.js",
+      "tipo": "next",
+      "bytes": 621
+    },
+    {
+      "url": "/_next/static/chunks/3a_tsab9g69gg.js",
+      "tipo": "next",
+      "bytes": 13819
+    },
+    {
+      "url": "/_next/static/chunks/39p91420rq_gc.js",
+      "tipo": "next",
+      "bytes": 46919
+    },
+    {
+      "url": "/_next/static/chunks/38znorp1klk3h.js",
+      "tipo": "next",
+      "bytes": 61132
+    },
+    {
+      "url": "/_next/static/chunks/36aw7cm77etg0.js",
+      "tipo": "next",
+      "bytes": 675411
+    },
+    {
+      "url": "/_next/static/chunks/34wvpgutb_q9i.js",
+      "tipo": "next",
+      "bytes": 43399
+    },
+    {
+      "url": "/_next/static/chunks/30jm-locvyl_r.js",
+      "tipo": "next",
+      "bytes": 49026
+    },
+    {
+      "url": "/_next/static/chunks/2_hrkglhx-1la.js",
+      "tipo": "next",
+      "bytes": 55871
+    },
+    {
+      "url": "/_next/static/chunks/2_bu-ajvx_i3i.js",
+      "tipo": "next",
+      "bytes": 37302
+    },
+    {
+      "url": "/_next/static/chunks/2wkuvg60ix308.js",
+      "tipo": "next",
+      "bytes": 892
+    },
+    {
+      "url": "/_next/static/chunks/2pvzmjt4m8vmf.js",
+      "tipo": "next",
+      "bytes": 59262
+    },
+    {
+      "url": "/_next/static/chunks/2lqyvdow5z4p5.js",
+      "tipo": "next",
+      "bytes": 47393
+    },
+    {
+      "url": "/_next/static/chunks/2hw9njxiobuj5.js",
+      "tipo": "next",
+      "bytes": 28208
+    },
+    {
+      "url": "/_next/static/chunks/2flxdlha9xce9.js",
+      "tipo": "next",
+      "bytes": 31076
+    },
+    {
+      "url": "/_next/static/chunks/2cm0d3ti7h07q.js",
+      "tipo": "next",
+      "bytes": 38108
+    },
+    {
+      "url": "/_next/static/chunks/25za3v24k76ya.js",
+      "tipo": "next",
+      "bytes": 1828
+    },
+    {
+      "url": "/_next/static/chunks/24g5ex4l7ysf2.js",
+      "tipo": "next",
+      "bytes": 972197
+    },
+    {
+      "url": "/_next/static/chunks/22x9a33sb28ud.js",
+      "tipo": "next",
+      "bytes": 19199
+    },
+    {
+      "url": "/_next/static/chunks/222mbp8jef07o.js",
+      "tipo": "next",
+      "bytes": 547
+    },
+    {
+      "url": "/_next/static/chunks/1z162jtj-oxi5.js",
+      "tipo": "next",
+      "bytes": 120594
+    },
+    {
+      "url": "/_next/static/chunks/1rci-_1ot_t4i.js",
+      "tipo": "next",
+      "bytes": 229595
+    },
+    {
+      "url": "/_next/static/chunks/1o69br79o0q1i.js",
+      "tipo": "next",
+      "bytes": 57396
+    },
+    {
+      "url": "/_next/static/chunks/1mneip8hpk7t0.js",
+      "tipo": "next",
+      "bytes": 41232
+    },
+    {
+      "url": "/_next/static/chunks/1kyp3kjsc0r-i.js",
+      "tipo": "next",
+      "bytes": 377262
+    },
+    {
+      "url": "/_next/static/chunks/1jmzlnf5tivbh.js",
+      "tipo": "next",
+      "bytes": 199
+    },
+    {
+      "url": "/_next/static/chunks/1f3rfkmfyi2ap.js",
+      "tipo": "next",
+      "bytes": 27374
+    },
+    {
+      "url": "/_next/static/chunks/1e6k4ayk4bjsu.js",
+      "tipo": "next",
+      "bytes": 20766
+    },
+    {
+      "url": "/_next/static/chunks/1alfyf3fq49id.js",
+      "tipo": "next",
+      "bytes": 854634
+    },
+    {
+      "url": "/_next/static/chunks/19_upyou2ahdv.js",
+      "tipo": "next",
+      "bytes": 13824
+    },
+    {
+      "url": "/_next/static/chunks/17feh1kt7yj59.js",
+      "tipo": "next",
+      "bytes": 57842
+    },
+    {
+      "url": "/_next/static/chunks/14pmd_i4fp5cg.js",
+      "tipo": "next",
+      "bytes": 41493
+    },
+    {
+      "url": "/_next/static/chunks/13lhyjj3e78jf.js",
+      "tipo": "next",
+      "bytes": 736052
+    },
+    {
+      "url": "/_next/static/chunks/106phvldqcgpm.js",
+      "tipo": "next",
+      "bytes": 39279
+    },
+    {
+      "url": "/_next/static/chunks/0y8f8mnaal2ik.js",
+      "tipo": "next",
+      "bytes": 27595
+    },
+    {
+      "url": "/_next/static/chunks/0xy2djue7i4xv.js",
+      "tipo": "next",
+      "bytes": 12888
+    },
+    {
+      "url": "/_next/static/chunks/0w8jbaa4gjqlx.js",
+      "tipo": "next",
+      "bytes": 5512
+    },
+    {
+      "url": "/_next/static/chunks/0vvq5epvfho8n.js",
+      "tipo": "next",
+      "bytes": 925
+    },
+    {
+      "url": "/_next/static/chunks/0shvn7r69h5x2.js",
+      "tipo": "next",
+      "bytes": 171136
+    },
+    {
+      "url": "/_next/static/chunks/0rmkuk3icdk47.js",
+      "tipo": "next",
+      "bytes": 129311
+    },
+    {
+      "url": "/_next/static/chunks/0k06gqi4kbvs6.css",
+      "tipo": "next",
+      "bytes": 37144
+    },
+    {
+      "url": "/_next/static/chunks/0f356yt86bpgs.js",
+      "tipo": "next",
+      "bytes": 35749
+    },
+    {
+      "url": "/_next/static/chunks/0ei6ssfuz565g.js",
+      "tipo": "next",
+      "bytes": 4369395
+    },
+    {
+      "url": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "tipo": "next",
+      "bytes": 112594
+    },
+    {
+      "url": "/_next/static/chunks/0anhzs1gqb7rp.js",
+      "tipo": "next",
+      "bytes": 22233
+    },
+    {
+      "url": "/_next/static/chunks/03juoc06opgby.js",
+      "tipo": "next",
+      "bytes": 51556
+    },
+    {
+      "url": "/_next/static/chunks/02-ytlo92g2wo.js",
+      "tipo": "next",
+      "bytes": 698426
+    },
+    {
+      "url": "/_next/static/chunks/003f1vlzfvc0j.js",
+      "tipo": "next",
+      "bytes": 22743
+    },
+    {
+      "url": "/redes.png",
+      "tipo": "public",
+      "bytes": 204246
+    },
+    {
+      "url": "/manifest.webmanifest",
+      "tipo": "public",
+      "bytes": 761
+    },
+    {
+      "url": "/favicon.ico",
+      "tipo": "public",
+      "bytes": 3368
+    },
+    {
+      "url": "/workers/reconstruct.js",
+      "tipo": "public",
+      "bytes": 162120
+    },
+    {
+      "url": "/texturas/texturas.json",
+      "tipo": "public",
+      "bytes": 3580
+    },
+    {
+      "url": "/texturas/pasto_rough.webp",
+      "tipo": "public",
+      "bytes": 7418
+    },
+    {
+      "url": "/texturas/pasto_nor_gl.webp",
+      "tipo": "public",
+      "bytes": 138736
+    },
+    {
+      "url": "/texturas/pasto_diff.webp",
+      "tipo": "public",
+      "bytes": 85476
+    },
+    {
+      "url": "/texturas/grava_rough.webp",
+      "tipo": "public",
+      "bytes": 40562
+    },
+    {
+      "url": "/texturas/grava_nor_gl.webp",
+      "tipo": "public",
+      "bytes": 167052
+    },
+    {
+      "url": "/texturas/grava_diff.webp",
+      "tipo": "public",
+      "bytes": 47436
+    },
+    {
+      "url": "/texturas/concreto_rough.webp",
+      "tipo": "public",
+      "bytes": 2170
+    },
+    {
+      "url": "/texturas/concreto_nor_gl.webp",
+      "tipo": "public",
+      "bytes": 83322
+    },
+    {
+      "url": "/texturas/concreto_diff.webp",
+      "tipo": "public",
+      "bytes": 44526
+    },
+    {
+      "url": "/texturas/asfalto_rough.webp",
+      "tipo": "public",
+      "bytes": 606
+    },
+    {
+      "url": "/texturas/asfalto_nor_gl.webp",
+      "tipo": "public",
+      "bytes": 30522
+    },
+    {
+      "url": "/texturas/asfalto_diff.webp",
+      "tipo": "public",
+      "bytes": 29270
+    },
+    {
+      "url": "/portada/u-ancho.jpg",
+      "tipo": "public",
+      "bytes": 49758
+    },
+    {
+      "url": "/portada/u-alto.jpg",
+      "tipo": "public",
+      "bytes": 45451
+    },
+    {
+      "url": "/portada/s-ancho.jpg",
+      "tipo": "public",
+      "bytes": 73922
+    },
+    {
+      "url": "/portada/s-alto.jpg",
+      "tipo": "public",
+      "bytes": 47414
+    },
+    {
+      "url": "/portada/r-ancho.jpg",
+      "tipo": "public",
+      "bytes": 93732
+    },
+    {
+      "url": "/portada/r-alto.jpg",
+      "tipo": "public",
+      "bytes": 58546
+    },
+    {
+      "url": "/portada/q-ancho.jpg",
+      "tipo": "public",
+      "bytes": 102995
+    },
+    {
+      "url": "/portada/q-alto.jpg",
+      "tipo": "public",
+      "bytes": 63837
+    },
+    {
+      "url": "/portada/pruebas-ancho.jpg",
+      "tipo": "public",
+      "bytes": 109282
+    },
+    {
+      "url": "/portada/pruebas-alto.jpg",
+      "tipo": "public",
+      "bytes": 63396
+    },
+    {
+      "url": "/portada/problema-ancho.jpg",
+      "tipo": "public",
+      "bytes": 103322
+    },
+    {
+      "url": "/portada/problema-alto.jpg",
+      "tipo": "public",
+      "bytes": 60586
+    },
+    {
+      "url": "/portada/o-ancho.jpg",
+      "tipo": "public",
+      "bytes": 111511
+    },
+    {
+      "url": "/portada/o-alto.jpg",
+      "tipo": "public",
+      "bytes": 53099
+    },
+    {
+      "url": "/portada/noes-ancho.jpg",
+      "tipo": "public",
+      "bytes": 104213
+    },
+    {
+      "url": "/portada/noes-alto.jpg",
+      "tipo": "public",
+      "bytes": 60149
+    },
+    {
+      "url": "/portada/i-ancho.jpg",
+      "tipo": "public",
+      "bytes": 73571
+    },
+    {
+      "url": "/portada/i-alto.jpg",
+      "tipo": "public",
+      "bytes": 46256
+    },
+    {
+      "url": "/portada/fuente.json",
+      "tipo": "public",
+      "bytes": 494
+    },
+    {
+      "url": "/portada/e5-4389-foto.jpg",
+      "tipo": "public",
+      "bytes": 132166
+    },
+    {
+      "url": "/portada/e5-4389-croquis.jpg",
+      "tipo": "public",
+      "bytes": 25560
+    },
+    {
+      "url": "/portada/cierre-ancho.jpg",
+      "tipo": "public",
+      "bytes": 71118
+    },
+    {
+      "url": "/portada/cierre-alto.jpg",
+      "tipo": "public",
+      "bytes": 43613
+    },
+    {
+      "url": "/portada/c-ancho.jpg",
+      "tipo": "public",
+      "bytes": 111296
+    },
+    {
+      "url": "/portada/c-alto.jpg",
+      "tipo": "public",
+      "bytes": 64196
+    },
+    {
+      "url": "/portada/apertura-ancho.jpg",
+      "tipo": "public",
+      "bytes": 58012
+    },
+    {
+      "url": "/portada/apertura-alto.jpg",
+      "tipo": "public",
+      "bytes": 36263
+    },
+    {
+      "url": "/modelos/personas/personas.json",
+      "tipo": "public",
+      "bytes": 18989
+    },
+    {
+      "url": "/modelos/personas/nino.glb",
+      "tipo": "public",
+      "bytes": 762408
+    },
+    {
+      "url": "/modelos/personas/mayor.glb",
+      "tipo": "public",
+      "bytes": 762432
+    },
+    {
+      "url": "/modelos/personas/adulto.glb",
+      "tipo": "public",
+      "bytes": 762388
+    },
+    {
+      "url": "/marca/simbolo.svg",
+      "tipo": "public",
+      "bytes": 8185
+    },
+    {
+      "url": "/marca/simbolo-sobre-claro.svg",
+      "tipo": "public",
+      "bytes": 8185
+    },
+    {
+      "url": "/marca/simbolo-negro.svg",
+      "tipo": "public",
+      "bytes": 8185
+    },
+    {
+      "url": "/marca/simbolo-efectos.svg",
+      "tipo": "public",
+      "bytes": 9024
+    },
+    {
+      "url": "/marca/simbolo-blanco.svg",
+      "tipo": "public",
+      "bytes": 8185
+    },
+    {
+      "url": "/marca/logotipo.svg",
+      "tipo": "public",
+      "bytes": 15011
+    },
+    {
+      "url": "/marca/logotipo-sobre-claro.svg",
+      "tipo": "public",
+      "bytes": 15011
+    },
+    {
+      "url": "/marca/logotipo-negro.svg",
+      "tipo": "public",
+      "bytes": 15011
+    },
+    {
+      "url": "/marca/logotipo-integrado.svg",
+      "tipo": "public",
+      "bytes": 13805
+    },
+    {
+      "url": "/marca/logotipo-integrado-sobre-claro.svg",
+      "tipo": "public",
+      "bytes": 13805
+    },
+    {
+      "url": "/marca/logotipo-efectos.svg",
+      "tipo": "public",
+      "bytes": 15854
+    },
+    {
+      "url": "/marca/logotipo-blanco.svg",
+      "tipo": "public",
+      "bytes": 15011
+    },
+    {
+      "url": "/marca/favicon.svg",
+      "tipo": "public",
+      "bytes": 8267
+    },
+    {
+      "url": "/marca/app-icon.svg",
+      "tipo": "public",
+      "bytes": 9583
+    },
+    {
+      "url": "/iconos/icono-512.png",
+      "tipo": "public",
+      "bytes": 145775
+    },
+    {
+      "url": "/iconos/icono-512-maskable.png",
+      "tipo": "public",
+      "bytes": 129246
+    },
+    {
+      "url": "/iconos/icono-48.png",
+      "tipo": "public",
+      "bytes": 1626
+    },
+    {
+      "url": "/iconos/icono-32.png",
+      "tipo": "public",
+      "bytes": 1108
+    },
+    {
+      "url": "/iconos/icono-192.png",
+      "tipo": "public",
+      "bytes": 28292
+    },
+    {
+      "url": "/iconos/icono-180.png",
+      "tipo": "public",
+      "bytes": 25153
+    },
+    {
+      "url": "/iconos/icono-16.png",
+      "tipo": "public",
+      "bytes": 580
+    },
+    {
+      "url": "/iconos/fuente.json",
+      "tipo": "public",
+      "bytes": 174
+    },
+    {
+      "url": "/historia/toluca-dano.jpg",
+      "tipo": "public",
+      "bytes": 70037
+    },
+    {
+      "url": "/historia/toluca-cruce.jpg",
+      "tipo": "public",
+      "bytes": 97974
+    },
+    {
+      "url": "/fuente/fuente.json",
+      "tipo": "public",
+      "bytes": 307
+    },
+    {
+      "url": "/fuente/anybody-latin-croquis.woff2",
+      "tipo": "public",
+      "bytes": 39604
+    },
+    {
+      "url": "/",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/cuenta",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/visor",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/croquis",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/historia",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/recorrido",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/demo",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/relato",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/en",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/en/cuenta",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/en/visor",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/en/croquis",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/en/historia",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/en/recorrido",
+      "tipo": "pagina",
+      "bytes": null
+    },
+    {
+      "url": "/en/demo",
+      "tipo": "pagina",
+      "bytes": null
+    }
+  ]
+}

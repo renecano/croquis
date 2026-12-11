@@ -1,0 +1,31 @@
+{
+  "name": "Croquis",
+  "short_name": "Croquis",
+  "description": "Reconstrucción de hechos de tránsito para peritos: narra el hecho, ubícalo y Croquis lo reconstruye con física y en 3D. Reconstrucción ilustrativa de apoyo; el dictamen es del perito.",
+  "lang": "es-MX",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B0C0F",
+  "theme_color": "#0B0C0F",
+  "icons": [
+    {
+      "src": "/iconos/icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/iconos/icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/iconos/icono-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+ "clave": "alcance-deformacion",
+ "propuesta": {
+  "puntos": {
+   "1": {
+    "lat": 21.299558,
+    "lon": -100.595243
+   }
+  },
+  "versiones": [
+   {
+    "tipo": "evidencia",
+    "posiciones": [
+     {
+      "vehiculo": "V1",
+      "fase": "impacto",
+      "punto": {
+       "lat": 21.299534394466747,
+       "lon": -100.59523827889335
+      },
+      "rumbo": 349.4446301739432,
+      "fuente": "supuesto"
+     },
+     {
+      "vehiculo": "V2",
+      "fase": "impacto",
+      "punto": {
+       "lat": 21.299577892303304,
+       "lon": -100.59524697846065
+      },
+      "rumbo": 349.4446301739432,
+      "fuente": "supuesto"
+     }
+    ]
+   }
+  ]
+ },
+ "puntos": {
+  "1": {
+   "lat": 21.299558,
+   "lon": -100.595243
+  }
+ },
+ "notas": [],
+ "toques": [
+  {
+   "accion": "direccion",
+   "vehiculo": "V1",
+   "como": "confirmar"
+  },
+  {
+   "accion": "direccion",
+   "vehiculo": "V2",
+   "como": "confirmar"
+  },
+  {
+   "accion": "final",
+   "vehiculo": "V1",
+   "como": "narracion"
+  },
+  {
+   "accion": "final",
+   "vehiculo": "V2",
+   "como": "narracion"
+  }
+ ],
+ "versiones": [
+  {
+   "tipo": "evidencia",
+   "posiciones": [
+    {
+     "vehiculo": "V1",
+     "fase": "impacto",
+     "punto": {
+      "lat": 21.299534394466747,
+      "lon": -100.59523827889335
+     },
+     "rumbo": 349.4446301739432,
+     "fuente": "perito"
+    },
+    {
+     "vehiculo": "V2",
+     "fase": "impacto",
+     "punto": {
+      "lat": 21.299577892303304,
+      "lon": -100.59524697846065
+     },
+     "rumbo": 349.4446301739432,
+     "fuente": "perito"
+    },
+    {
+     "vehiculo": "V1",
+     "fase": "final",
+     "punto": {
+      "lat": 21.299635712598242,
+      "lon": -100.59525854251945
+     },
+     "rumbo": 349.4446301739432,
+     "fuente": "perito"
+    },
+    {
+     "vehiculo": "V2",
+     "fase": "final",
+     "punto": {
+      "lat": 21.29974658241735,
+      "lon": -100.59525224228432
+     },
+     "rumbo": 349.4446301739432,
+     "fuente": "perito"
+    }
+   ]
+  }
+ ]
+}

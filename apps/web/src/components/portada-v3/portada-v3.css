@@ -1,0 +1,703 @@
+/*
+ * La composición de la portada. Los colores, las tipografías, los botones, los rótulos y las
+ * animaciones son los del sistema «Laboratorio» de la app (`styles/sistema.css`): aquí no hay colores
+ * propios. El movimiento solo existe con `data-movimiento` (lo pone la página si se puede y no se
+ * pidió menos); sin él, todo se ve completo y quieto.
+ */
+html:has(.pv) {
+  scroll-behavior: smooth;
+}
+html:has(.pv[data-tema="claro"]),
+html:has(.pv[data-tema="claro"]) body {
+  background: var(--marca-lab-dia-bg);
+}
+html:has(.pv[data-tema="oscuro"]),
+html:has(.pv[data-tema="oscuro"]) body {
+  background: var(--marca-lab-noche-bg);
+}
+
+.pv {
+  --pv-margen: clamp(20px, 3.4vw, 48px);
+  --pv-barra: 72px;
+  --pv-curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: var(--fondo);
+  color: var(--texto);
+  overflow-x: clip;
+}
+.pv[data-tema="claro"] .solo-noche,
+.pv[data-tema="oscuro"] .solo-dia {
+  display: none;
+}
+.pv section {
+  outline: none;
+  scroll-margin-top: var(--pv-barra);
+}
+.pv-saltar {
+  position: fixed;
+  z-index: 70;
+  top: -100px;
+  left: 16px;
+  border-radius: 12px;
+  background: var(--accion);
+  color: var(--accion-texto);
+  padding: 12px 18px;
+}
+.pv-saltar:focus {
+  top: 12px;
+}
+
+/* ---------- La cortina con el logo ---------- */
+.pv-cortina {
+  display: none;
+  --ta-trazo-inicio: 40ms;
+  --ta-trazo: 440ms;
+  --ta-titulo-inicio: 160ms;
+  --ta-titulo: 420ms;
+  --ta-golpe-inicio: 400ms;
+  --ta-golpe: 280ms;
+  --ta-anillo: 460ms;
+  --ta-sube-inicio: 660ms;
+  --ta-sube: 420ms;
+}
+.pv[data-apertura] .pv-cortina,
+.pv-cortina[data-activa] {
+  display: grid;
+}
+
+/* ---------- La barra: la de los actos de la app ---------- */
+.pv-barra {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  height: var(--pv-barra);
+  padding-inline: var(--pv-margen);
+}
+/* Opaca, a diferencia de la de la app: aquí pasan por debajo titulares enormes. */
+.pv .pv-barra {
+  background: var(--fondo);
+}
+.pv-nav {
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+}
+.pv-nav ol,
+.pv-actos ol {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  height: 100%;
+  align-items: center;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.pv-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 12px;
+  padding-inline: 8px;
+  color: var(--texto-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pv-nav a:hover {
+  color: var(--texto);
+}
+.pv-nav a[aria-current] {
+  color: var(--texto);
+  font-weight: 600;
+}
+.pv-linea {
+  --lleno: 0%;
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--linea-suave);
+}
+.pv-linea i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--lleno);
+  background: var(--texto);
+  transition: width 500ms var(--pv-curva);
+}
+.pv-linea b {
+  position: absolute;
+  top: 50%;
+  left: var(--lleno);
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--senal);
+  transform: translate(-50%, -50%);
+  transition: left 500ms var(--pv-curva);
+}
+.pv-idioma {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--texto-2);
+  text-decoration: none;
+}
+.pv-idioma:hover {
+  color: var(--texto);
+}
+.pv-abrir {
+  min-height: 44px;
+  padding-inline: 20px;
+  font-size: 0.8125rem;
+}
+@media (max-width: 22.4rem) {
+  /* El cambio de idioma sigue en el pie. */
+  .pv-barra .pv-idioma {
+    display: none;
+  }
+}
+@media (max-width: 63.99rem) {
+  .pv-nav {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    flex: none;
+  }
+  .pv-nav ol {
+    display: none;
+  }
+  .pv-barra {
+    justify-content: space-between;
+  }
+  .pv-barra > a:first-child {
+    margin-right: auto;
+  }
+}
+
+/* ---------- Inicio: la composición de «Presentar», con la foto a sangre y su velo ---------- */
+.pv-inicio {
+  position: relative;
+  display: grid;
+  min-height: calc(100svh - var(--pv-barra));
+  align-items: center;
+  padding-inline: var(--pv-margen);
+}
+/* La foto 4K (René, 2026-11-25): en escritorio empieza después de la columna del texto (el texto va
+   sobre fondo liso) y solo su propia orilla izquierda se desvanece. El punto de contacto (el frente
+   del auto rojo contra la camioneta, a la mitad de la foto) queda cerca de la mitad de la caja; en
+   celular, la foto va debajo del texto, alineada a su orilla izquierda. */
+.pv-inicio-foto {
+  position: absolute;
+  inset: 0 0 64px calc(var(--pv-margen) + 38vw);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%);
+}
+.pv-inicio-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+.pv-inicio-texto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vh, 28px);
+  width: min(100%, 46rem);
+  padding-block: 48px 88px;
+}
+.pv-inicio h1 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.9rem, min(6.1vw, 11.5vh), 6.5rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.pv-inicio h1 > span {
+  display: block;
+  text-wrap: balance;
+}
+@media (min-width: 72rem) {
+  /* El texto no pisa los autos de la foto. */
+  .pv-inicio h1 {
+    max-width: 36vw;
+  }
+  .pv-inicio .pv-lede {
+    max-width: 32vw;
+  }
+}
+.pv-lede {
+  max-width: 30rem;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--texto-2);
+}
+.pv-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+/* Como en «Presentar»: en la franja de abajo, fuera de la foto. */
+.pv-leyenda {
+  position: absolute;
+  right: var(--pv-margen);
+  bottom: 22px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--texto-2);
+}
+@media (max-width: 71.99rem) {
+  .pv-inicio {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .pv-inicio-texto {
+    padding-block: clamp(40px, 9svh, 88px) 32px;
+  }
+  .pv-inicio-foto {
+    position: relative;
+    inset: auto;
+    order: 2;
+    aspect-ratio: 5 / 4;
+    width: calc(100% + 2 * var(--pv-margen));
+    max-height: 60svh;
+    margin-inline: calc(-1 * var(--pv-margen));
+  }
+  .pv-inicio-foto img {
+    object-position: 0% 50%;
+  }
+  .pv-leyenda {
+    position: static;
+    order: 3;
+    padding-block: 12px 4px;
+  }
+  /* Una máscara y no un velo encima: con medidas fraccionarias el velo dejaba una raya. */
+  .pv-inicio-foto {
+    mask-image: linear-gradient(180deg, transparent, #000 34%);
+  }
+}
+
+/* ---------- El lema ---------- */
+.pv-lema {
+  display: grid;
+  gap: 28px;
+  padding: clamp(80px, 14vh, 160px) var(--pv-margen);
+}
+.pv-lema ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.04em 0.32em;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3.4rem, 10.4vw, 10rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.pv-lema li {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.12em;
+}
+.pv-lema li > .t-rotulo {
+  margin-bottom: 1.6rem;
+}
+.pv-lema em {
+  font-style: italic;
+  color: var(--senal);
+}
+
+/* ---------- Secciones ---------- */
+.pv-seccion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(40px, 6vh, 72px);
+  padding: clamp(72px, 12vh, 136px) var(--pv-margen);
+}
+.pv-seccion > * {
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+}
+.pv-superficie {
+  border-block: 1px solid var(--linea-suave);
+  background: var(--superficie);
+}
+.pv-cabeza {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.pv-titulo {
+  max-width: 17ch;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.6rem, 6.4vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.pv h3 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.75rem, 2.5vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+.pv-captura {
+  overflow: hidden;
+  border-radius: 14px;
+}
+.pv-captura img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- El tráiler ---------- */
+/* En 1440×900, con el título justo debajo de la barra, caben el título y el video completo. */
+.pv-trailer {
+  gap: 24px;
+  padding-top: clamp(40px, 5vh, 56px);
+  padding-bottom: 0;
+}
+.pv-trailer-caja {
+  position: relative;
+  /* El alto llega a 70vh como mucho, y deja lugar a la barra y al título. A la izquierda, como el título. */
+  width: min(100%, calc(min(70vh, 100svh - 290px) * 16 / 9));
+  margin-left: max(0px, calc((100% - 1500px) / 2));
+  margin-right: auto;
+  aspect-ratio: 16 / 9;
+  background: #0b1222;
+  /* De noche el póster es del color de la página: el borde marca la caja. */
+  border: 1px solid var(--linea-suave);
+}
+.pv-trailer-fachada,
+.pv-trailer-caja iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.pv-trailer-caja img {
+  height: 100%;
+  object-fit: cover;
+}
+/* El botón va en la esquina de abajo a la izquierda, sobre la carrocería: no tapa el choque. */
+.pv-trailer-play {
+  position: absolute;
+  bottom: clamp(12px, 3%, 28px);
+  left: clamp(12px, 2.5%, 28px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px 12px 16px;
+  border-radius: 999px;
+  background: var(--senal);
+  color: #fff;
+  font-family: var(--fuente-mono);
+  font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.35);
+  transition: transform 0.2s ease;
+}
+.pv-trailer-fachada:hover .pv-trailer-play,
+.pv-trailer-fachada:focus-visible .pv-trailer-play {
+  transform: scale(1.06);
+}
+@media (max-width: 47.99rem) {
+  .pv-trailer-play {
+    gap: 8px;
+    padding: 8px 16px 8px 12px;
+  }
+}
+.pv-trailer-fachada:focus-visible {
+  outline: 3px solid var(--senal);
+  outline-offset: -3px;
+}
+.pv-trailer-leyenda {
+  margin-top: -12px;
+  font-size: 0.8125rem;
+  color: var(--texto-3);
+}
+
+/* ---------- Los pasos ---------- */
+.pv-actos {
+  position: sticky;
+  z-index: 20;
+  top: var(--pv-barra);
+  height: 52px;
+  background: var(--superficie);
+}
+.pv-actos li {
+  min-width: 0;
+}
+.pv-actos a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 8px;
+  color: var(--texto-3);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 300ms ease;
+}
+.pv-actos a:hover {
+  color: var(--texto);
+}
+.pv-actos a[aria-current] {
+  color: var(--texto);
+  font-weight: 600;
+}
+.pv-actos a b {
+  display: none;
+  font-family: var(--fuente-mono);
+  font-weight: 500;
+}
+.pv-pasos > li {
+  scroll-margin-top: calc(var(--pv-barra) + 52px + 28px);
+}
+.pv-pasos {
+  display: grid;
+  gap: clamp(72px, 14vh, 150px);
+}
+.pv-pasos > li {
+  display: grid;
+  align-items: start;
+  gap: 28px clamp(32px, 5vw, 88px);
+}
+.pv-paso-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pv-paso-texto h3 {
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+}
+.pv-paso-texto p,
+.pv-distinto p,
+.pv-limites p {
+  color: var(--texto-2);
+  max-width: 34rem;
+  line-height: 1.55;
+}
+@media (min-width: 64rem) {
+  .pv-pasos > li {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+  }
+  .pv-paso-texto {
+    position: sticky;
+    top: calc(var(--pv-barra) + 52px + 12vh);
+    padding-top: 12px;
+  }
+}
+@media (max-width: 63.99rem) {
+  .pv-actos ol {
+    display: flex;
+  }
+  .pv-actos li {
+    flex: 1;
+  }
+  .pv-actos li:has([aria-current]) {
+    flex: none;
+  }
+  .pv-actos a {
+    width: 100%;
+  }
+  .pv-actos a:not([aria-current]) span {
+    display: none;
+  }
+  .pv-actos a:not([aria-current]) b {
+    display: inline;
+  }
+}
+
+/* ---------- Lo distinto ---------- */
+.pv-distinto {
+  display: grid;
+  gap: 56px clamp(24px, 4vw, 64px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+.pv-distinto li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pv-distinto .pv-captura {
+  margin-bottom: 12px;
+}
+
+/* ---------- Resultados ---------- */
+.pv-cifras {
+  display: grid;
+  border-block: 1px solid var(--linea-suave);
+}
+.pv-cifras li {
+  display: grid;
+  align-items: baseline;
+  gap: 12px clamp(24px, 4vw, 64px);
+  padding-block: clamp(28px, 4vh, 44px);
+}
+.pv-cifras li + li {
+  border-top: 1px solid var(--linea-suave);
+}
+.pv-cifra {
+  white-space: nowrap;
+}
+.pv-cifra .cifra-protagonista {
+  display: inline-block;
+  /* El ancho de la cifra final: mientras cuenta, «de n» no se mueve. */
+  min-width: calc(var(--d) * 0.33em);
+  padding-right: 0.06em;
+  font-size: clamp(5.5rem, 11vw, 10.5rem);
+}
+.pv-cifra-n {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  color: var(--texto-2);
+}
+.pv-cifra-que {
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.35;
+}
+.pv-cifra-que .t-cota {
+  font-size: 0.8em;
+  white-space: nowrap;
+  color: var(--texto-3);
+}
+.pv-cifra-limite {
+  max-width: 36rem;
+  border-left: 2px solid var(--senal);
+  padding-left: 14px;
+  font-size: 0.9375rem;
+}
+@media (min-width: 64rem) {
+  .pv-cifras li {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
+  }
+}
+
+/* ---------- Límites, cierre y pie ---------- */
+.pv-limites {
+  display: grid;
+  border-top: 1px solid var(--linea-suave);
+}
+.pv-limites li {
+  display: grid;
+  gap: 8px 48px;
+  border-bottom: 1px solid var(--linea-suave);
+  padding-block: 26px;
+}
+@media (min-width: 48rem) {
+  .pv-limites li {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    align-items: baseline;
+  }
+}
+.pv-firma,
+.pv-cierre-titulo {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: clamp(2.4rem, 5.4vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.pv-cierre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  border-top: 1px solid var(--linea-suave);
+  background: var(--superficie);
+  padding: clamp(96px, 18vh, 200px) var(--pv-margen);
+  text-align: center;
+}
+.pv-pie {
+  display: grid;
+  gap: 32px 64px;
+  border-top: 1px solid var(--linea-suave);
+  padding: 48px var(--pv-margen) 56px;
+}
+.pv-pie ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+.pv-pie .t-nota {
+  max-width: 46ch;
+}
+.pv-pie a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+@media (min-width: 64rem) {
+  .pv-pie {
+    grid-template-columns: 4fr 6fr 2fr;
+  }
+}
+
+/* ---------- Movimiento ---------- */
+/* El relleno deja ver los descendentes y las colas de la itálica; el margen lo compensa. (No
+   `overflow-clip-margin`: WebKit no lo tiene y cortaba la «p».) */
+.pv-mascara {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.14em 0.08em 0.24em;
+  margin: -0.14em -0.08em -0.24em;
+  vertical-align: bottom;
+}
+.pv-palabra {
+  display: inline-block;
+}
+.pv[data-movimiento] [data-ve] .pv-palabra {
+  transform: translateY(125%);
+}
+.pv[data-movimiento] [data-visto] .pv-palabra {
+  transform: none;
+  transition: transform 900ms var(--pv-curva) calc(var(--i, 0) * 55ms);
+}
+/* Las palabras esperan a que suba la cortina. */
+.pv[data-apertura] .pv-palabra,
+.pv:has(.pv-cortina[data-activa]) .pv-palabra {
+  transition-delay: calc(760ms + var(--i, 0) * 55ms);
+}
+.pv[data-movimiento] [data-ve] .ta-trazo {
+  clip-path: inset(0 100% 0 0);
+}
+.pv[data-movimiento] [data-ve] .ta-mira {
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pv[data-movimiento] [data-visto] .ta-trazo {
+  animation: ta-trazo 700ms cubic-bezier(0.65, 0, 0.25, 1) 60ms both;
+}
+.pv[data-movimiento] [data-visto] .ta-mira {
+  animation: ta-golpe 420ms var(--pv-curva) 640ms both;
+}
+.pv[data-movimiento] [data-visto] .ta-anillo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ta-anillo 700ms ease-out 640ms both;
+}
+.pv[data-movimiento] .pv-captura[data-ve] {
+  clip-path: inset(10% 6% 10% 6% round 14px);
+  transition: clip-path 1100ms var(--pv-curva);
+}
+.pv[data-movimiento] .pv-captura[data-ve] img {
+  transform: scale(1.06);
+  transition: transform 1400ms var(--pv-curva);
+}
+.pv[data-movimiento] .pv-captura[data-visto] {
+  clip-path: inset(-120px round 14px);
+}
+.pv[data-movimiento] .pv-captura[data-visto] img {
+  transform: none;
+}
