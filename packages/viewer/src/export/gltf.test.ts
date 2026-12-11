@@ -1,4 +1,7 @@
 // @vitest-environment jsdom
+// @vitest-environment-options {"resources":"usable"}
+// Desde jsdom 31 una imagen solo se carga (y dispara «load») con `resources: "usable"`; sin eso, el
+// GLTFLoader espera para siempre la textura incrustada del .glb y `parseAsync` no termina.
 // GLTFExporter arma el .glb con Blob y FileReader (del navegador; jsdom los trae).
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
