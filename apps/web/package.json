@@ -28,7 +28,7 @@
     "geist": "1.9.2",
     "geotiff": "catalog:",
     "maplibre-gl": "6.21.0",
-    "motion": "^14.9.1",
+    "motion": "^15.0.3",
     "next": "16.5.1",
     "pdfjs-dist": "6.5.438",
     "pdfmake": "0.3.16",
