@@ -83,7 +83,10 @@ for (const doc of VIGENTES) {
       const c = cifras[clave];
       if (!c) errores.push(`${doc.ruta}:${n}: no existe la cifra «${clave}»`);
       else if (!(campo in c)) errores.push(`${doc.ruta}:${n}: «${clave}» no tiene «${campo}»`);
-      else if (String(c[campo]) !== escrito.trim())
+      // El README está en inglés: «91 of 156» es el «91 de 156» del índice.
+      else if (
+        ![String(c[campo]), String(c[campo]).replaceAll(" de ", " of ")].includes(escrito.trim())
+      )
         errores.push(
           `${doc.ruta}:${n}: «${clave}» dice «${escrito.trim()}» y el índice dice «${c[campo]}» (${c.fuente})`,
         );
